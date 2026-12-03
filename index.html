@@ -462,7 +462,7 @@ textarea{min-height:104px;resize:vertical;line-height:1.45}
    1. Catálogo
    Formato: momento|nombre|tipos|raciones|°C|min|ingredientes|pasos|consejo
    ============================================================ */
-const VERSION = '8.2 · 20-11-2026';
+const VERSION = '8.5 · 03-12-2026';
 
 const CRUDO = `
 desayuno|Tostada de tomate y aceite|cereales,verduras|1|180|5|2 rebanadas de pan de hogaza;1 tomate maduro rallado;1 cucharada de aceite de oliva virgen extra;Sal|Tuesta el pan 5 minutos a 180°C dándole la vuelta a mitad;Escurre el tomate rallado y extiéndelo sobre el pan;Riega con el aceite y sala al gusto|Escurre bien el tomate o el pan se reblandece en dos minutos.
@@ -590,7 +590,7 @@ comida|Muslos de pavo con ciruelas|aves,fruta|3|180|30|2 muslos de pavo;8 ciruel
 comida|Conejo al ajillo|carnes|2|190|28|1 conejo troceado;6 dientes de ajo;1 cucharada de aceite;1 hoja de laurel;Tomillo y sal|Aliña el conejo con el aceite, la sal y el tomillo;Cocina 18 minutos a 190°C con el laurel;Añade los ajos enteros y termina 10 minutos|El conejo se seca rápido: no pases del tiempo.
 comida|Codornices asadas|aves|2|195|22|4 codornices;1 cucharada de aceite;2 dientes de ajo;Tomillo;Sal y pimienta|Ata las patas de las codornices y alíñalas;Cocina 14 minutos a 195°C;Da la vuelta y termina 8 minutos|
 comida|Cachopo ligero de pavo|aves,lacteos,cereales|2|200|16|2 filetes grandes de pavo;2 lonchas de jamón cocido;2 lonchas de queso;1 huevo;80 g de pan rallado|Rellena un filete con jamón y queso y cúbrelo con el otro sellando los bordes;Empana con huevo y pan rallado y rocía con aceite;Cocina 16 minutos a 200°C dándole la vuelta a mitad|
-comida|Merluza en salsa verde|pescado,verduras|2|180|16|2 lomos de merluza;100 g de guisantes;2 dientes de ajo;1 cucharada de harina;100 ml de caldo de pescado;Perejil|Mezcla el caldo con la harina, el ajo picado y el perejil;Coloca la merluza y los guisantes en un molde y riega con la salsa;Cocina 16 minutos a 180°C moviendo el molde a mitad|
+comida|Merluza con guisantes en salsa verde|pescado,verduras|2|180|16|2 lomos de merluza;100 g de guisantes;2 dientes de ajo;1 cucharada de harina;100 ml de caldo de pescado;Perejil|Mezcla el caldo con la harina, el ajo picado y el perejil;Coloca la merluza y los guisantes en un molde y riega con la salsa;Cocina 16 minutos a 180°C moviendo el molde a mitad|
 comida|Arroz al horno con verduras|cereales,verduras|3|180|30|200 g de arroz;400 ml de caldo;1 tomate;1 pimiento;1 cebolla;1 cucharada de aceite|Sofríe las verduras picadas con el aceite 8 minutos a 190°C;Añade el arroz y el caldo caliente en un molde;Cocina 22 minutos a 180°C sin remover|Usa un molde ancho para que el arroz quede en capa fina.
 comida|Quinoa con verduras asadas|cereales,verduras|3|195|20|200 g de quinoa cocida;1 calabacín;1 pimiento;1 cebolla roja;1 cucharada de aceite;Limón y sal|Corta las verduras en dados y mézclalas con el aceite;Cocina 20 minutos a 195°C agitando cada 7 minutos;Mezcla con la quinoa y aliña con limón|
 comida|Tortilla de bacalao|huevos,pescado|3|170|22|200 g de bacalao desmigado;1 cebolla;5 huevos;1 cucharada de aceite;Perejil|Cocina la cebolla y el bacalao con el aceite 10 minutos a 180°C;Bate los huevos y mézclalos con el sofrito;Vierte en un molde y cocina 12 minutos a 170°C|
@@ -733,7 +733,7 @@ comida|Costillas a la barbacoa|carnes|4|BAJA|420|1,2 kg de costillar de cerdo;20
 comida|Pulled pork|carnes|6|BAJA|540|1,5 kg de cabeza de lomo;2 cucharadas de pimentón;1 cucharada de azúcar moreno;1 cebolla;200 ml de caldo;Comino, ajo en polvo y sal|Frota la carne con las especias y el azúcar;Colócala sobre la cebolla con el caldo y cocina 9 horas en BAJA;Desmenuza con dos tenedores y mézclala con su jugo||crockpot
 comida|Marmitako de bonito|pescado,verduras|4|BAJA|240|600 g de bonito en dados;4 patatas cascadas;2 pimientos verdes;1 cebolla;2 cucharadas de carne de pimiento choricero;Caldo de pescado y sal|Pon las patatas con las verduras y el choricero y cubre con caldo;Cocina 4 horas en BAJA;Añade el bonito los últimos 15 minutos y apaga|El bonito se mete al final: si cuece, se queda como serrín.|crockpot
 comida|Caldo de pollo casero|aves,verduras|8|BAJA|600|1 carcasa de pollo;2 muslos;1 puerro;2 zanahorias;1 cebolla;1 rama de apio;Sal|Pon todo en la olla y cubre con agua;Cocina 10 horas en BAJA sin tapar del todo si quieres que reduzca;Cuela, desgrasa en frío y congela en raciones|Toda la noche en BAJA da un caldo que no se consigue a fuego fuerte.|crockpot
-cena|Sopa de verduras|verduras|6|BAJA|300|2 zanahorias;1 puerro;1 calabacín;2 patatas;1 cebolla;200 g de judías verdes;Caldo de verduras y sal|Trocea todas las verduras en dados del mismo tamaño;Cúbrelas con el caldo;Cocina 5 horas en BAJA y tritura o deja con tropezones||crockpot
+cena|Sopa de verduras en olla lenta|verduras|6|BAJA|300|2 zanahorias;1 puerro;1 calabacín;2 patatas;1 cebolla;200 g de judías verdes;Caldo de verduras y sal|Trocea todas las verduras en dados del mismo tamaño;Cúbrelas con el caldo;Cocina 5 horas en BAJA y tritura o deja con tropezones||crockpot
 comida|Chili con carne|carnes,legumbres|6|BAJA|420|600 g de carne picada de ternera;2 botes de alubias rojas;400 g de tomate triturado;2 pimientos;1 cebolla;Comino, orégano y chile al gusto|Dora la carne y pásala a la olla con todo lo demás;Cocina 7 horas en BAJA;Rectifica de picante al final||crockpot
 comida|Albóndigas en salsa de tomate|carnes|4|BAJA|300|20 albóndigas ya formadas;600 g de tomate triturado;1 cebolla;2 dientes de ajo;1 cucharadita de azúcar;Albahaca y sal|Dora las albóndigas por fuera y colócalas en la olla;Cúbrelas con el tomate sofrito con la cebolla y el ajo;Cocina 5 horas en BAJA||crockpot
 comida|Pisto manchego|verduras|6|BAJA|300|2 calabacines;1 berenjena;2 pimientos;2 cebollas;800 g de tomate triturado;Aceite, azúcar y sal|Corta todas las verduras en dados iguales;Ponlas en la olla con el tomate y un buen chorro de aceite;Cocina 5 horas en BAJA destapando la última hora para que evapore|La olla lenta no evapora: destapa al final o quedará aguado.|crockpot
@@ -747,12 +747,12 @@ desayuno|Compota de manzana|fruta|6|BAJA|240|8 manzanas peladas en dados;1 rama 
 comida|Magro con tomate|carnes|4|BAJA|360|700 g de magro de cerdo en dados;800 g de tomate triturado;1 cebolla;3 dientes de ajo;1 cucharadita de azúcar;Orégano y sal|Dora el magro y pásalo a la olla;Añade el tomate con la cebolla, el ajo y el orégano;Cocina 6 horas en BAJA||crockpot
 comida|Pechugas con salsa de champiñones|aves,verduras|4|BAJA|300|4 pechugas de pollo;400 g de champiñones laminados;1 cebolla;200 ml de caldo;100 ml de nata ligera;Tomillo y sal|Coloca las pechugas sobre la cebolla y los champiñones;Riega con el caldo y cocina 5 horas en BAJA;Añade la nata al final y deja 15 minutos más|La nata siempre al final: si entra antes, se corta.|crockpot
 comida|Potaje de vigilia|legumbres,pescado,verduras|6|BAJA|420|400 g de garbanzos remojados;300 g de bacalao desalado;300 g de espinacas;2 huevos duros;1 cebolla;Pimentón, ajo y sal|Pon los garbanzos con la cebolla, el ajo y el pimentón cubiertos de agua;Cocina 6 horas en BAJA;Añade el bacalao y las espinacas la última hora y sirve con el huevo picado||crockpot
-comida|Callos a la madrileña|carnes|6|BAJA|600|1 kg de callos limpios;1 pata de ternera;200 g de chorizo;100 g de jamón;1 cebolla;Pimentón, guindilla y laurel|Pon los callos y la pata con la cebolla, el laurel y agua que cubra;Cocina 10 horas en BAJA;Añade el chorizo, el jamón y el pimentón las dos últimas horas||crockpot
+comida|Callos a la madrileña en olla lenta|carnes|6|BAJA|600|1 kg de callos limpios;1 pata de ternera;200 g de chorizo;100 g de jamón;1 cebolla;Pimentón, guindilla y laurel|Pon los callos y la pata con la cebolla, el laurel y agua que cubra;Cocina 10 horas en BAJA;Añade el chorizo, el jamón y el pimentón las dos últimas horas||crockpot
 cena|Sopa de cebolla|verduras,lacteos|4|BAJA|300|6 cebollas en juliana fina;1 l de caldo de carne;50 g de mantequilla;4 rebanadas de pan;Queso rallado para gratinar;Tomillo y sal|Pon la cebolla con la mantequilla y cocina 4 horas en BAJA hasta que se dore;Añade el caldo y cocina 1 hora más;Sirve con el pan y el queso gratinado en la air fryer 5 minutos a 200°C||crockpot
 cena|Judías verdes con patata y jamón|verduras,carnes|4|BAJA|240|600 g de judías verdes;3 patatas en dados;100 g de jamón en taquitos;1 cebolla;2 dientes de ajo;Aceite y sal|Pon las judías y la patata con la cebolla y agua que casi cubra;Cocina 4 horas en BAJA;Saltea el ajo y el jamón y viértelo por encima al servir||crockpot
 comida|Pavo relleno de manzana|aves,fruta|6|BAJA|420|1,5 kg de pechuga de pavo abierta;2 manzanas en dados;100 g de ciruelas pasas;50 g de nueces;200 ml de caldo;Tomillo, sal y pimienta|Rellena el pavo con la manzana, las ciruelas y las nueces y átalo;Colócalo en la olla con el caldo;Cocina 7 horas en BAJA y córtalo frío en lonchas||crockpot
 desayuno|Mermelada de fresa|fruta|6|ALTA|180|1 kg de fresas;400 g de azúcar;El zumo de 1 limón|Mezcla las fresas troceadas con el azúcar y el limón y déjalo macerar una hora;Cocina 3 horas en ALTA con la tapa entreabierta;Aplasta a tu gusto y envasa en caliente|La tapa entreabierta es lo que la espesa: cerrada queda líquida.|crockpot,postres
-comida|Lentejas en ocho minutos|legumbres,verduras|4|PRESIÓN|8|300 g de lentejas pardinas;1 cebolla;2 zanahorias;1 patata;1 cucharadita de pimentón;1 hoja de laurel;Aceite y sal|Sofríe la cebolla y la zanahoria en la olla destapada;Añade las lentejas, la patata, el pimentón, el laurel y agua dos dedos por encima;Cierra y cocina 8 minutos desde que suba la válvula|Deja bajar la presión sola: si abres a la fuerza, las lentejas se rompen.|olla-rapida
+comida|Lentejas de diario|legumbres,verduras|4|PRESIÓN|8|300 g de lentejas pardinas;1 cebolla;2 zanahorias;1 patata;1 cucharadita de pimentón;1 hoja de laurel;Aceite y sal|Sofríe la cebolla y la zanahoria en la olla destapada;Añade las lentejas, la patata, el pimentón, el laurel y agua dos dedos por encima;Cierra y cocina 8 minutos desde que suba la válvula|Deja bajar la presión sola: si abres a la fuerza, las lentejas se rompen.|olla-rapida
 comida|Garbanzos con espinacas|legumbres,verduras|4|PRESIÓN|12|400 g de garbanzos remojados;300 g de espinacas;1 cebolla;3 dientes de ajo;1 cucharadita de pimentón;Comino, aceite y sal|Sofríe la cebolla y el ajo, añade el pimentón fuera del fuego;Incorpora los garbanzos escurridos y agua que los cubra;Cierra, cocina 12 minutos y añade las espinacas al abrir|Los garbanzos se meten en agua caliente: con fría se encallan.|olla-rapida
 comida|Fabes con almejas|legumbres,pescado|4|PRESIÓN|20|400 g de fabes remojadas;300 g de almejas;1 cebolla;2 dientes de ajo;1 vaso de vino blanco;Perejil, aceite y sal|Pon las fabes con la cebolla entera y agua que cubra dos dedos;Cierra y cocina 20 minutos;Abre, añade las almejas abiertas con su jugo de vino y ajo y deja reposar 10 minutos||olla-rapida
 comida|Cocido rápido|legumbres,carnes,verduras|6|PRESIÓN|25|400 g de garbanzos remojados;300 g de morcillo;1 hueso de jamón;1 chorizo;3 zanahorias;3 patatas;Repollo y sal|Pon las carnes con los garbanzos en una malla y agua que cubra;Cierra y cocina 20 minutos;Abre, añade las patatas y la zanahoria y cocina 5 minutos más|El repollo aparte, siempre: si entra en el cocido lo tiñe todo.|olla-rapida
@@ -824,7 +824,7 @@ comida|Garbanzos con bacalao y espinacas|legumbres,pescado,verduras|6|CARBÓN|30
 comida|Arroz caldoso de pollo|cereales,aves|6|CARBÓN|90|500 g de arroz;1 pollo de corral troceado;2 pimientos;1 cebolla;3 tomates;Azafrán, caldo y sal|Dora el pollo en la olla con la verdura picada;Añade caldo abundante y cocina 1 hora hasta que el pollo esté tierno;Incorpora el arroz y cocina 20 minutos más, caldoso|Con el carbón el fuego no se baja: calcula el caldo generoso porque no puedes corregir deprisa.|olla-ferroviaria
 comida|Marmitako de la cuadrilla|pescado,verduras|6|CARBÓN|120|1 kg de bonito en dados;8 patatas cascadas;3 pimientos verdes;2 cebollas;3 cucharadas de choricero;Caldo de pescado y sal|Sofríe la cebolla y el pimiento en la olla;Añade las patatas cascadas y el choricero, cubre con caldo y cocina 1 hora y media;Aparta del carbón, añade el bonito y deja reposar 10 minutos tapado||olla-ferroviaria
 comida|Pollo de corral guisado|aves,verduras|6|CARBÓN|300|1 pollo de corral troceado;3 cebollas;3 zanahorias;1 cabeza de ajos;1 vaso de vino blanco;Laurel, aceite y sal|Dora el pollo en la olla con aceite;Añade la verdura, el vino y agua que cubra;Cocina 5 horas sobre el carbón: el de corral necesita todas||olla-ferroviaria
-comida|Caldo gallego|legumbres,verduras,carnes|8|CARBÓN|360|500 g de alubias blancas remojadas;500 g de grelos;5 patatas;300 g de lacón;1 hueso de jamón;Unto, aceite y sal|Pon las alubias con el lacón, el hueso y el unto cubiertos de agua;Cocina 4 horas sobre el carbón;Añade las patatas cascadas y los grelos y cocina 2 horas más||olla-ferroviaria
+comida|Caldo gallego al carbón|legumbres,verduras,carnes|8|CARBÓN|360|500 g de alubias blancas remojadas;500 g de grelos;5 patatas;300 g de lacón;1 hueso de jamón;Unto, aceite y sal|Pon las alubias con el lacón, el hueso y el unto cubiertos de agua;Cocina 4 horas sobre el carbón;Añade las patatas cascadas y los grelos y cocina 2 horas más||olla-ferroviaria
 
 desayuno|Avena cocida con fruta|fruta,cereales,lacteos|2||10|40 g de copos de avena;200 ml de agua o de leche semidesnatada;Fruta del día: manzana, pera, plátano, frutos rojos o kiwi;Canela al gusto;Nueces o almendras (un puñado pequeño)|Pon la avena y el líquido en un cazo a fuego medio.;Cuece 5 minutos removiendo, hasta que espese.;Si usas manzana o pera, trocéala y cuécela con la avena los últimos 3 minutos.;Sirve con la fruta cruda (plátano, kiwi, frutos rojos), la canela y los frutos secos.|Día 1: manzana y canela. Día 4: frutos rojos. Días 7 y 16: plátano y canela. Día 10: pera y canela. Día 13: kiwi y almendras. Día 19: manzana y nueces. Sin azúcar ni miel, si quieres más dulzor, usa el plátano muy maduro.|higado
 desayuno|Yogur con fruta y frutos secos|fruta,cereales,lacteos|2||3|1 yogur natural sin azúcar;Fruta del día: kiwi, pera, manzana, fresas o frutos rojos;Nueces o almendras (un puñado pequeño);Opcional: 1 cucharada de copos de avena|Pon el yogur en un bol.;Trocea la fruta y añádela.;Termina con los frutos secos troceados y la avena, si toca.|Día 2: nueces y kiwi. Día 5: nueces y pera. Día 9: avena y fresas. Día 12: nueces y manzana. Día 15: frutos rojos y nueces. Día 18: kiwi y almendras. Día 21: fresas y avena.|higado
@@ -889,7 +889,6 @@ merienda|Mojito|fruta|1|VASO||50 ml de ron blanco;10 hojas de hierbabuena;Media 
 merienda|Caipirinha|fruta|1|VASO||60 ml de cachaça;1 lima en ocho trozos;2 cucharadas de azúcar;Hielo picado|Machaca la lima con el azúcar en el propio vaso;Añade el hielo picado hasta arriba;Vierte la cachaça y remueve bien de abajo arriba||combinados
 merienda|Daiquiri clásico|fruta|1|COCTELERA||60 ml de ron blanco;25 ml de zumo de lima;15 ml de sirope de azúcar;Hielo|Pon todo en la coctelera con hielo abundante;Agita fuerte 12 segundos hasta que la coctelera escarche;Cuela en copa fría sin hielo||combinados
 merienda|Margarita|fruta|1|COCTELERA||50 ml de tequila;25 ml de triple seco;25 ml de zumo de lima;Sal para el borde;Hielo|Humedece el borde de la copa con lima y pásalo por sal;Agita el tequila, el triple seco y la lima con hielo;Cuela en la copa preparada||combinados
-merienda|Piña colada|fruta,lacteos|2|BATIDORA||100 ml de ron blanco;150 ml de zumo de piña;60 ml de crema de coco;200 g de hielo;Piña para decorar|Tritura todo hasta que quede cremoso y helado;Sirve en copa alta;Decora con un trozo de piña||combinados
 merienda|Negroni|fruta|1|VASO||30 ml de ginebra;30 ml de vermut rojo;30 ml de bitter rojo;Hielo;1 rodaja de naranja|Pon hielo en un vaso bajo y vierte las tres partes iguales;Remueve 20 segundos con cuchara;Exprime la piel de naranja encima y déjala dentro|Tres tercios iguales, nada más. Es el cóctel más fácil de recordar.|combinados
 merienda|Americano|fruta|1|VASO||40 ml de vermut rojo;40 ml de bitter rojo;Soda fría;Hielo;1 rodaja de naranja|Llena el vaso de hielo y vierte el vermut y el bitter;Completa con soda;Remueve suave y decora con la naranja||combinados
 merienda|Vermut preparado|fruta|1|VASO||100 ml de vermut rojo;Hielo;1 rodaja de naranja;1 aceituna rellena;Sifón o soda al gusto|Llena el vaso de hielo y vierte el vermut;Añade un golpe de sifón si lo quieres más ligero;Remata con la naranja y la aceituna en un palillo||combinados
@@ -969,6 +968,50 @@ tapa|Matrimonio de anchoa y boquerón|pescado|4|||6 anchoas en aceite;6 boqueron
 tapa|Pulpo a la vinagreta|pescado,verduras|4|NEVERA|120|400 g de pulpo cocido;1 pimiento rojo;1 pimiento verde;1 cebolleta;Aceite, vinagre de Jerez y sal|Corta el pulpo en rodajas finas;Pica las verduras en dados muy pequeños y haz la vinagreta;Mezcla y deja 2 horas en la nevera||tapas-frias
 tapa|Tomates cherry rellenos de queso|verduras,lacteos|4|NEVERA|60|20 tomates cherry grandes;150 g de queso crema;Albahaca;Pimienta;Sal en escamas|Corta la parte de arriba de los cherry y vacíalos con una cucharilla;Rellena con el queso mezclado con la albahaca picada;Enfría una hora y sirve con sal en escamas||tapas-frias
 tapa|Altramuces y encurtidos del aperitivo|legumbres,verduras|6|||300 g de altramuces;200 g de aceitunas;Pepinillos;Guindillas;Cebolletas en vinagre|Escurre todo y repártelo en cuencos pequeños;Sirve muy frío con el vermut;No tiene más misterio y nunca falla||tapas-frias
+comida|Judías blancas con almejas|legumbres,pescado|4|PRESIÓN|20|400 g de judías blancas remojadas;400 g de almejas;1 cebolla;2 dientes de ajo;1 vaso de vino blanco;Perejil, harina, aceite y sal|Pon las judías con la cebolla entera y agua que cubra dos dedos;Cierra y cocina 20 minutos desde que suba la válvula;Abre las almejas aparte con el vino y el ajo, liga con media cucharadita de harina y júntalo todo sin remover con cuchara|Mueve la olla por las asas en vez de remover: así las judías no se rompen.|olla-rapida
+comida|Judiones de La Granja|legumbres,carnes|6|PRESIÓN|25|500 g de judiones remojados 12 horas;1 oreja de cerdo;1 chorizo;150 g de panceta;1 cebolla;1 cabeza de ajos;Pimentón, laurel y sal|Pon los judiones con la carne, la cebolla, los ajos y el laurel cubiertos de agua fría;Cierra y cocina 25 minutos;Abre, añade el pimentón sofrito en un poco de aceite y deja reposar 10 minutos destapado||olla-rapida
+comida|Cocido montañés|legumbres,verduras,carnes|6|PRESIÓN|22|400 g de alubias blancas remojadas;500 g de berza;1 chorizo;1 morcilla;150 g de panceta;100 g de costilla;Pimentón y sal|Pon las alubias con el compango y agua que cubra;Cierra y cocina 22 minutos;Abre, añade la berza picada y cocina 6 minutos más sin tapar la válvula||olla-rapida
+comida|Berza andaluza|legumbres,verduras,carnes|6|PRESIÓN|22|300 g de garbanzos remojados;300 g de alubias remojadas;500 g de acelgas;1 chorizo;1 morcilla;150 g de tocino;Comino, pimentón y sal|Pon las legumbres con la carne y agua que cubra dos dedos;Cierra y cocina 22 minutos;Abre, añade las acelgas y el majado de comino y pimentón, y cocina 6 minutos más||olla-rapida
+comida|Michirones|legumbres,carnes|4|PRESIÓN|25|400 g de habas secas remojadas 24 horas;100 g de jamón en taquitos;1 chorizo;1 hueso de jamón;2 guindillas;Laurel, pimentón y sal|Pon las habas con el jamón, el chorizo, el hueso, el laurel y las guindillas;Cubre con agua y cierra: 25 minutos;Abre, añade el pimentón y deja reposar 10 minutos para que espese|Las habas secas necesitan 24 horas de remojo, no 12.|olla-rapida
+comida|Habas con jamón|legumbres,carnes|4|PRESIÓN|6|800 g de habas frescas desgranadas;150 g de jamón en taquitos;1 cebolleta;2 dientes de ajo;Aceite, menta y sal|Sofríe la cebolleta y el ajo en la olla destapada;Añade las habas, el jamón y medio vaso de agua;Cierra, cocina 6 minutos y termina con la menta picada||olla-rapida
+comida|Potaje de garbanzos con costilla|legumbres,carnes|6|PRESIÓN|18|400 g de garbanzos remojados;500 g de costilla de cerdo;1 cebolla;2 zanahorias;1 patata;Pimentón, laurel y sal|Dora la costilla en la olla y añade la cebolla y la zanahoria;Incorpora los garbanzos, el pimentón y agua caliente que cubra;Cierra, cocina 18 minutos y añade la patata cascada al abrir, 5 minutos más||olla-rapida
+comida|Alubias rojas con berza|legumbres,verduras|4|PRESIÓN|20|400 g de alubias rojas remojadas;300 g de berza;1 cebolla;1 puerro;1 pimiento verde;Pimentón, aceite y sal|Pon las alubias con la verdura picada y agua fría que cubra dos dedos;Cierra y cocina 20 minutos;Abre, añade la berza y cocina 6 minutos más||olla-rapida
+comida|Lentejas con morcilla|legumbres,carnes|4|PRESIÓN|8|300 g de lentejas;1 morcilla de cebolla;1 cebolla;2 zanahorias;1 patata;Pimentón, laurel y sal|Sofríe la cebolla y la zanahoria en la olla;Añade las lentejas, la patata, el pimentón, el laurel y agua dos dedos por encima;Coloca la morcilla entera encima, cierra y cocina 8 minutos|La morcilla entera y sin pinchar, o se deshará y teñirá el guiso.|olla-rapida
+comida|Lentejas con arroz|legumbres,cereales|4|PRESIÓN|8|250 g de lentejas;100 g de arroz;1 cebolla;1 zanahoria;1 tomate rallado;Pimentón, aceite y sal|Sofríe la cebolla, la zanahoria y el tomate;Añade las lentejas y agua abundante y cierra 8 minutos;Abre, incorpora el arroz y cuece destapado 15 minutos más||olla-rapida
+comida|Garbanzos con setas|legumbres,verduras|4|PRESIÓN|15|400 g de garbanzos remojados;300 g de setas variadas;1 cebolla;3 dientes de ajo;1 tomate rallado;Aceite y sal|Sofríe la cebolla y el tomate en la olla;Añade los garbanzos y agua caliente que cubra;Cierra 15 minutos y saltea las setas con el ajo aparte, para añadirlas al abrir||olla-rapida
+comida|Callos a la madrileña|carnes|6|PRESIÓN|40|1 kg de callos limpios;1 pata de ternera;200 g de chorizo;100 g de jamón;1 cebolla;Pimentón, guindilla, laurel y sal|Pon los callos y la pata con la cebolla y el laurel cubiertos de agua;Cierra y cocina 40 minutos;Abre, añade el chorizo, el jamón, el pimentón y la guindilla y cuece destapado 15 minutos para que ligue|De un día para otro están mejor: la gelatina de la pata espesa al enfriar.|olla-rapida
+comida|Lengua de ternera en salsa|carnes,verduras|4|PRESIÓN|40|1 lengua de ternera;2 cebollas;2 zanahorias;1 puerro;1 vaso de vino blanco;Laurel, harina, aceite y sal|Cuece la lengua 40 minutos cerrada con el laurel y agua que cubra;Pélala en caliente retirando la piel áspera y córtala en lonchas;Haz la salsa con la verdura pochada y el vino, tritúrala y calienta dentro las lonchas|Hay que pelarla recién sacada: en frío no hay quien le quite la piel.|olla-rapida
+comida|Codillo con patatas|carnes,verduras|4|PRESIÓN|35|2 codillos de cerdo;4 patatas;2 cebollas;3 zanahorias;1 vaso de cerveza;Laurel, pimienta y sal|Pon los codillos con la cebolla, la zanahoria, el laurel y la cerveza, y agua hasta cubrir;Cierra y cocina 35 minutos;Abre, añade las patatas cascadas y cocina 6 minutos más||olla-rapida
+comida|Lacón con grelos|carnes,verduras|6|PRESIÓN|40|800 g de lacón desalado;500 g de grelos;4 patatas;1 chorizo;Unto o aceite;Sal|Desala el lacón 24 horas cambiando el agua tres veces;Cuécelo cerrado 40 minutos con el chorizo;Abre, añade las patatas y los grelos y cuece destapado 15 minutos||olla-rapida
+comida|Jarrete de cordero al vino|carnes|4|PRESIÓN|30|4 jarretes de cordero;2 cebollas;3 zanahorias;300 ml de vino tinto;Caldo de carne;Romero, harina, aceite y sal|Enharina y dora los jarretes en la olla;Añade la verdura picada, el vino y deja evaporar;Cubre con caldo, cierra y cocina 30 minutos||olla-rapida
+comida|Caldereta de cordero|carnes,verduras|6|PRESIÓN|25|1,2 kg de cordero troceado;3 cebollas;2 pimientos rojos;4 dientes de ajo;1 vaso de vino blanco;Pimentón, laurel, aceite y sal|Dora el cordero en la olla con aceite generoso;Añade la cebolla, el pimiento y el ajo y sofríe;Incorpora el pimentón fuera del fuego, el vino y agua que casi cubra, cierra 25 minutos||olla-rapida
+comida|Cochifrito de cordero|carnes|4|PRESIÓN|20|1 kg de cordero en trozos pequeños;1 cebolla;4 dientes de ajo;1 cucharadita de pimentón;Zumo de 1 limón;Perejil, aceite y sal|Dora el cordero con el ajo en la olla destapada;Añade la cebolla, el pimentón y medio vaso de agua;Cierra 20 minutos y termina con el limón y el perejil, dejando reducir destapado||olla-rapida
+comida|Estofado de jabalí|carnes,verduras|6|PRESIÓN|40|1,2 kg de jabalí en dados;3 cebollas;3 zanahorias;500 ml de vino tinto;2 clavos;Tomillo, laurel, harina y sal|Marina la carne la noche anterior con el vino, el laurel y el tomillo;Escurre, enharina y dórala en la olla;Añade la verdura y el vino de la marinada, cierra y cocina 40 minutos|El jabalí sin marinar sabe demasiado fuerte: la noche anterior no se perdona.|olla-rapida
+comida|Ternera a la jardinera|carnes,verduras|4|PRESIÓN|25|800 g de ternera en dados;3 zanahorias;200 g de guisantes;2 patatas;1 cebolla;1 vaso de vino blanco;Caldo y sal|Dora la carne y añade la cebolla y la zanahoria;Riega con el vino y cubre con caldo, cierra 25 minutos;Abre, añade las patatas y los guisantes y cocina 5 minutos más||olla-rapida
+comida|Redondo de ternera en salsa|carnes,verduras|6|PRESIÓN|35|1 kg de redondo atado;2 cebollas;3 zanahorias;1 puerro;1 vaso de vino blanco;Caldo, aceite y sal|Dora el redondo por todas sus caras en la olla;Añade la verdura, el vino y caldo hasta media altura;Cierra 35 minutos, deja enfriar antes de cortarlo en lonchas finas y tritura la salsa|En frío se corta fino y no se desmiga: córtalo al día siguiente y recaliéntalo en su salsa.|olla-rapida
+comida|Lomo en salsa de cebolla|carnes,verduras|4|PRESIÓN|20|800 g de cinta de lomo en un trozo;4 cebollas en juliana;1 vaso de vino blanco;2 dientes de ajo;Laurel, aceite y sal|Dora el lomo entero en la olla y resérvalo;Pocha las cebollas con el ajo hasta que empiecen a dorarse;Devuelve la carne, añade el vino y el laurel, cierra 20 minutos y tritura la salsa||olla-rapida
+comida|Pollo al ajillo|aves|4|PRESIÓN|10|1 pollo troceado;8 dientes de ajo;1 vaso de vino blanco;1 hoja de laurel;Perejil, aceite y sal|Dora el pollo en la olla con los ajos sin pelar, aplastados;Añade el vino y el laurel;Cierra 10 minutos y reduce destapado un par de minutos con el perejil||olla-rapida
+comida|Pollo con verduras|aves,verduras|4|PRESIÓN|12|1 pollo troceado;2 zanahorias;1 calabacín;1 pimiento rojo;1 cebolla;Caldo, tomillo y sal|Dora el pollo y resérvalo;Sofríe la verdura en dados en la olla;Devuelve el pollo con medio vaso de caldo, cierra 12 minutos||olla-rapida
+comida|Conejo con tomate|carnes|4|PRESIÓN|15|1 conejo troceado;600 g de tomate triturado;1 cebolla;4 dientes de ajo;1 vaso de vino blanco;Orégano, aceite y sal|Dora el conejo con el ajo en la olla;Añade la cebolla, el vino y el tomate;Cierra 15 minutos y reduce destapado si queda líquido||olla-rapida
+comida|Patatas a la riojana|verduras,carnes|4|PRESIÓN|8|6 patatas cascadas;2 chorizos;1 cebolla;1 pimiento verde;2 dientes de ajo;Pimentón, laurel, aceite y sal|Sofríe la cebolla, el ajo y el pimiento y añade el chorizo en rodajas;Incorpora las patatas cascadas, el pimentón y agua que casi cubra;Cierra 8 minutos y deja reposar antes de servir|Casca las patatas con el cuchillo y tira: el almidón que sueltan es lo que liga el caldo.|olla-rapida
+comida|Patatas con bacalao|verduras,pescado|4|PRESIÓN|8|5 patatas cascadas;300 g de bacalao desalado;1 cebolla;1 pimiento verde;2 dientes de ajo;Pimentón, aceite y sal|Sofríe la cebolla, el pimiento y el ajo y añade el pimentón;Incorpora las patatas y agua que casi cubra, cierra 8 minutos;Abre, añade el bacalao desmigado y deja 5 minutos con la olla apagada||olla-rapida
+comida|Menestra de verduras|verduras|4|PRESIÓN|5|300 g de judías verdes;200 g de guisantes;3 zanahorias;2 alcachofas;1 puerro;100 g de jamón;Aceite y sal|Sofríe el puerro y el jamón en la olla;Añade el resto de verduras y medio vaso de agua;Cierra solo 5 minutos y abre enseguida para que no se pasen|Cinco minutos y ni uno más: la verdura en la exprés se pasa en un suspiro.|olla-rapida
+comida|Pisto rápido|verduras|4|PRESIÓN|6|1 calabacín;1 berenjena;2 pimientos;1 cebolla;600 g de tomate triturado;Aceite, azúcar y sal|Sofríe la cebolla y los pimientos en la olla;Añade el calabacín y la berenjena en dados y el tomate;Cierra 6 minutos y reduce destapado para que evapore el agua||olla-rapida
+comida|Repollo con patatas y pimentón|verduras|4|PRESIÓN|6|1 repollo mediano;4 patatas;4 dientes de ajo;1 cucharadita de pimentón;Aceite, vinagre y sal|Pon el repollo picado y las patatas en dados con un vaso de agua y sal;Cierra 6 minutos;Escurre y riega con el refrito de ajo, pimentón y unas gotas de vinagre||olla-rapida
+comida|Arroz meloso de marisco|cereales,pescado|4|PRESIÓN|7|350 g de arroz;1 l de caldo de pescado;300 g de gambas;300 g de mejillones;1 sepia pequeña;1 tomate rallado;Azafrán y sal|Sofríe la sepia y el tomate en la olla;Añade el arroz y el caldo caliente, tres medidas por una de arroz;Cierra 7 minutos, abre y añade las gambas y los mejillones con el calor residual|Tres partes de caldo por una de arroz si lo quieres meloso; dos si lo quieres seco.|olla-rapida
+comida|Fideuá rápida|cereales,pescado|4|PRESIÓN|5|350 g de fideos del número 2;800 ml de caldo de pescado;300 g de rape en dados;200 g de gambas;1 tomate rallado;Azafrán, ajo y sal|Sofríe el ajo, el tomate y el rape en la olla;Añade los fideos, remueve y vierte el caldo caliente;Cierra 5 minutos, abre y reparte las gambas, que se hacen solas||olla-rapida
+comida|Sepia con patatas|pescado,verduras|4|PRESIÓN|15|800 g de sepia limpia en trozos;4 patatas cascadas;1 cebolla;2 dientes de ajo;1 tomate rallado;Pimentón, azafrán y sal|Sofríe la cebolla, el ajo y el tomate;Añade la sepia y deja que suelte su agua;Incorpora las patatas, el pimentón y caldo que casi cubra, cierra 15 minutos||olla-rapida
+comida|Chipirones encebollados|pescado,verduras|4|PRESIÓN|12|800 g de chipirones limpios;4 cebollas en juliana;1 vaso de vino blanco;2 dientes de ajo;Aceite y sal|Pocha las cebollas con el ajo en la olla destapada, sin prisa;Añade los chipirones y el vino;Cierra 12 minutos y deja reposar antes de servir||olla-rapida
+comida|Bonito con tomate|pescado,verduras|4|PRESIÓN|4|700 g de bonito en dados;800 g de tomate triturado;2 cebollas;1 pimiento verde;Azúcar, aceite y sal|Haz la salsa sofriendo la cebolla y el pimiento y añadiendo el tomate;Cierra la olla 4 minutos solo con la salsa;Abre, añade el bonito y deja 5 minutos con la olla apagada y tapada|El bonito no se cuece: se hace con el calor que queda. Si hierve, se seca.|olla-rapida
+comida|Sopa de cocido|cereales,carnes|6|PRESIÓN|30|Huesos de jamón y de ternera;1 carcasa de pollo;100 g de garbanzos;1 puerro;2 zanahorias;150 g de fideos;Hierbabuena y sal|Pon los huesos, el pollo, los garbanzos y la verdura con 2,5 litros de agua;Cierra y cocina 30 minutos;Cuela, desgrasa y cuece los fideos en el caldo 3 minutos. Hierbabuena al servir||olla-rapida
+cena|Sopa de ajo|cereales,huevos|4|PRESIÓN|5|200 g de pan duro;6 dientes de ajo;100 g de jamón en taquitos;1 cucharadita de pimentón;4 huevos;1 l de caldo;Aceite y sal|Dora el ajo laminado y el jamón en la olla y añade el pimentón fuera del fuego;Incorpora el pan y el caldo, cierra 5 minutos;Abre, casca los huevos encima y tapa 3 minutos sin presión para que cuajen||olla-rapida
+cena|Crema de champiñones|verduras,lacteos|4|PRESIÓN|6|500 g de champiñones;1 cebolla;1 patata;1 puerro;Caldo de verduras;100 ml de nata ligera;Aceite y sal|Sofríe la cebolla y el puerro en la olla;Añade los champiñones y la patata y caldo a media altura;Cierra 6 minutos, tritura y añade la nata al final||olla-rapida
+cena|Crema de guisantes y menta|verduras|4|PRESIÓN|5|500 g de guisantes;1 puerro;1 patata;Caldo de verduras;Unas hojas de menta;Aceite y sal|Sofríe el puerro en la olla;Añade los guisantes, la patata y caldo a media altura;Cierra 5 minutos, tritura con la menta y pasa por el chino||olla-rapida
+cena|Crema de zanahoria y jengibre|verduras|4|PRESIÓN|7|700 g de zanahorias;1 cebolla;1 patata;1 trozo de jengibre;Caldo de verduras;Aceite y sal|Sofríe la cebolla y el jengibre rallado;Añade la zanahoria y la patata en rodajas y caldo a media altura;Cierra 7 minutos y tritura||olla-rapida
+cena|Caldereta de pescado|pescado,verduras|4|PRESIÓN|6|600 g de rape o merluza;300 g de gambas;3 patatas;1 cebolla;2 tomates;1 pimiento;Azafrán, ajo y sal|Sofríe la cebolla, el pimiento y el tomate en la olla;Añade las patatas cascadas y caldo que cubra, cierra 6 minutos;Abre, añade el pescado y las gambas y deja 5 minutos con la olla apagada||olla-rapida
+desayuno|Arroz con leche exprés|lacteos,cereales|4|PRESIÓN|12|180 g de arroz redondo;1 l de leche entera;1 rama de canela;La piel de 1 limón;120 g de azúcar;Canela en polvo|Pon el arroz, la leche, la canela y el limón en la olla sin llenar más de la mitad;Cierra y cocina 12 minutos;Abre, añade el azúcar y remueve a fuego suave hasta que espese|Nunca llenes la olla más de la mitad con leche: sube mucho y puede atascar la válvula.|olla-rapida
+merienda|Flan al vapor en la olla|huevos,lacteos|6|PRESIÓN|8|6 huevos;750 ml de leche;180 g de azúcar;1 rama de canela;Caramelo líquido|Bate los huevos con el azúcar y la leche infusionada ya fría, y cuela dos veces;Vierte en la flanera caramelizada y tápala bien con papel de aluminio;Pon un vaso de agua en la olla, mete la flanera sobre la rejilla y cierra 8 minutos|La flanera bien tapada, o el vapor le cae encima y lo deja aguado.|olla-rapida
+desayuno|Compota de pera al vino|fruta|4|PRESIÓN|6|6 peras;300 ml de vino tinto;100 g de azúcar;1 rama de canela;La piel de 1 naranja;2 clavos|Pela las peras y déjalas enteras con el rabo;Ponlas en la olla con el vino, el azúcar y las especias;Cierra 6 minutos y reduce el almíbar destapado al abrir||olla-rapida
 `.trim();
 
 /* Plan de 21 días y listas de la compra, traídos de la app del hígado. */
@@ -987,7 +1030,7 @@ const SECCIONES_BASE = [
   {id:'tapas',            nombre:'Tapas Air Fryer',    icono:'🫒'},
   {id:'tapas-frias',      nombre:'Tapas frías',        icono:'🧊'},
   {id:'postres',          nombre:'Postres',            icono:'🍰'},
-  {id:'olla-rapida',      nombre:'Olla rápida',        icono:'⏲️'},
+  {id:'olla-rapida',      nombre:'Olla exprés',        icono:'⏲️'},
   {id:'olla-ferroviaria', nombre:'Olla ferroviaria',   icono:'🔥'},
   {id:'combinados',       nombre:'Combinados y 0,0',    icono:'🍹'},
   {id:'licores',          nombre:'Licores caseros',    icono:'🍶'}
@@ -1123,7 +1166,17 @@ async function guardarAjustes(){ return escribirClave(CLAVE_AJUSTES, ajustes); }
 /* Devuelve la receta con los grados y tiempos que haya puesto el usuario. */
 function conAjustes(r){
   const a = ajustes[r.id];
-  if(!a) return r;
+  if(!a){
+    // Sin ajuste propio: si la receta va a presión, se adapta a la olla que tengas.
+    const f = FACTOR_OLLA[tipoOlla] || 1;
+    if(r.temp === 'PRESIÓN' && f !== 1 && r.min){
+      const x = Object.assign({}, r);
+      x.min = Math.round(r.min * f);
+      if(x.etapas) x.etapas = x.etapas.map(e => Object.assign({}, e, {min: Math.round(e.min * f)}));
+      return x;
+    }
+    return r;
+  }
   const x = Object.assign({}, r);
   if(a.temp !== undefined) x.temp = a.temp;
   if(a.min !== undefined) x.min = a.min;
@@ -1424,7 +1477,7 @@ function lecturaDe(r){
 const ETIQUETA_MODO = {
   'CONGELADOR': ['congelador', 'congelación'],
   'MACERAR':    ['maceración', 'en maceración'],
-  'PRESIÓN':    ['olla rápida', 'en presión'],
+  'PRESIÓN':    ['', 'en presión'],
   'BAJA':       ['potencia', 'cocción lenta'],
   'ALTA':       ['potencia', 'cocción lenta'],
   'CARBÓN':     ['al carbón', 'sobre el fuego'],
@@ -1440,6 +1493,8 @@ function medidasDe(r){
   const et = (!gradosNum(r) && r.temp) ? (ETIQUETA_MODO[r.temp] || ['preparación', 'tiempo']) : null;
   if(gradosNum(r)){
     c.push(`<div><b>${r.temp}°C</b><small>temperatura</small></div>`);
+  }else if(r.temp === 'PRESIÓN'){
+    c.push(`<div><b style="font-size:17px">PRESIÓN</b><small>${tipoOlla === 'rapida' ? 'olla rápida' : 'olla exprés'}</small></div>`);
   }else if(r.temp){
     c.push(`<div><b style="font-size:17px">${escapar(r.temp)}</b><small>${et[0]}</small></div>`);
   }
@@ -1776,6 +1831,14 @@ $('fotoCamara').addEventListener('change', recibirFotoRapida);
 
 
 /* ---------- plan de 21 días y lista de la compra ---------- */
+/* Los tiempos del apartado están tomados con olla RÁPIDA, la de dos anillos.
+   Una olla exprés tradicional, de un anillo, trabaja a menos presión y pide
+   aproximadamente el doble de tiempo. */
+const CLAVE_OLLA = 'recetario:olla';
+let tipoOlla = 'expres';   // la olla de Fer: exprés tradicional, de un anillo
+const FACTOR_OLLA = {rapida: 1, expres: 2};
+const NOMBRE_OLLA = {rapida: 'Rápida · 2 anillos', expres: 'Exprés · 1 anillo'};
+
 const CLAVE_COMPRA = 'recetario:compra';
 const CLAVE_ORDEN = 'recetario:ordencompra';
 let compraMarcas = {};
@@ -1808,6 +1871,22 @@ function pintarExtras(){
       + '<button class="btn" id="verCompra">🛒 Lista de la compra</button>';
     $('verPlan').addEventListener('click', abrirPlan);
     $('verCompra').addEventListener('click', abrirCompra);
+  }else if(seccionActual === 'olla-rapida'){
+    e.innerHTML = '<div class="seg" style="width:100%;margin:0">'
+      + ['rapida','expres'].map(k =>
+          `<button data-olla="${k}" aria-pressed="${k === tipoOlla}">${NOMBRE_OLLA[k]}</button>`).join('')
+      + '</div>'
+      + '<p class="pista" style="width:100%;margin:8px 0 0">'
+      + (tipoOlla === 'rapida'
+          ? 'Tiempos para olla rápida, la de <b>dos anillos</b>, desde que sube la válvula.'
+          : 'Tiempos <b>doblados</b> para olla exprés tradicional, la de <b>un anillo</b>, que trabaja a menos presión. Es una orientación: comprueba el punto la primera vez.')
+      + '</p>';
+    e.querySelectorAll('[data-olla]').forEach(b => b.addEventListener('click', async () => {
+      tipoOlla = b.dataset.olla;
+      await escribirClave(CLAVE_OLLA, tipoOlla);
+      pintarExtras();
+      pintarRejilla();
+    }));
   }else if(seccionActual === 'olla-ferroviaria'){
     e.innerHTML = '<button class="btn" id="verFerro">🛒 Lista de la compra</button>';
     $('verFerro').addEventListener('click', abrirFerro);
@@ -2679,6 +2758,8 @@ $('btnActualizar').addEventListener('click', async () => {
   $('version').textContent = 'Versión ' + VERSION;
 
 
+  const to = await leerClave(CLAVE_OLLA);
+  if(to === 'rapida' || to === 'expres') tipoOlla = to;
   const fe = await leerClave(CLAVE_FERRO);
   if(fe && typeof fe === 'object'){
     ferro.recetas = Array.isArray(fe.recetas) ? fe.recetas : [];
