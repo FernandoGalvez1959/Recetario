@@ -53,6 +53,26 @@ button{cursor:pointer}
   display:grid;place-items:center;flex:0 0 auto;font-size:14px;color:#fff}
 .item[aria-pressed="true"] .tick{background:var(--oliva);border-color:var(--oliva)}
 .item[aria-pressed="true"] .lbl{text-decoration:line-through;color:var(--gris)}
+.botella{background:var(--papel);border:1px solid var(--linea);border-radius:16px;
+  padding:14px 15px;margin-bottom:11px;position:relative}
+.botella.probado{border-color:var(--oliva);box-shadow:inset 3px 0 0 var(--oliva)}
+.botella h3{margin:0 0 2px;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.25;padding-right:46px}
+.botella .alm{font-size:13px;color:var(--gris);margin:0 0 9px}
+.botella .precio{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.botella .precio small{font-size:11px;font-weight:500;color:var(--gris);margin-left:5px}
+.botella .cata{font-size:15px;line-height:1.4;margin:9px 0 0}
+.botella .misnotas{background:#EFF2E9;border-left:3px solid var(--oliva-2);padding:9px 11px;
+  border-radius:0 8px 8px 0;font-size:15px;margin:10px 0 0;white-space:pre-wrap}
+.medallas{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+.medalla{font-size:11px;font-weight:600;background:#F4E7C8;color:#6B4A12;border-radius:5px;padding:3px 8px}
+.marcaProbado{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;
+  border:2px solid var(--linea);background:var(--papel);font-size:17px;line-height:1;
+  display:grid;place-items:center;color:var(--gris)}
+.botella.probado .marcaProbado{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.botonesAceite{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.botonesAceite button,.botonesAceite a{flex:1 1 130px;text-align:center;border:1px solid var(--linea);
+  background:var(--papel);border-radius:10px;padding:10px;font-weight:600;font-size:14px;
+  color:var(--tinta);text-decoration:none}
 .grupoCompra{margin:18px 0 2px;font-size:14px;font-weight:700;color:var(--paprika);
   display:flex;align-items:center;gap:8px}
 .grupoCompra span{flex:1}
@@ -345,6 +365,54 @@ textarea{min-height:104px;resize:vertical;line-height:1.45}
   </div>
 </div>
 
+<div class="capa" id="capaAceite" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="tituloAceite">
+    <header>
+      <h2 id="tituloAceite">Añadir aceite</h2>
+      <button class="cerrar" data-cerrar="capaAceite" aria-label="Cerrar">&times;</button>
+    </header>
+    <div class="contenido">
+      <label for="acN">Nombre</label>
+      <input id="acN" type="text" placeholder="Oro de Cánava Cosecha Temprana">
+      <label for="acAlm">Almazara o marca</label>
+      <input id="acAlm" type="text" placeholder="SCA Nuestra Señora de los Remedios">
+      <label for="acZona">Dónde se hace</label>
+      <input id="acZona" type="text" placeholder="Jimena, Jaén · Sierra Mágina">
+      <label for="acPrecio">Precio aproximado</label>
+      <input id="acPrecio" type="text" placeholder="15 € la botella de 500 ml">
+      <label for="acWeb">Página web</label>
+      <input id="acWeb" type="text" inputmode="url" placeholder="https://...">
+      <label for="acPremios">Premios</label>
+      <input id="acPremios" type="text" placeholder="Uno por línea o separados por comas">
+      <label for="acNota">Cómo es</label>
+      <textarea id="acNota" placeholder="Frutado verde, almendra, picante medio…"></textarea>
+      <p class="error" id="acError" role="alert"></p>
+      <div class="acciones">
+        <button class="btn principal" id="acGuardar">Guardar</button>
+        <button class="btn peligro" id="acBorrar" hidden>Borrar este aceite</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="capa" id="capaNota" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="tituloNota">
+    <header>
+      <h2 id="tituloNota">Mis notas</h2>
+      <button class="cerrar" data-cerrar="capaNota" aria-label="Cerrar">&times;</button>
+    </header>
+    <div class="contenido">
+      <p class="pista" id="notaQue" style="margin-top:0;color:var(--tinta);font-weight:600"></p>
+      <label for="notaTexto">Qué te pareció</label>
+      <textarea id="notaTexto" placeholder="Dónde lo compraste, qué te costó, con qué lo probaste, si repetirías…"></textarea>
+      <div class="acciones">
+        <button class="btn principal" id="notaGuardar">Guardar</button>
+        <button class="btn peligro" id="notaBorrar">Borrar la nota</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="capa" id="capaPlan" hidden>
   <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="tituloPlan">
     <header>
@@ -462,7 +530,7 @@ textarea{min-height:104px;resize:vertical;line-height:1.45}
    1. Catálogo
    Formato: momento|nombre|tipos|raciones|°C|min|ingredientes|pasos|consejo
    ============================================================ */
-const VERSION = '8.5 · 03-12-2026';
+const VERSION = '9.0 · 11-12-2026';
 
 const CRUDO = `
 desayuno|Tostada de tomate y aceite|cereales,verduras|1|180|5|2 rebanadas de pan de hogaza;1 tomate maduro rallado;1 cucharada de aceite de oliva virgen extra;Sal|Tuesta el pan 5 minutos a 180°C dándole la vuelta a mitad;Escurre el tomate rallado y extiéndelo sobre el pan;Riega con el aceite y sala al gusto|Escurre bien el tomate o el pan se reblandece en dos minutos.
@@ -1021,6 +1089,100 @@ const PLAN_MERIENDA = ["Un puñado de nueces (6-8)", "Un puñado de almendras", 
 const PLAN_COMPRA = {"1": [{"t": "Verduras", "i": ["Brócoli", "Calabacín", "Calabaza", "Espárragos", "Espinacas", "Puerros", "Zanahorias", "Lechuga y ensalada variada", "Tomates", "Pimientos", "Cebollas y ajo"]}, {"t": "Fruta", "i": ["Manzanas", "Kiwis", "Peras", "Plátanos", "Frutos rojos", "Limones"]}, {"t": "Pescado y carne", "i": ["Merluza", "Sardinas", "Pescado blanco para la cena", "Atún en lata al natural", "Salmón", "Pollo (pechuga y muslos)", "Pavo"]}, {"t": "Legumbres y cereales", "i": ["Lentejas", "Garbanzos", "Judías blancas", "Avena", "Arroz integral", "Pasta integral", "Pan integral", "Patatas"]}, {"t": "Lácteos y huevos", "i": ["Yogur natural sin azúcar", "Huevos"]}, {"t": "Despensa", "i": ["Aceite de oliva virgen extra", "Nueces", "Aguacates", "Canela", "Especias y hierbas (laurel, pimentón, comino, orégano, tomillo, perejil)"]}], "2": [{"t": "Verduras", "i": ["Pimientos", "Champiñones", "Espinacas", "Calabaza", "Zanahorias", "Calabacín", "Guisantes", "Espárragos", "Puerros", "Lechuga y ensalada variada", "Tomates", "Cebollas, ajo y perejil"]}, {"t": "Fruta", "i": ["Peras", "Fresas", "Kiwis", "Manzanas", "Plátanos", "Limones"]}, {"t": "Pescado y carne", "i": ["Bacalao", "Pechuga de pavo", "Caballa", "Gambas", "Merluza", "Salmón", "Pollo"]}, {"t": "Legumbres y cereales", "i": ["Alubias pintas", "Lentejas", "Garbanzos", "Avena", "Arroz integral", "Pasta integral", "Pan integral", "Patatas"]}, {"t": "Lácteos y huevos", "i": ["Yogur natural sin azúcar", "Queso fresco", "Huevos"]}, {"t": "Despensa", "i": ["Aceite de oliva virgen extra", "Nueces", "Almendras", "Aguacates", "Canela", "Harina (una cucharada)", "Especias y hierbas (laurel, pimentón, comino, orégano, tomillo, perejil)"]}], "3": [{"t": "Verduras", "i": ["Brócoli", "Calabaza", "Acelgas", "Champiñones", "Espárragos", "Judías verdes", "Calabacín", "Zanahorias", "Puerros", "Espinacas", "Tomates", "Pepino", "Lechuga y ensalada variada", "Cebollas y ajo"]}, {"t": "Fruta", "i": ["Plátanos", "Manzanas", "Kiwis", "Fresas", "Frutos rojos", "Limones"]}, {"t": "Pescado y carne", "i": ["Salmón", "Bacalao", "Merluza", "Caballa o sardinas", "Atún en lata al natural", "Pollo", "Pavo"]}, {"t": "Legumbres y cereales", "i": ["Lentejas", "Alubias blancas", "Garbanzos", "Avena", "Arroz integral", "Pasta integral", "Pan integral", "Patatas"]}, {"t": "Lácteos y huevos", "i": ["Yogur natural sin azúcar", "Queso fresco", "Huevos"]}, {"t": "Despensa", "i": ["Aceite de oliva virgen extra", "Nueces", "Almendras", "Aguacates", "Tomate triturado natural", "Canela", "Especias y hierbas (laurel, pimentón, comino, orégano, tomillo, perejil)"]}]};
 const PLAN_SITIOS = {o:'Otero', g:'Gijón'};
 
+/* Aceites de oliva virgen extra 100% picual, de cosecha temprana (octubre),
+   extracción mecánica en frío. Precios orientativos de la botella de 500 ml
+   en diciembre de 2026: cambian con la campaña y con la tienda. */
+const ACEITES = [
+ {id:'a01', n:'Picualia Premium Reserva', alm:'Agrícola de Bailén Virgen de Zocueca', zona:'Bailén, Jaén · DOP Sierra Mágina',
+  precio:'16,50 – 19 €', web:'https://tienda.picualia.com/',
+  premios:['Alimentos de España 2026: Mejor AOVE de España','Mejor Frutado Verde Amargo'],
+  nota:'El más laureado de la campaña. Frutado verde muy intenso, con tomatera, hierba recién cortada y almendra. Amargo y picante marcados.'},
+ {id:'a02', n:'El Santuario de Mágina Selección Temprana', alm:'SCA San Isidro Labrador', zona:'Sierra Mágina, Jaén',
+  precio:'15 – 18 €', web:'',
+  premios:['EVOOLEUM 2026: mejor picual del mundo, 95 puntos','Top 10 mundial'],
+  nota:'Aceituna recogida en verde en la sierra. El picual mejor puntuado de la guía EVOOLEUM de este año.'},
+ {id:'a03', n:'Oro Bailén Reserva Familiar Picual', alm:'Aceites Oro Bailén Galgón 99', zona:'Villanueva de la Reina, Jaén',
+  precio:'11,50 – 16,90 €', web:'https://www.orobailen.com/',
+  premios:['Jaén Selección 2026','Mario Solinas 2024: primer premio envasadores','EVOOLEUM: tercer premio'],
+  nota:'El clásico de referencia y de los más fáciles de encontrar. Tomate, manzana y almendra, amargor medio y picante elegante.'},
+ {id:'a04', n:'Jabalcuz Gran Selección', alm:'Cooperativa Sierra de la Pandera', zona:'Los Villares, Jaén · Sierra Sur',
+  precio:'13 – 18 €', web:'',
+  premios:['Jaén Selección 2026','EVOOLEUM 2026: puesto 8 del mundo, 95 puntos'],
+  nota:'El picual con más músculo de las cooperativas. Aceituna de octubre molturada el mismo día, en horas. Muy aromático.'},
+ {id:'a05', n:'Tierras de Canena Picual', alm:'SCA San Marcos', zona:'Canena, Jaén · La Loma',
+  precio:'12 – 16 €', web:'',
+  premios:['Jaén Selección 2026'],
+  nota:'De la zona de mayor producción del mundo. Captura muy bien el aroma de la aceituna fresca.'},
+ {id:'a06', n:'Campos de Biatia La Dama Íbera', alm:'SCA Oleícola Baeza', zona:'Baeza, Jaén',
+  precio:'15 – 18 €', web:'',
+  premios:['Jaén Selección 2026','Edición limitada premiada como mejor AOVE del mundo en 2023'],
+  nota:'Edición limitada de Baeza, de las más buscadas cada campaña.'},
+ {id:'a07', n:'Oro de Cánava Cosecha Temprana', alm:'SCA Nuestra Señora de los Remedios', zona:'Jimena, Jaén · Sierra Mágina',
+  precio:'14 – 16 €', web:'',
+  premios:['Jaén Selección 2026'],
+  nota:'Cooperativa pequeña de Sierra Mágina. Picual de altura, fresco y con buen punto de hierba.'},
+ {id:'a08', n:'Puerta de las Villas Picual Temprano', alm:'SCA San Vicente', zona:'Mogón, Villacarrillo, Jaén',
+  precio:'15 – 17 €', web:'',
+  premios:['Jaén Selección 2026 (ecológico)'],
+  nota:'Ecológico y de edición limitada. Sierra de las Villas, cosecha muy temprana.'},
+ {id:'a09', n:'Balcón del Guadalquivir Premium', alm:'SCA San Felipe Apóstol', zona:'Baeza, Jaén',
+  precio:'13 – 16 €', web:'',
+  premios:['Jaén Selección 2026 (ecológico)'],
+  nota:'El otro ecológico premiado este año. También lo hacen en lata de 3 litros para el consumo diario.'},
+ {id:'a10', n:'Aceites Sierra de Santo Tomé', alm:'SCA Santo Tomás Apóstol', zona:'Santo Tomé, Jaén',
+  precio:'13 – 16 €', web:'',
+  premios:['Jaén Selección 2026'],
+  nota:'Cooperativa del alto Guadalquivir, junto a Cazorla. Picual de montaña.'},
+ {id:'a11', n:'Castillo de Canena Reserva Familiar Picual', alm:'Castillo de Canena', zona:'Canena, Jaén',
+  precio:'16,80 – 24 €', web:'https://www.castillodecanena.com/',
+  premios:['Mejor almazara del mundo 2022','Presente en Harrods y Fortnum & Mason'],
+  nota:'La marca española más internacional. Elegante más que bruto: si el picual te resulta áspero, empieza por este.'},
+ {id:'a12', n:'Melgarejo Premium Picual', alm:'Aceites Campoliva (Melgarejo)', zona:'Pegalajar, Jaén · Sierra Mágina',
+  precio:'12 – 20,50 €', web:'',
+  premios:['Premiado de forma habitual en Olive Japan y NYIOOC'],
+  nota:'Frutado verde intenso, hoja de olivo y tomate verde. De los más regulares campaña tras campaña.'},
+ {id:'a13', n:'Nobleza del Sur Ecológico Day', alm:'Nobleza del Sur', zona:'Castellar, Jaén',
+  precio:'19 – 20 €', web:'',
+  premios:['Más de 40 premios nacionales e internacionales desde 2012'],
+  nota:'Se recoge en los primeros días de octubre. Ecológico, de los más caros de la lista y de los más intensos.'},
+ {id:'a14', n:'Nobleza del Sur Tradición 1640', alm:'Nobleza del Sur', zona:'Castellar, Jaén',
+  precio:'12,98 – 14,45 €', web:'',
+  premios:['Línea premiada de la misma casa'],
+  nota:'La entrada de gama de la casa. Buena relación precio y calidad para gastar sin remordimiento.'},
+ {id:'a15', n:'Cortijo de Suerte Alta Picual', alm:'Cortijo de Suerte Alta', zona:'Albendín, Baena, Córdoba · DOP Baena',
+  precio:'11,50 – 19 €', web:'',
+  premios:['Oro en los Premios a la Calidad de la DO Baena 2026'],
+  nota:'Ecológico desde 1996, con almazara en la propia finca. Amargor y picante moderados, almendra y cítricos. El más suave de los intensos.'},
+ {id:'a16', n:'Olibaeza Premium Patrimonio Dorado', alm:'SCA El Alcázar', zona:'Baeza, Jaén',
+  precio:'15,90 – 21 €', web:'',
+  premios:['Línea premium premiada en concursos nacionales'],
+  nota:'Cooperativa de Baeza con una línea premium muy cuidada. Se vende también en estuche de regalo.'},
+ {id:'a17', n:'Fuenroble Picual', alm:'Olivar de Segura', zona:'DOP Sierra de Segura, Jaén',
+  precio:'12 – 16 €', web:'',
+  premios:['Entre los mejores AOVE de España 2026'],
+  nota:'De la Sierra de Segura, la denominación más alta de Jaén. Cosecha temprana de olivar de montaña.'},
+ {id:'a18', n:'Señorío de Camarasa', alm:'Cooperativa de Sierra Mágina', zona:'Sierra Mágina, Jaén',
+  precio:'12 – 16 €', web:'',
+  premios:['Premiado en EVOOLEUM 2026 y Expoliva'],
+  nota:'Otra cooperativa de Mágina que suele colarse entre los grandes sin el precio de los grandes.'},
+ {id:'a19', n:'Pradolivo Cosecha Temprana Picual', alm:'Pradolivo', zona:'Jaén',
+  precio:'15,30 €', web:'',
+  premios:['Habitual en guías de alta gama'],
+  nota:'Alta gama a precio contenido. Buen primer paso si quieres probar un temprano sin gastar mucho.'},
+ {id:'a20', n:'Bravoleum Picual', alm:'Finca La Torre', zona:'Bobadilla, Antequera, Málaga',
+  precio:'15 – 20 €', web:'',
+  premios:['Flos Olei: 100/100, Salón de la Fama en seis ediciones'],
+  nota:'Finca con almazara propia y certificación Demeter en parte de su gama. El de Málaga de esta lista.'},
+ {id:'a21', n:'Verdeliss Luxury Black', alm:'Verdeliss', zona:'Andalucía',
+  precio:'18 – 25 €', web:'',
+  premios:['Selección propia de alta gama 2026'],
+  nota:'Picual recogida en las dos primeras semanas de octubre y molturada en frío el mismo día. Mucho polifenol, pica de verdad.'},
+ {id:'a22', n:'Picualia Primer Día de Cosecha', alm:'Picualia', zona:'Bailén, Jaén',
+  precio:'14,50 €', web:'https://tienda.picualia.com/',
+  premios:['Edición limitada de la casa premiada como mejor AOVE de España'],
+  nota:'El aceite del primer día de molienda, edición limitada. Se agota pronto cada campaña.'}
+];
+
 const SECCIONES_BASE = [
   {id:'air-fryer',        nombre:'Air Fryer',          icono:'🍗'},
   {id:'crockpot',         nombre:'Crockpot',           icono:'🍲'},
@@ -1032,6 +1194,7 @@ const SECCIONES_BASE = [
   {id:'postres',          nombre:'Postres',            icono:'🍰'},
   {id:'olla-rapida',      nombre:'Olla exprés',        icono:'⏲️'},
   {id:'olla-ferroviaria', nombre:'Olla ferroviaria',   icono:'🔥'},
+  {id:'aceites',          nombre:'Aceites picual',     icono:'🫙'},
   {id:'combinados',       nombre:'Combinados y 0,0',    icono:'🍹'},
   {id:'licores',          nombre:'Licores caseros',    icono:'🍶'}
 ];
@@ -1521,7 +1684,9 @@ async function guardarSecs(){
   secsConfig.orden = listaSecciones().map(x => x.id);
   return escribirClave(CLAVE_SECS, secsConfig);
 }
-const cuentaSeccion = id => todas().filter(r => (r.secs || []).includes(id)).length;
+const cuentaSeccion = id => id === 'aceites'
+  ? todosAceites().length
+  : todas().filter(r => (r.secs || []).includes(id)).length;
 
 function pintarTiles(){
   $('tiles').innerHTML = listaSecciones().map(sec => {
@@ -1529,7 +1694,8 @@ function pintarTiles(){
     return `<button class="tile${n ? '' : ' vacia'}" data-sec="${sec.id}">
       <span class="ico">${sec.icono || '🍽️'}</span>
       <b>${escapar(sec.nombre)}</b>
-      <small>${n === 1 ? '1 receta' : n + ' recetas'}</small>
+      <small>${sec.id === 'aceites' ? (n === 1 ? '1 aceite' : n + ' aceites')
+                                      : (n === 1 ? '1 receta' : n + ' recetas')}</small>
     </button>`;
   }).join('');
 }
@@ -1563,7 +1729,15 @@ function abrirSeccion(id){
   $('cajaBuscador').hidden = false;
   $('btnAnadir').hidden = false;
   pintarExtras();
-  pintarFiltros();
+  if(id === 'aceites'){
+    filtroAceite = 'todos';
+    $('filtroMomento').innerHTML = '';
+    $('filtroTipo').innerHTML = '';
+    $('btnAnadir').textContent = '+ Añadir aceite';
+  }else{
+    $('btnAnadir').textContent = '+ Añadir receta';
+    pintarFiltros();
+  }
   pintarRejilla();
   window.scrollTo(0, 0);
 }
@@ -1698,6 +1872,7 @@ function filtrar(){
 }
 function pintarRejilla(){
   if(!seccionActual){ pintarTiles(); return; }
+  if(seccionActual === 'aceites'){ pintarAceites(); return; }
   const lista = filtrar();
   const visibles = lista.slice(0, tope);
   $('cuenta').textContent = lista.length === 1 ? '1 receta' : lista.length + ' recetas';
@@ -1830,6 +2005,146 @@ $('fotoRapida').addEventListener('change', recibirFotoRapida);
 $('fotoCamara').addEventListener('change', recibirFotoRapida);
 
 
+
+/* ---------- aceites ---------- */
+const CLAVE_ACEITES = 'recetario:aceites';
+let aceites = {probados: {}, notas: {}, propios: []};
+let filtroAceite = 'todos';
+
+const todosAceites = () => ACEITES.concat(aceites.propios || []);
+const probado = id => !!aceites.probados[id];
+async function guardarAceites(){ return escribirClave(CLAVE_ACEITES, aceites); }
+
+function filtrarAceites(){
+  const q = texto.trim().toLowerCase();
+  return todosAceites().filter(a => {
+    if(filtroAceite === 'probados' && !probado(a.id)) return false;
+    if(filtroAceite === 'pendientes' && probado(a.id)) return false;
+    if(filtroAceite === 'connotas' && !(aceites.notas[a.id] || '').trim()) return false;
+    if(q){
+      const heno = [a.n, a.alm, a.zona, a.nota, (a.premios || []).join(' '), aceites.notas[a.id] || '']
+        .join(' ').toLowerCase();
+      if(!heno.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function pintarAceites(){
+  const lista = filtrarAceites();
+  $('cuenta').textContent = lista.length === 1 ? '1 aceite' : lista.length + ' aceites';
+  $('verMas').hidden = true;
+  $('vacio').hidden = lista.length > 0;
+  if(!lista.length){
+    $('rejilla').innerHTML = '';
+    $('vacioTexto').textContent = texto ? `Nada coincide con «${texto}».` : 'No hay aceites con ese filtro.';
+    return;
+  }
+  $('rejilla').innerHTML = lista.map(a => {
+    const mia = (aceites.notas[a.id] || '').trim();
+    const web = a.web || ('https://www.google.com/search?q=' + encodeURIComponent(a.n + ' aceite picual comprar'));
+    return `<div class="botella${probado(a.id) ? ' probado' : ''}">
+      <button class="marcaProbado" data-probar="${a.id}" aria-label="${probado(a.id) ? 'Quitar de probados' : 'Marcar como probado'}">${probado(a.id) ? '✓' : ''}</button>
+      <h3>${escapar(a.n)}</h3>
+      <p class="alm">${escapar(a.alm)}${a.zona ? ' · ' + escapar(a.zona) : ''}</p>
+      <span class="precio">${escapar(a.precio || '—')}<small>500 ml</small></span>
+      ${(a.premios || []).length ? `<div class="medallas">${a.premios.map(p => `<span class="medalla">🏅 ${escapar(p)}</span>`).join('')}</div>` : ''}
+      ${a.nota ? `<p class="cata">${escapar(a.nota)}</p>` : ''}
+      ${mia ? `<p class="misnotas">${escapar(mia)}</p>` : ''}
+      <div class="botonesAceite">
+        <a href="${escapar(web)}" target="_blank" rel="noopener">${a.web ? '🌐 Su web' : '🔎 Buscarlo'}</a>
+        <button data-nota="${a.id}">${mia ? '✎ Cambiar mi nota' : '✎ Poner una nota'}</button>
+        ${a.propio ? `<button data-editac="${a.id}">Editar</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+$('rejilla').addEventListener('click', async e => {
+  const pr = e.target.closest('[data-probar]');
+  const nt = e.target.closest('[data-nota]');
+  const ed = e.target.closest('[data-editac]');
+  if(pr){
+    const id = pr.dataset.probar;
+    if(aceites.probados[id]) delete aceites.probados[id]; else aceites.probados[id] = true;
+    await guardarAceites();
+    pintarAceites();
+  }
+  if(nt) abrirNota(nt.dataset.nota);
+  if(ed) abrirAceite(ed.dataset.editac);
+});
+
+let notaActual = null;
+function abrirNota(id){
+  const a = todosAceites().find(x => x.id === id);
+  if(!a) return;
+  notaActual = id;
+  $('notaQue').textContent = a.n;
+  $('notaTexto').value = aceites.notas[id] || '';
+  abrir('capaNota');
+}
+$('notaGuardar').addEventListener('click', async () => {
+  const t = $('notaTexto').value.trim();
+  if(t) aceites.notas[notaActual] = t; else delete aceites.notas[notaActual];
+  await guardarAceites();
+  cerrar('capaNota');
+  pintarAceites();
+});
+$('notaBorrar').addEventListener('click', async () => {
+  delete aceites.notas[notaActual];
+  await guardarAceites();
+  cerrar('capaNota');
+  pintarAceites();
+});
+
+/* ---------- aceites propios ---------- */
+let aceiteEditando = null;
+function abrirAceite(id){
+  aceiteEditando = id || null;
+  const a = id ? (aceites.propios || []).find(x => x.id === id) : null;
+  $('tituloAceite').textContent = a ? 'Editar aceite' : 'Añadir aceite';
+  $('acN').value = a ? a.n : '';
+  $('acAlm').value = a ? a.alm : '';
+  $('acZona').value = a ? (a.zona || '') : '';
+  $('acPrecio').value = a ? (a.precio || '') : '';
+  $('acWeb').value = a ? (a.web || '') : '';
+  $('acPremios').value = a ? (a.premios || []).join(', ') : '';
+  $('acNota').value = a ? (a.nota || '') : '';
+  $('acError').textContent = '';
+  $('acBorrar').hidden = !a;
+  abrir('capaAceite');
+}
+$('acGuardar').addEventListener('click', async () => {
+  const n = $('acN').value.trim();
+  if(!n){ $('acError').textContent = 'Ponle un nombre al aceite.'; return; }
+  let web = $('acWeb').value.trim();
+  if(web && !/^https?:\/\//i.test(web)) web = 'https://' + web;
+  const nuevo = {
+    id: aceiteEditando || ('ap' + Date.now()), propio: true, n,
+    alm: $('acAlm').value.trim() || 'Aceite mío',
+    zona: $('acZona').value.trim(),
+    precio: $('acPrecio').value.trim(),
+    web,
+    premios: $('acPremios').value.split(/[,\n]/).map(x => x.trim()).filter(Boolean),
+    nota: $('acNota').value.trim()
+  };
+  aceites.propios = aceites.propios || [];
+  if(aceiteEditando) aceites.propios = aceites.propios.map(x => x.id === aceiteEditando ? nuevo : x);
+  else aceites.propios.push(nuevo);
+  await guardarAceites();
+  cerrar('capaAceite');
+  pintarAceites();
+});
+$('acBorrar').addEventListener('click', async () => {
+  if(!aceiteEditando || !confirm('¿Borrar este aceite de la lista?')) return;
+  aceites.propios = (aceites.propios || []).filter(x => x.id !== aceiteEditando);
+  delete aceites.probados[aceiteEditando];
+  delete aceites.notas[aceiteEditando];
+  await guardarAceites();
+  cerrar('capaAceite');
+  pintarAceites();
+});
+
 /* ---------- plan de 21 días y lista de la compra ---------- */
 /* Los tiempos del apartado están tomados con olla RÁPIDA, la de dos anillos.
    Una olla exprés tradicional, de un anillo, trabaja a menos presión y pide
@@ -1871,6 +2186,18 @@ function pintarExtras(){
       + '<button class="btn" id="verCompra">🛒 Lista de la compra</button>';
     $('verPlan').addEventListener('click', abrirPlan);
     $('verCompra').addEventListener('click', abrirCompra);
+  }else if(seccionActual === 'aceites'){
+    const n = todosAceites().filter(a => probado(a.id)).length;
+    e.innerHTML = '<div class="seg" style="width:100%;margin:0">'
+      + [['todos','Todos'],['probados','Probados'],['pendientes','Por probar'],['connotas','Con nota']].map(([k, t]) =>
+          `<button data-fac="${k}" aria-pressed="${k === filtroAceite}">${t}</button>`).join('')
+      + '</div>'
+      + `<p class="pista" style="width:100%;margin:8px 0 0">Todos 100% picual, de cosecha temprana y extracción mecánica en frío. Llevas <b>${n}</b> probado${n === 1 ? '' : 's'} de ${todosAceites().length}. Los precios son de la botella de 500 ml y orientativos.</p>`;
+    e.querySelectorAll('[data-fac]').forEach(b => b.addEventListener('click', () => {
+      filtroAceite = b.dataset.fac;
+      pintarExtras();
+      pintarAceites();
+    }));
   }else if(seccionActual === 'olla-rapida'){
     e.innerHTML = '<div class="seg" style="width:100%;margin:0">'
       + ['rapida','expres'].map(k =>
@@ -2456,7 +2783,10 @@ function abrirFormulario(id){
   if(r && fotos[r.id]){ fotoTemp = fotos[r.id]; $('previaImg').src = fotoTemp; $('previa').style.display = 'block'; }
   abrir('capaForm');
 }
-$('btnAnadir').addEventListener('click', () => abrirFormulario(null));
+$('btnAnadir').addEventListener('click', () => {
+  if(seccionActual === 'aceites') abrirAceite(null);
+  else abrirFormulario(null);
+});
 async function recibirFotoForm(e){
   const a = e.target.files && e.target.files[0];
   if(!a) return;
@@ -2566,7 +2896,14 @@ function paqueteCopia(){
     fecha: new Date().toISOString(),
     propias: datos.propias,
     favoritos: datos.favoritos,
-    fotos: fotos
+    fotos: fotos,
+    ajustes: ajustes,
+    aceites: aceites,
+    secciones: secsConfig,
+    compra: compraMarcas,
+    ordenCompra: ordenCompra,
+    ferro: ferro,
+    olla: tipoOlla
   });
 }
 function nombreCopia(){
@@ -2632,10 +2969,52 @@ $('ficheroCopia').addEventListener('change', async ev => {
         if(!fotos[id] && d.fotos[id]){ await guardarFoto(id, d.fotos[id]); conFoto++; }
       }
     }
-    pintarRejilla();
+    // Ajustes de tiempos, aceites, apartados y listas
+    let extras = [];
+    if(d.ajustes && typeof d.ajustes === 'object'){
+      Object.keys(d.ajustes).forEach(k => { if(!ajustes[k]) ajustes[k] = d.ajustes[k]; });
+      await guardarAjustes();
+      extras.push('ajustes de tiempos');
+    }
+    if(d.aceites && typeof d.aceites === 'object'){
+      Object.assign(aceites.probados, d.aceites.probados || {});
+      Object.keys(d.aceites.notas || {}).forEach(k => { if(!aceites.notas[k]) aceites.notas[k] = d.aceites.notas[k]; });
+      const yaHay = new Set((aceites.propios || []).map(x => x.id));
+      (d.aceites.propios || []).forEach(x => { if(x && x.id && !yaHay.has(x.id)) aceites.propios.push(x); });
+      await guardarAceites();
+      extras.push('notas de aceites');
+    }
+    if(d.secciones && typeof d.secciones === 'object'){
+      const yaHay = new Set((secsConfig.propias || []).map(x => x.id));
+      (d.secciones.propias || []).forEach(x => { if(x && x.id && !yaHay.has(x.id)) secsConfig.propias.push(x); });
+      if(Array.isArray(d.secciones.orden) && d.secciones.orden.length) secsConfig.orden = d.secciones.orden;
+      await guardarSecs();
+      extras.push('apartados');
+    }
+    if(d.compra && typeof d.compra === 'object'){
+      Object.assign(compraMarcas, d.compra);
+      await escribirClave(CLAVE_COMPRA, compraMarcas);
+    }
+    if(d.ordenCompra && typeof d.ordenCompra === 'object'){
+      ordenCompra = d.ordenCompra;
+      await escribirClave(CLAVE_ORDEN, ordenCompra);
+      extras.push('orden del súper');
+    }
+    if(d.ferro && typeof d.ferro === 'object'){
+      ferro = Object.assign(ferro, d.ferro);
+      await escribirClave(CLAVE_FERRO, ferro);
+    }
+    if(d.olla === 'rapida' || d.olla === 'expres'){
+      tipoOlla = d.olla;
+      await escribirClave(CLAVE_OLLA, tipoOlla);
+    }
+
+    irPortada();
     resumenCopia();
     e.style.color = 'var(--gris)';
-    e.textContent = `Restaurado: ${nuevas} receta(s) y ${conFoto} foto(s). Lo que ya tenías se ha respetado.`;
+    e.textContent = `Restaurado: ${nuevas} receta(s), ${conFoto} foto(s)`
+      + (extras.length ? ' y ' + extras.join(', ') : '')
+      + '. Lo que ya tenías se ha respetado.';
   }catch(err){
     console.error(err);
     e.style.color = 'var(--paprika)';
@@ -2646,8 +3025,12 @@ $('ficheroCopia').addEventListener('change', async ev => {
 function resumenCopia(){
   const nf = Object.keys(fotos).length;
   const kb = Math.round(paqueteCopia().length / 1024);
-  $('resumenCopia').textContent =
-    `${datos.propias.length} receta(s) tuya(s) y ${nf} foto(s) · unos ${kb} KB`;
+  const na = Object.keys(aceites.probados).length + Object.keys(aceites.notas).length;
+  const nj = Object.keys(ajustes).length;
+  const trozos = [`${datos.propias.length} receta(s) tuya(s)`, `${nf} foto(s)`];
+  if(nj) trozos.push(`${nj} ajuste(s) de tiempo`);
+  if(na) trozos.push('tus aceites');
+  $('resumenCopia').textContent = trozos.join(', ') + ` · unos ${kb} KB`;
 }
 
 function abrirCopia(){
@@ -2758,6 +3141,12 @@ $('btnActualizar').addEventListener('click', async () => {
   $('version').textContent = 'Versión ' + VERSION;
 
 
+  const ac = await leerClave(CLAVE_ACEITES);
+  if(ac && typeof ac === 'object'){
+    aceites.probados = ac.probados || {};
+    aceites.notas = ac.notas || {};
+    aceites.propios = Array.isArray(ac.propios) ? ac.propios : [];
+  }
   const to = await leerClave(CLAVE_OLLA);
   if(to === 'rapida' || to === 'expres') tipoOlla = to;
   const fe = await leerClave(CLAVE_FERRO);
