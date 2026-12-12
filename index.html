@@ -530,7 +530,7 @@ textarea{min-height:104px;resize:vertical;line-height:1.45}
    1. Catálogo
    Formato: momento|nombre|tipos|raciones|°C|min|ingredientes|pasos|consejo
    ============================================================ */
-const VERSION = '9.0 · 11-12-2026';
+const VERSION = '9.1 · 11-12-2026';
 
 const CRUDO = `
 desayuno|Tostada de tomate y aceite|cereales,verduras|1|180|5|2 rebanadas de pan de hogaza;1 tomate maduro rallado;1 cucharada de aceite de oliva virgen extra;Sal|Tuesta el pan 5 minutos a 180°C dándole la vuelta a mitad;Escurre el tomate rallado y extiéndelo sobre el pan;Riega con el aceite y sala al gusto|Escurre bien el tomate o el pan se reblandece en dos minutos.
@@ -1180,7 +1180,39 @@ const ACEITES = [
  {id:'a22', n:'Picualia Primer Día de Cosecha', alm:'Picualia', zona:'Bailén, Jaén',
   precio:'14,50 €', web:'https://tienda.picualia.com/',
   premios:['Edición limitada de la casa premiada como mejor AOVE de España'],
-  nota:'El aceite del primer día de molienda, edición limitada. Se agota pronto cada campaña.'}
+  nota:'El aceite del primer día de molienda, edición limitada. Se agota pronto cada campaña.'},
+ {id:'a23', n:'Dominus Cosecha Temprana', alm:'Aceites Monva', zona:'Sierra Mágina, Jaén',
+  precio:'19 €', web:'',
+  premios:['Flos Olei 2026: mejor aceite del mundo'],
+  nota:'El número uno de la guía Flos Olei de este año. Picual obtenido solo por procedimientos mecánicos. El más laureado de todos los de esta lista.'},
+ {id:'a24', n:'Pago de Espejo Picual', alm:'Pago de Espejo', zona:'Jaén',
+  precio:'24 € (edición limitada)', web:'',
+  premios:['NYIOOC 2026: oro'],
+  nota:'Cosecha realmente temprana, de las primeras del año. Edición limitada y el más caro de la lista.'},
+ {id:'a25', n:'Casilla Orive', alm:'Casilla Orive', zona:'Jaén',
+  precio:'Sin precio confirmado', web:'',
+  premios:['NYIOOC 2026: oro'],
+  nota:'Picual de cosecha temprana y extracción en frío. Premiado este año en Nueva York.'},
+ {id:'a26', n:'Roots and Joy Premium', alm:'Roots and Joy', zona:'Andalucía',
+  precio:'Sin precio confirmado', web:'',
+  premios:['NYIOOC 2026: oro'],
+  nota:'Aceitunas de cosecha temprana y extracción en frío. Marca joven, premiada en Nueva York.'},
+ {id:'a27', n:'Ilaove', alm:'Tomás Milla', zona:'Andalucía',
+  precio:'Sin precio confirmado', web:'',
+  premios:['NYIOOC 2026: oro'],
+  nota:'Picual de cosecha temprana de productor pequeño. Difícil de encontrar en tienda.'},
+ {id:'a28', n:'MillPress Picual', alm:'Andrés Aguilar', zona:'Andalucía',
+  precio:'Sin precio confirmado', web:'',
+  premios:['NYIOOC 2026: oro'],
+  nota:'Fruto verde de cosecha temprana. Otro de los oros españoles de Nueva York este año.'},
+ {id:'a29', n:'La Quinta Esencia Green Premium', alm:'Cooperativa de Sierra Mágina', zona:'Sierra Mágina, Jaén',
+  precio:'14 €', web:'',
+  premios:['Jaén Selección 2020 y 2012','Alimentos de España 2018-19'],
+  nota:'Prensado en frío. Sin premio reciente confirmado, pero con buen historial y un precio muy razonable.'},
+ {id:'a30', n:'Señorío de Mesía Cosecha Temprana', alm:'Señorío de Mesía', zona:'Sierra Mágina, Jaén',
+  precio:'11 €', web:'',
+  premios:[],
+  nota:'El más barato de la lista. Sin premios recientes confirmados, pero cosecha temprana de Sierra Mágina.'}
 ];
 
 const SECCIONES_BASE = [
@@ -2192,7 +2224,7 @@ function pintarExtras(){
       + [['todos','Todos'],['probados','Probados'],['pendientes','Por probar'],['connotas','Con nota']].map(([k, t]) =>
           `<button data-fac="${k}" aria-pressed="${k === filtroAceite}">${t}</button>`).join('')
       + '</div>'
-      + `<p class="pista" style="width:100%;margin:8px 0 0">Todos 100% picual, de cosecha temprana y extracción mecánica en frío. Llevas <b>${n}</b> probado${n === 1 ? '' : 's'} de ${todosAceites().length}. Los precios son de la botella de 500 ml y orientativos.</p>`;
+      + `<p class="pista" style="width:100%;margin:8px 0 0">Todos 100% picual y de cosecha temprana. Prensado en frío: extraídos solo por medios mecánicos y a baja temperatura, que es lo que exige un virgen extra. Llevas <b>${n}</b> probado${n === 1 ? '' : 's'} de ${todosAceites().length}. Los precios son de la botella de 500 ml y orientativos.</p>`;
     e.querySelectorAll('[data-fac]').forEach(b => b.addEventListener('click', () => {
       filtroAceite = b.dataset.fac;
       pintarExtras();
