@@ -65,6 +65,9 @@ button{cursor:pointer}
   border-radius:0 8px 8px 0;font-size:15px;margin:10px 0 0;white-space:pre-wrap}
 .medallas{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
 .medalla{font-size:11px;font-weight:600;background:#F4E7C8;color:#6B4A12;border-radius:5px;padding:3px 8px}
+.pueblo{grid-column:1/-1;margin:16px 2px 2px;padding-bottom:6px;border-bottom:2px solid var(--linea);
+  font-size:14px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--tinta)}
+.pueblo span{float:right;font-weight:600;text-transform:none;letter-spacing:0;color:var(--gris)}
 .marcaFav{position:absolute;top:12px;right:54px;width:36px;height:36px;border-radius:50%;
   border:2px solid var(--linea);background:var(--papel);font-size:17px;line-height:1;
   display:grid;place-items:center;color:var(--gris)}
@@ -365,6 +368,37 @@ textarea{min-height:104px;resize:vertical;line-height:1.45}
         <button class="btn" data-cerrar="capaForm">Cancelar</button>
       </div>
       <div class="aviso"><button class="btn" id="btnCopias" style="width:100%">Copia de seguridad</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="capa" id="capaVino" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="tituloVino">
+    <header>
+      <h2 id="tituloVino">Añadir bodega</h2>
+      <button class="cerrar" data-cerrar="capaVino" aria-label="Cerrar">&times;</button>
+    </header>
+    <div class="contenido">
+      <label for="viN">Bodega</label>
+      <input id="viN" type="text" placeholder="Bodegas Protos">
+      <label for="viDo">Apartado</label>
+      <select id="viDo">
+        <option value="ribera">Ribera del Duero</option>
+        <option value="madrid">Vinos de Madrid</option>
+      </select>
+      <label for="viPob">Población</label>
+      <input id="viPob" type="text" placeholder="Peñafiel">
+      <label for="viWeb">Página web</label>
+      <input id="viWeb" type="text" inputmode="url" placeholder="https://...">
+      <label for="viPremios">Premios</label>
+      <input id="viPremios" type="text" placeholder="Uno por línea o separados por comas">
+      <label for="viNota">Mis notas</label>
+      <textarea id="viNota" placeholder="Cómo es, con qué lo tomé, qué me pareció…"></textarea>
+      <p class="error" id="viError" role="alert"></p>
+      <div class="acciones">
+        <button class="btn principal" id="viGuardar">Guardar</button>
+        <button class="btn peligro" id="viBorrar" hidden>Borrar esta bodega</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1220,7 +1254,7 @@ const ACEITES = [
  {id:'a31', n:'Caña Morales', alm:'Caña Morales', zona:'',
   precio:'Sin precio confirmado', web:'',
   premios:[],
-  nota:'Aceite de cosecha temprana. No he encontrado su ficha en internet: completa el precio, la zona y los premios con el botón de editar cuando lo tengas.', propio:true}
+  nota:'Aceite de cosecha temprana. No he encontrado su ficha en internet: completa el precio, la zona y los premios con el botón Editar cuando lo tengas.'}
 ];
 
 const SECCIONES_BASE = [
@@ -1235,6 +1269,7 @@ const SECCIONES_BASE = [
   {id:'olla-rapida',      nombre:'Olla exprés',        icono:'⏲️'},
   {id:'olla-ferroviaria', nombre:'Olla ferroviaria',   icono:'🔥'},
   {id:'aceites',          nombre:'Aceites picual',     icono:'🫙'},
+  {id:'vinos',            nombre:'Vinos',              icono:'🍷'},
   {id:'combinados',       nombre:'Combinados y 0,0',    icono:'🍹'},
   {id:'licores',          nombre:'Licores caseros',    icono:'🍶'}
 ];
@@ -1737,8 +1772,8 @@ async function guardarSecs(){
   secsConfig.orden = listaSecciones().map(x => x.id);
   return escribirClave(CLAVE_SECS, secsConfig);
 }
-const cuentaSeccion = id => id === 'aceites'
-  ? todosAceites().length
+const cuentaSeccion = id => id === 'aceites' ? todosAceites().length
+  : id === 'vinos' ? todosVinos().length
   : todas().filter(r => (r.secs || []).includes(id)).length;
 
 function pintarTiles(){
@@ -1748,7 +1783,8 @@ function pintarTiles(){
       <span class="ico">${sec.icono || '🍽️'}</span>
       <b>${escapar(sec.nombre)}</b>
       <small>${sec.id === 'aceites' ? (n === 1 ? '1 aceite' : n + ' aceites')
-                                      : (n === 1 ? '1 receta' : n + ' recetas')}</small>
+                : sec.id === 'vinos' ? (n === 1 ? '1 bodega' : n + ' bodegas')
+                : (n === 1 ? '1 receta' : n + ' recetas')}</small>
     </button>`;
   }).join('');
 }
@@ -1787,6 +1823,11 @@ function abrirSeccion(id){
     $('filtroMomento').innerHTML = '';
     $('filtroTipo').innerHTML = '';
     $('btnAnadir').textContent = '+ Añadir aceite';
+  }else if(id === 'vinos'){
+    filtroVino = 'todos';
+    $('filtroMomento').innerHTML = '';
+    $('filtroTipo').innerHTML = '';
+    $('btnAnadir').textContent = '+ Añadir bodega';
   }else{
     $('btnAnadir').textContent = '+ Añadir receta';
     pintarFiltros();
@@ -1926,6 +1967,7 @@ function filtrar(){
 function pintarRejilla(){
   if(!seccionActual){ pintarTiles(); return; }
   if(seccionActual === 'aceites'){ pintarAceites(); return; }
+  if(seccionActual === 'vinos'){ pintarVinos(); return; }
   const lista = filtrar();
   const visibles = lista.slice(0, tope);
   $('cuenta').textContent = lista.length === 1 ? '1 receta' : lista.length + ' recetas';
@@ -2064,7 +2106,13 @@ const CLAVE_ACEITES = 'recetario:aceites';
 let aceites = {probados: {}, notas: {}, propios: [], favoritos: {}};
 let filtroAceite = 'todos';
 
-const todosAceites = () => ACEITES.concat(aceites.propios || []);
+function todosAceites(){
+  const mios = aceites.propios || [];
+  const porId = {}; mios.forEach(x => porId[x.id] = x);
+  const base = ACEITES.map(a => porId[a.id] ? Object.assign({}, a, porId[a.id], {base:true}) : a);
+  const extra = mios.filter(x => !ACEITES.some(a => a.id === x.id));
+  return base.concat(extra);
+}
 const probado = id => !!aceites.probados[id];
 const favorito = id => !!aceites.favoritos[id];
 async function guardarAceites(){ return escribirClave(CLAVE_ACEITES, aceites); }
@@ -2076,6 +2124,7 @@ function filtrarAceites(){
     if(filtroAceite === 'pendientes' && probado(a.id)) return false;
     if(filtroAceite === 'connotas' && !(aceites.notas[a.id] || '').trim()) return false;
     if(filtroAceite === 'favoritos' && !favorito(a.id)) return false;
+    if(filtroAceite === 'premios' && !(a.premios || []).length) return false;
     if(q){
       const heno = [a.n, a.alm, a.zona, a.nota, (a.premios || []).join(' '), aceites.notas[a.id] || '']
         .join(' ').toLowerCase();
@@ -2110,7 +2159,7 @@ function pintarAceites(){
       <div class="botonesAceite">
         <a href="${escapar(web)}" target="_blank" rel="noopener">${a.web ? '🌐 Su web' : '🔎 Buscarlo'}</a>
         <button data-nota="${a.id}">${mia ? '✎ Cambiar mi nota' : '✎ Poner una nota'}</button>
-        ${a.propio ? `<button data-editac="${a.id}">Editar</button>` : ''}
+        <button data-editac="${a.id}">Editar</button>
       </div>
     </div>`;
   }).join('');
@@ -2138,34 +2187,38 @@ $('rejilla').addEventListener('click', async e => {
   if(ed) abrirAceite(ed.dataset.editac);
 });
 
-let notaActual = null;
-function abrirNota(id){
-  const a = todosAceites().find(x => x.id === id);
+let notaActual = null, notaEn = 'aceites';
+function abrirNota(id, donde){
+  notaEn = donde || 'aceites';
+  const a = (notaEn === 'vinos' ? todosVinos() : todosAceites()).find(x => x.id === id);
   if(!a) return;
   notaActual = id;
   $('notaQue').textContent = a.n;
-  $('notaTexto').value = aceites.notas[id] || '';
+  $('notaTexto').value = (notaEn === 'vinos' ? vinos : aceites).notas[id] || '';
   abrir('capaNota');
 }
 $('notaGuardar').addEventListener('click', async () => {
   const t = $('notaTexto').value.trim();
-  if(t) aceites.notas[notaActual] = t; else delete aceites.notas[notaActual];
-  await guardarAceites();
+  const col = notaEn === 'vinos' ? vinos : aceites;
+  if(t) col.notas[notaActual] = t; else delete col.notas[notaActual];
+  if(notaEn === 'vinos'){ await guardarVinos(); pintarVinos(); }
+  else { await guardarAceites(); pintarAceites(); }
   cerrar('capaNota');
-  pintarAceites();
 });
 $('notaBorrar').addEventListener('click', async () => {
-  delete aceites.notas[notaActual];
-  await guardarAceites();
+  const col2 = notaEn === 'vinos' ? vinos : aceites;
+  delete col2.notas[notaActual];
+  if(notaEn === 'vinos'){ await guardarVinos(); pintarVinos(); }
+  else { await guardarAceites(); pintarAceites(); }
   cerrar('capaNota');
-  pintarAceites();
 });
 
 /* ---------- aceites propios ---------- */
 let aceiteEditando = null;
 function abrirAceite(id){
   aceiteEditando = id || null;
-  const a = id ? (aceites.propios || []).find(x => x.id === id) : null;
+  const a = id ? todosAceites().find(x => x.id === id) : null;
+  const deBase = !!(a && ACEITES.some(x => x.id === a.id));
   $('tituloAceite').textContent = a ? 'Editar aceite' : 'Añadir aceite';
   $('acN').value = a ? a.n : '';
   $('acAlm').value = a ? a.alm : '';
@@ -2176,6 +2229,7 @@ function abrirAceite(id){
   $('acNota').value = a ? (a.nota || '') : '';
   $('acError').textContent = '';
   $('acBorrar').hidden = !a;
+  $('acBorrar').textContent = deBase ? 'Volver a los datos originales' : 'Borrar este aceite';
   abrir('capaAceite');
 }
 $('acGuardar').addEventListener('click', async () => {
@@ -2193,21 +2247,585 @@ $('acGuardar').addEventListener('click', async () => {
     nota: $('acNota').value.trim()
   };
   aceites.propios = aceites.propios || [];
-  if(aceiteEditando) aceites.propios = aceites.propios.map(x => x.id === aceiteEditando ? nuevo : x);
+  if(aceiteEditando && aceites.propios.some(x => x.id === aceiteEditando))
+    aceites.propios = aceites.propios.map(x => x.id === aceiteEditando ? nuevo : x);
   else aceites.propios.push(nuevo);
   await guardarAceites();
   cerrar('capaAceite');
   pintarAceites();
 });
 $('acBorrar').addEventListener('click', async () => {
-  if(!aceiteEditando || !confirm('¿Borrar este aceite de la lista?')) return;
+  const esBase = ACEITES.some(x => x.id === aceiteEditando);
+  const aviso = esBase ? '¿Volver a los datos originales de este aceite?' : '¿Borrar este aceite de la lista?';
+  if(!aceiteEditando || !confirm(aviso)) return;
   aceites.propios = (aceites.propios || []).filter(x => x.id !== aceiteEditando);
-  delete aceites.probados[aceiteEditando];
-  delete aceites.favoritos[aceiteEditando];
-  delete aceites.notas[aceiteEditando];
+  if(!esBase){
+    delete aceites.probados[aceiteEditando];
+    delete aceites.favoritos[aceiteEditando];
+    delete aceites.notas[aceiteEditando];
+  }
   await guardarAceites();
   cerrar('capaAceite');
   pintarAceites();
+});
+
+const VINOS = [
+ {id:'v001', n:"Bodegas Aalto", do:'ribera', pob:"Quintanilla de Arriba"},
+ {id:'v002', n:"Abadía de Acón", do:'ribera', pob:""},
+ {id:'v003', n:"Bodegas Abadía La Arroyada", do:'ribera', pob:""},
+ {id:'v004', n:"Abadía San Quirce", do:'ribera', pob:""},
+ {id:'v005', n:"Bodegas Abanico", do:'ribera', pob:""},
+ {id:'v006', n:"Bodegas y Viñedos Aceña", do:'ribera', pob:""},
+ {id:'v007', n:"Adrada Ecológica", do:'ribera', pob:""},
+ {id:'v008', n:"Alberto y Benito", do:'ribera', pob:""},
+ {id:'v009', n:"Aliceres Wine", do:'ribera', pob:""},
+ {id:'v010', n:"Alidis - Viña Mambrilla", do:'ribera', pob:""},
+ {id:'v011', n:"Alilian", do:'ribera', pob:""},
+ {id:'v012', n:"Bodegas y Viñedos Alión", do:'ribera', pob:"Padilla de Duero"},
+ {id:'v013', n:"Alizán", do:'ribera', pob:""},
+ {id:'v014', n:"Bodegas y Viñedos Alnardo", do:'ribera', pob:""},
+ {id:'v015', n:"Viñedos Alonso del Yerro", do:'ribera', pob:"Roa de Duero"},
+ {id:'v016', n:"Bodegas Alto Miraltares", do:'ribera', pob:""},
+ {id:'v017', n:"Bodegas y Viñedos Alto Sotillo", do:'ribera', pob:"Sotillo de la Ribera"},
+ {id:'v018', n:"Altos de Ontañón", do:'ribera', pob:""},
+ {id:'v019', n:"Altos del Enebro", do:'ribera', pob:""},
+ {id:'v020', n:"Altos del Terral", do:'ribera', pob:""},
+ {id:'v021', n:"Andrés Matey", do:'ribera', pob:""},
+ {id:'v022', n:"Bodegas Antídoto", do:'ribera', pob:"San Esteban de Gormaz"},
+ {id:'v023', n:"Apalaz Vigneron", do:'ribera', pob:""},
+ {id:'v024', n:"Arbasreina", do:'ribera', pob:""},
+ {id:'v025', n:"Arco de Curiel", do:'ribera', pob:""},
+ {id:'v026', n:"Bodegas Arrocal", do:'ribera', pob:"Gumiel de Mercado"},
+ {id:'v027', n:"Bodega y Viñedos Artio", do:'ribera', pob:""},
+ {id:'v028', n:"Bodegas Arzuaga", do:'ribera', pob:"Quintanilla de Onésimo"},
+ {id:'v029', n:"Bodega Ascensión Repiso Bocos", do:'ribera', pob:""},
+ {id:'v030', n:"Bodegas Asenjo & Manso", do:'ribera', pob:""},
+ {id:'v031', n:"Áster", do:'ribera', pob:""},
+ {id:'v032', n:"Ausás Bodegas y Viñedos", do:'ribera', pob:""},
+ {id:'v033', n:"Bodegas Avelino Vegas", do:'ribera', pob:"Fuentesoto"},
+ {id:'v034', n:"Bodegas Baden Numen", do:'ribera', pob:""},
+ {id:'v035', n:"Bodegas Balbás", do:'ribera', pob:"La Horra"},
+ {id:'v036', n:"Bodegas Bardos", do:'ribera', pob:""},
+ {id:'v037', n:"Benito Olmos", do:'ribera', pob:""},
+ {id:'v038', n:"Benito Rodrigo", do:'ribera', pob:""},
+ {id:'v039', n:"Bohórquez", do:'ribera', pob:"Peñafiel"},
+ {id:'v040', n:"Bosque de Matasnos", do:'ribera', pob:"Quintanilla de Onésimo"},
+ {id:'v041', n:"Bodegas Briego", do:'ribera', pob:"Fompedraza"},
+ {id:'v042', n:"Bodegas Briones Baniandrés - Apricus", do:'ribera', pob:""},
+ {id:'v043', n:"Buen Camino", do:'ribera', pob:""},
+ {id:'v044', n:"Bodegas y Viñedos C. Acebes", do:'ribera', pob:""},
+ {id:'v045', n:"Bodegas Cachopa", do:'ribera', pob:""},
+ {id:'v046', n:"Campos Góticos", do:'ribera', pob:""},
+ {id:'v047', n:"Cantaburros", do:'ribera', pob:""},
+ {id:'v048', n:"Bodegas Cantamora", do:'ribera', pob:""},
+ {id:'v049', n:"Bodegas Carralba", do:'ribera', pob:""},
+ {id:'v050', n:"Bodegas Carramimbre", do:'ribera', pob:"Pesquera de Duero"},
+ {id:'v051', n:"Carrasvilla", do:'ribera', pob:""},
+ {id:'v052', n:"Casa Rojo Enología Creativa", do:'ribera', pob:""},
+ {id:'v053', n:"Bodegas Casajús", do:'ribera', pob:"Quintana del Pidio"},
+ {id:'v054', n:"Castellana de Vinos de Crianza", do:'ribera', pob:""},
+ {id:'v055', n:"Bodegas Castillejo de Robledo", do:'ribera', pob:"Castillejo de Robledo"},
+ {id:'v056', n:"Castillo de Gumiel", do:'ribera', pob:""},
+ {id:'v057', n:"Bodegas Castillo de Peñafiel", do:'ribera', pob:"Peñafiel"},
+ {id:'v058', n:"Castro Baroña", do:'ribera', pob:""},
+ {id:'v059', n:"Centum Cadus", do:'ribera', pob:""},
+ {id:'v060', n:"Cepa 21", do:'ribera', pob:"Castrillo de Duero"},
+ {id:'v061', n:"Bodegas Cepa Alta", do:'ribera', pob:"Olivares de Duero"},
+ {id:'v062', n:"Cepas y Bodegas", do:'ribera', pob:""},
+ {id:'v063', n:"Chapoutier España", do:'ribera', pob:""},
+ {id:'v064', n:"Bodega Cid Bermúdez", do:'ribera', pob:""},
+ {id:'v065', n:"Cillar de Silos", do:'ribera', pob:"Quintana del Pidio"},
+ {id:'v066', n:"Bodegas Clunia", do:'ribera', pob:""},
+ {id:'v067', n:"Bodega Comarcal Coop. La Milagrosa", do:'ribera', pob:""},
+ {id:'v068', n:"Bodegas Comenge", do:'ribera', pob:"Curiel de Duero"},
+ {id:'v069', n:"Compañía de Vinos Telmo Rodríguez", do:'ribera', pob:""},
+ {id:'v070', n:"Compañía Vinícola Solterra", do:'ribera', pob:"Roa de Duero"},
+ {id:'v071', n:"Bodega Condado de Haza", do:'ribera', pob:"Roa de Duero"},
+ {id:'v072', n:"Bodegas Conde", do:'ribera', pob:""},
+ {id:'v073', n:"Bodegas y Viñedos Conde de San Cristóbal", do:'ribera', pob:""},
+ {id:'v074', n:"Convento Las Claras", do:'ribera', pob:"Peñafiel"},
+ {id:'v075', n:"Convento Oreja", do:'ribera', pob:""},
+ {id:'v076', n:"Convento San Francisco", do:'ribera', pob:"Peñafiel"},
+ {id:'v077', n:"Bodega Coop. Nuestra Señora de Nava", do:'ribera', pob:""},
+ {id:'v078', n:"Bodega Coop. Virgen de la Asunción", do:'ribera', pob:""},
+ {id:'v079', n:"Bodega Cooperativa de Santa Ana", do:'ribera', pob:""},
+ {id:'v080', n:"Bodega Cooperativa San Pedro Regalado", do:'ribera', pob:""},
+ {id:'v081', n:"Cooperativa Vinícola San Andrés", do:'ribera', pob:""},
+ {id:'v082', n:"Bodegas Coruña del Conde", do:'ribera', pob:""},
+ {id:'v083', n:"Bodegas Crayon", do:'ribera', pob:""},
+ {id:'v084', n:"Cruz de Alba", do:'ribera', pob:"Quintanilla de Onésimo", premios:["Bacchus de Oro 2026 (Finca Los Hoyales 2019)"]},
+ {id:'v085', n:"Bodegas Cuevas Jiménez", do:'ribera', pob:""},
+ {id:'v086', n:"D.O.5 Hispanobodegas", do:'ribera', pob:""},
+ {id:'v087', n:"Dani Mabe Wines", do:'ribera', pob:""},
+ {id:'v088', n:"De Blas Serrano", do:'ribera', pob:""},
+ {id:'v089', n:"Bodegas de Crianza de Castilla la Vieja", do:'ribera', pob:""},
+ {id:'v090', n:"Bodegas y Viñedos de Hoz Sualdea", do:'ribera', pob:""},
+ {id:'v091', n:"De los Ríos Prieto", do:'ribera', pob:""},
+ {id:'v092', n:"Bodegas de Occidente", do:'ribera', pob:""},
+ {id:'v093', n:"Bodegas de Postín", do:'ribera', pob:""},
+ {id:'v094', n:"Bodega Dehesa de los Canónigos", do:'ribera', pob:"Pesquera de Duero"},
+ {id:'v095', n:"Dehesa Valdelaguna - Montelaguna", do:'ribera', pob:""},
+ {id:'v096', n:"Bodegas Del Campo", do:'ribera', pob:""},
+ {id:'v097', n:"Bodegas y Viñedos del Jaro", do:'ribera', pob:""},
+ {id:'v098', n:"Bodegas y Viñedos del Marqués de Vargas", do:'ribera', pob:""},
+ {id:'v099', n:"Díaz Bayo", do:'ribera', pob:""},
+ {id:'v100', n:"Bodegas Díez Llorente", do:'ribera', pob:"Roa de Duero"},
+ {id:'v101', n:"Distribuciones y Exclusivas David Sebastián", do:'ribera', pob:""},
+ {id:'v102', n:"Dominio Basconcillos", do:'ribera', pob:"Gumiel de Mercado"},
+ {id:'v103', n:"Bodegas Dominio de Atauta", do:'ribera', pob:"Atauta"},
+ {id:'v104', n:"Dominio de Cair", do:'ribera', pob:""},
+ {id:'v105', n:"Dominio de Calogía", do:'ribera', pob:"Roa de Duero"},
+ {id:'v106', n:"Dominio de Montelahorra", do:'ribera', pob:""},
+ {id:'v107', n:"Dominio de Pingus", do:'ribera', pob:"Quintanilla de Onésimo"},
+ {id:'v108', n:"Dominio de Salvatierra", do:'ribera', pob:""},
+ {id:'v109', n:"Dominio del Águila", do:'ribera', pob:"La Aguilera"},
+ {id:'v110', n:"Dominio del Pidio", do:'ribera', pob:""},
+ {id:'v111', n:"Dominio del Soto", do:'ribera', pob:""},
+ {id:'v112', n:"Dominio Fournier", do:'ribera', pob:""},
+ {id:'v113', n:"Dominio Romano", do:'ribera', pob:""},
+ {id:'v114', n:"Bodega Durón", do:'ribera', pob:""},
+ {id:'v115', n:"Bodegas y Viñedos Ébano", do:'ribera', pob:""},
+ {id:'v116', n:"Edelmira Romero", do:'ribera', pob:""},
+ {id:'v117', n:"El Canto de la Alondra", do:'ribera', pob:""},
+ {id:'v118', n:"El Hacedor - Montevannos", do:'ribera', pob:""},
+ {id:'v119', n:"Bodegas El Inicio", do:'ribera', pob:""},
+ {id:'v120', n:"El Lagar de Isilla", do:'ribera', pob:"La Vid"},
+ {id:'v121', n:"Bodegas El Molar", do:'ribera', pob:""},
+ {id:'v122', n:"El Mosaico de Baco", do:'ribera', pob:""},
+ {id:'v123', n:"Bodegas Emilio Moro", do:'ribera', pob:"Pesquera de Duero", premios:["Bacchus de Oro 2026 (La Felisa 2023 y Malleolus de Valderramiro 2022)"]},
+ {id:'v124', n:"Epifanio Rivera", do:'ribera', pob:""},
+ {id:'v125', n:"Bodegas Escudero", do:'ribera', pob:""},
+ {id:'v126', n:"Familia Martínez Zabala", do:'ribera', pob:""},
+ {id:'v127', n:"Bodegas Federico", do:'ribera', pob:""},
+ {id:'v128', n:"Bodegas Federico Paternina", do:'ribera', pob:""},
+ {id:'v129', n:"Bodegas Félix Callejo", do:'ribera', pob:"Sotillo de la Ribera"},
+ {id:'v130', n:"Félix Sanz", do:'ribera', pob:""},
+ {id:'v131', n:"Feliz", do:'ribera', pob:""},
+ {id:'v132', n:"Fercyser", do:'ribera', pob:""},
+ {id:'v133', n:"Ferratus", do:'ribera', pob:"Gumiel de Izán"},
+ {id:'v134', n:"Bodegas Finca La Capilla", do:'ribera', pob:""},
+ {id:'v135', n:"Finca Torremilanos", do:'ribera', pob:"Aranda de Duero"},
+ {id:'v136', n:"Finca Villacreces", do:'ribera', pob:"Quintanilla de Onésimo"},
+ {id:'v137', n:"Formaciones Tripartitas", do:'ribera', pob:""},
+ {id:'v138', n:"Bodegas Francisco Barona", do:'ribera', pob:""},
+ {id:'v139', n:"Fresvino", do:'ribera', pob:""},
+ {id:'v140', n:"Bodegas y Viñedos Frutos Aragón", do:'ribera', pob:"Roa de Duero"},
+ {id:'v141', n:"Viñedo Fuentecén", do:'ribera', pob:""},
+ {id:'v142', n:"Bodegas Fuentenarro", do:'ribera', pob:"La Horra"},
+ {id:'v143', n:"Bodegas Fuentespina", do:'ribera', pob:"Fuentespina"},
+ {id:'v144', n:"Gallego Zapatero Bodegas y Viñedos", do:'ribera', pob:""},
+ {id:'v145', n:"Bodegas García de Aranda", do:'ribera', pob:"Aranda de Duero"},
+ {id:'v146', n:"Bodegas García Figuero", do:'ribera', pob:""},
+ {id:'v147', n:"Bodegas Garmón Continental", do:'ribera', pob:""},
+ {id:'v148', n:"Bodegas Gormaz", do:'ribera', pob:"San Esteban de Gormaz"},
+ {id:'v149', n:"Grandes Bodegas", do:'ribera', pob:""},
+ {id:'v150', n:"Gregorio Marcos Mínguez", do:'ribera', pob:""},
+ {id:'v151', n:"Grupo Valdecuevas Agro", do:'ribera', pob:""},
+ {id:'v152', n:"Bodegas Grupo Yllera", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (Vivaltus 2019)"]},
+ {id:'v153', n:"Bodegas Hacienda Abascal", do:'ribera', pob:""},
+ {id:'v154', n:"Bodegas Hacienda Calavia", do:'ribera', pob:""},
+ {id:'v155', n:"Hacienda Miguel Sanz", do:'ribera', pob:""},
+ {id:'v156', n:"Bodegas Hacienda Monasterio", do:'ribera', pob:"Pesquera de Duero"},
+ {id:'v157', n:"Hacienda Solano", do:'ribera', pob:"La Aguilera"},
+ {id:'v158', n:"Bodegas Hemar", do:'ribera', pob:""},
+ {id:'v159', n:"Bodegas Hermanos Casado Altable", do:'ribera', pob:""},
+ {id:'v160', n:"Bodegas Hermanos Pérez Pascuas - Viña Pedrosa", do:'ribera', pob:"Pedrosa de Duero"},
+ {id:'v161', n:"Bodegas Hermanos Sastre", do:'ribera', pob:"La Horra"},
+ {id:'v162', n:"Hesvera", do:'ribera', pob:""},
+ {id:'v163', n:"Hijos de Antonio Polo", do:'ribera', pob:""},
+ {id:'v164', n:"Hispanobodegas", do:'ribera', pob:""},
+ {id:'v165', n:"Bodegas Hnos. Páramo Arroyo", do:'ribera', pob:""},
+ {id:'v166', n:"Hnos. Peñalba López", do:'ribera', pob:""},
+ {id:'v167', n:"Hnos. San Juan López", do:'ribera', pob:""},
+ {id:'v168', n:"Bodega Hornillos Ballesteros", do:'ribera', pob:"Roa de Duero"},
+ {id:'v169', n:"Hoyada de los Lobos", do:'ribera', pob:""},
+ {id:'v170', n:"Bodegas Imperiales", do:'ribera', pob:""},
+ {id:'v171', n:"Bodegas Ismael Arroyo - Valsotillo", do:'ribera', pob:"Sotillo de la Ribera"},
+ {id:'v172', n:"Bodegas Iturria", do:'ribera', pob:""},
+ {id:'v173', n:"Bodegas Izquierdo", do:'ribera', pob:""},
+ {id:'v174', n:"Javier Flores", do:'ribera', pob:""},
+ {id:'v175', n:"Jesús Madrazo Wines", do:'ribera', pob:""},
+ {id:'v176', n:"Jorge Granado Viticultor", do:'ribera', pob:""},
+ {id:'v177', n:"Bodegas José Cabestrero", do:'ribera', pob:""},
+ {id:'v178', n:"Bodegas Jovellar", do:'ribera', pob:""},
+ {id:'v179', n:"Bodegas y Viñedos Juan Manuel Burgos", do:'ribera', pob:""},
+ {id:'v180', n:"Bodega La Asunción de Nuestra Señora", do:'ribera', pob:""},
+ {id:'v181', n:"La Bodega de La Loba", do:'ribera', pob:""},
+ {id:'v182', n:"Bodegas La Celestina", do:'ribera', pob:""},
+ {id:'v183', n:"Bodegas La Cepa Alta", do:'ribera', pob:"Olivares de Duero", premios:["Bacchus de Oro 2026 (Laveguilla Roble 2024)"]},
+ {id:'v184', n:"Bodegas La Horra - Corimbo", do:'ribera', pob:"La Horra"},
+ {id:'v185', n:"La Luz del Duero", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (Pagos de Valcerracín 2024)", "Bacchus de Plata 2026 (Valpincia Crianza 2022)"]},
+ {id:'v186', n:"La Manca de Salamanca", do:'ribera', pob:""},
+ {id:'v187', n:"La Noguera Viticultura", do:'ribera', pob:""},
+ {id:'v188', n:"La Quinta Vendimia", do:'ribera', pob:""},
+ {id:'v189', n:"Laderas de Valverde", do:'ribera', pob:"", premios:["Bacchus de Plata 2026 (A la Sombra del Castaño 2020)"]},
+ {id:'v190', n:"Bodegas Lambuena", do:'ribera', pob:"Roa de Duero"},
+ {id:'v191', n:"Bodegas Las Nietas de Bernabé", do:'ribera', pob:""},
+ {id:'v192', n:"Legaris", do:'ribera', pob:"Curiel de Duero"},
+ {id:'v193', n:"Linaje Garsea", do:'ribera', pob:""},
+ {id:'v194', n:"Bodegas y Viñedos Lleiroso", do:'ribera', pob:"Valbuena de Duero"},
+ {id:'v195', n:"Bodegas López Cristóbal", do:'ribera', pob:"Roa de Duero", premios:["Gran Bacchus de Oro 2026 (Parcela Uno 2022)", "Bacchus de Oro 2026 (Bagús 2022 y López Cristóbal Rosé 2025)"]},
+ {id:'v196', n:"Bodegas López Morenas", do:'ribera', pob:""},
+ {id:'v197', n:"Bodegas Los Astrales", do:'ribera', pob:"Anguix"},
+ {id:'v198', n:"Los Matucos", do:'ribera', pob:""},
+ {id:'v199', n:"Bodega Los Olmos", do:'ribera', pob:""},
+ {id:'v200', n:"Lunas de Castromoro", do:'ribera', pob:""},
+ {id:'v201', n:"Lynus", do:'ribera', pob:""},
+ {id:'v202', n:"Malacuera", do:'ribera', pob:""},
+ {id:'v203', n:"Bodega Manchón & Mieres", do:'ribera', pob:"Pesquera de Duero"},
+ {id:'v204', n:"María Jesús Casado Esteban", do:'ribera', pob:""},
+ {id:'v205', n:"Marqués de Velilla", do:'ribera', pob:""},
+ {id:'v206', n:"Marta Maté", do:'ribera', pob:""},
+ {id:'v207', n:"Martín Medina", do:'ribera', pob:""},
+ {id:'v208', n:"Matalba, Mujica & Díaz - Gambito de Dama", do:'ribera', pob:""},
+ {id:'v209', n:"Bodegas Matarromera / Emina", do:'ribera', pob:"Valbuena de Duero"},
+ {id:'v210', n:"Mélida Wines", do:'ribera', pob:""},
+ {id:'v211', n:"Bodega y Viñedos Milénico", do:'ribera', pob:""},
+ {id:'v212', n:"Milsetentayseis", do:'ribera', pob:"Fuentenebro"},
+ {id:'v213', n:"Bodegas Milvus", do:'ribera', pob:""},
+ {id:'v214', n:"Miravinos", do:'ribera', pob:""},
+ {id:'v215', n:"Monte Aixa", do:'ribera', pob:""},
+ {id:'v216', n:"Bodegas y Viñedos Monteabellón", do:'ribera', pob:"Olmedillo de Roa"},
+ {id:'v217', n:"Montebaco", do:'ribera', pob:"Valbuena de Duero"},
+ {id:'v218', n:"Montecastro Bodegas y Viñedos", do:'ribera', pob:""},
+ {id:'v219', n:"Montegaredo", do:'ribera', pob:""},
+ {id:'v220', n:"Moral Díez Vinos y Viñas", do:'ribera', pob:""},
+ {id:'v221', n:"Muñoz y Mazón", do:'ribera', pob:""},
+ {id:'v222', n:"Bodegas Muntra", do:'ribera', pob:""},
+ {id:'v223', n:"Bodegas Muriel", do:'ribera', pob:""},
+ {id:'v224', n:"Bodegas Nabal", do:'ribera', pob:"Olivares de Duero"},
+ {id:'v225', n:"Bodegas Navarro Balbás", do:'ribera', pob:""},
+ {id:'v226', n:"Bodega Negón", do:'ribera', pob:""},
+ {id:'v227', n:"Bodegas y Viñedos Neo", do:'ribera', pob:"Roa de Duero"},
+ {id:'v228', n:"Nexus Bodegas", do:'ribera', pob:""},
+ {id:'v229', n:"Bodegas NOC", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (NOC Ribera 2023)"]},
+ {id:'v230', n:"Nos Riqueza", do:'ribera', pob:""},
+ {id:'v231', n:"Bodega Nuestra Señora del Río", do:'ribera', pob:""},
+ {id:'v232', n:"Bodegas Olimarum", do:'ribera', pob:""},
+ {id:'v233', n:"Ontañón Bodega Museo", do:'ribera', pob:""},
+ {id:'v234', n:"Bodegas Osborne", do:'ribera', pob:""},
+ {id:'v235', n:"Ovidio García", do:'ribera', pob:""},
+ {id:'v236', n:"Pago de Carraovejas", do:'ribera', pob:"Peñafiel"},
+ {id:'v237', n:"Pago de Ina", do:'ribera', pob:""},
+ {id:'v238', n:"Pago de los Capellanes", do:'ribera', pob:"Pedrosa de Duero", premios:["Gran Bacchus de Oro 2026 (Parcela El Picón 2021)", "Bacchus de Plata 2026 (Crianza 2023 y Reserva 2022)"]},
+ {id:'v239', n:"Pagos de Matanegra", do:'ribera', pob:""},
+ {id:'v240', n:"Bodegas Pagos de Mogar", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (MO&GAR Colección Privada 2021)"]},
+ {id:'v241', n:"Pagos del Rey", do:'ribera', pob:"Olmedillo de Roa"},
+ {id:'v242', n:"Palacio de Bornos", do:'ribera', pob:""},
+ {id:'v243', n:"Palacio de los Frontaura y Victoria", do:'ribera', pob:""},
+ {id:'v244', n:"Palacio de Villachica", do:'ribera', pob:""},
+ {id:'v245', n:"Bodegas Palacios Vinos de Finca", do:'ribera', pob:""},
+ {id:'v246', n:"Páramo de Corcos", do:'ribera', pob:""},
+ {id:'v247', n:"París Trimiño Moreno", do:'ribera', pob:"Roa de Duero"},
+ {id:'v248', n:"Bodegas Pascual", do:'ribera', pob:"Aranda de Duero"},
+ {id:'v249', n:"Peñafalcón", do:'ribera', pob:""},
+ {id:'v250', n:"Bodegas Peñafiel", do:'ribera', pob:"Peñafiel", premios:["Gran Bacchus de Oro 2026 (La Milla de Miros 2019)", "Bacchus de Oro 2026 (Territorio Cepa La Milla de Oro 2019)"]},
+ {id:'v251', n:"Bodegas Pesquera", do:'ribera', pob:""},
+ {id:'v252', n:"Pico Cuadro", do:'ribera', pob:""},
+ {id:'v253', n:"Piedras de San Pedro", do:'ribera', pob:""},
+ {id:'v254', n:"Bodegas Pigón", do:'ribera', pob:""},
+ {id:'v255', n:"Bodegas Pinea del Duero", do:'ribera', pob:""},
+ {id:'v256', n:"Pinna Fidelis", do:'ribera', pob:"Peñafiel"},
+ {id:'v257', n:"Bodegas Pinord", do:'ribera', pob:""},
+ {id:'v258', n:"Bodegas Portia", do:'ribera', pob:"Gumiel de Izán", premios:["Bacchus de Plata 2026 (Portia 24 Meses 2023)"]},
+ {id:'v259', n:"Prado de Olmedo", do:'ribera', pob:""},
+ {id:'v260', n:"PradoRey", do:'ribera', pob:"Gumiel del Mercado"},
+ {id:'v261', n:"Bodegas Protos", do:'ribera', pob:"Peñafiel"},
+ {id:'v262', n:"Bodega Quintafiel", do:'ribera', pob:""},
+ {id:'v263', n:"Rafael Asenjo", do:'ribera', pob:""},
+ {id:'v264', n:"Bodegas Raíz y Quesos Páramo de Guzmán", do:'ribera', pob:"Roa de Duero"},
+ {id:'v265', n:"Ramos Ducher", do:'ribera', pob:""},
+ {id:'v266', n:"Bodegas y Viñedos Rauda", do:'ribera', pob:"Roa de Duero"},
+ {id:'v267', n:"Raúl Calvo", do:'ribera', pob:""},
+ {id:'v268', n:"Real Sitio de Ventosilla", do:'ribera', pob:"Gumiel del Mercado"},
+ {id:'v269', n:"Bodegas Recoletas", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (Vendimia Seleccionada Amaró de Recoletas 2022)"]},
+ {id:'v270', n:"Renacimiento", do:'ribera', pob:""},
+ {id:'v271', n:"Renalterra", do:'ribera', pob:""},
+ {id:'v272', n:"Requiem", do:'ribera', pob:""},
+ {id:'v273', n:"Bodegas Resalte", do:'ribera', pob:"Peñafiel"},
+ {id:'v274', n:"Reyes", do:'ribera', pob:""},
+ {id:'v275', n:"Bodegas y Viñedos Ribera del Duratón", do:'ribera', pob:""},
+ {id:'v276', n:"Riberalta", do:'ribera', pob:""},
+ {id:'v277', n:"Viñedos y Bodegas Ribón", do:'ribera', pob:"", premios:["Vino institucional de la D.O. Ribera del Duero 2026 (rosado)"]},
+ {id:'v278', n:"Bodegas Robeal", do:'ribera', pob:""},
+ {id:'v279', n:"Bodegas y Viñedos Roberík", do:'ribera', pob:""},
+ {id:'v280', n:"Bodegas Rodero", do:'ribera', pob:"Pedrosa de Duero"},
+ {id:'v281', n:"Rodero Calderari", do:'ribera', pob:""},
+ {id:'v282', n:"Bodegas Rodríguez y Sanzo", do:'ribera', pob:""},
+ {id:'v283', n:"Bodega Roquesán", do:'ribera', pob:""},
+ {id:'v284', n:"Rubiejo", do:'ribera', pob:""},
+ {id:'v285', n:"S.A.T. San Pablo", do:'ribera', pob:""},
+ {id:'v286', n:"Bodega S. Arroyo", do:'ribera', pob:"Sotillo de la Ribera", premios:["Bacchus de Oro 2026 (Tinto Arroyo Reserva 2019 y Viñarroyo Rosado 2025)"]},
+ {id:'v287', n:"San Gabriel", do:'ribera', pob:""},
+ {id:'v288', n:"Bodega San Mamés", do:'ribera', pob:""},
+ {id:'v289', n:"Bodega San Roque de la Encina", do:'ribera', pob:""},
+ {id:'v290', n:"Bodega Santa Eulalia", do:'ribera', pob:""},
+ {id:'v291', n:"Bodegas y Viñedos Santo Domingo", do:'ribera', pob:""},
+ {id:'v292', n:"Sanz Moneo", do:'ribera', pob:""},
+ {id:'v293', n:"Sarmentero", do:'ribera', pob:""},
+ {id:'v294', n:"Sei Solo Bodegas y Viñedos", do:'ribera', pob:"Roa de Duero"},
+ {id:'v295', n:"Selección de Torres", do:'ribera', pob:""},
+ {id:'v296', n:"Señorío de Aldea", do:'ribera', pob:""},
+ {id:'v297', n:"Señorío de Bocos", do:'ribera', pob:""},
+ {id:'v298', n:"Señorío de Nava", do:'ribera', pob:""},
+ {id:'v299', n:"Señorío de Villálvaro", do:'ribera', pob:""},
+ {id:'v300', n:"Bodegas Servilio", do:'ribera', pob:""},
+ {id:'v301', n:"Severino Sanz", do:'ribera', pob:""},
+ {id:'v302', n:"Viñedos Singulares", do:'ribera', pob:""},
+ {id:'v303', n:"Surco", do:'ribera', pob:""},
+ {id:'v304', n:"Bodegas y Viñedos Tábula", do:'ribera', pob:"Olivares de Duero"},
+ {id:'v305', n:"Bodegas y Viñedos Tamaral", do:'ribera', pob:"Peñafiel"},
+ {id:'v306', n:"Tarsus", do:'ribera', pob:"Anguix"},
+ {id:'v307', n:"Territorio Luthier", do:'ribera', pob:""},
+ {id:'v308', n:"Bodega Thesaurus", do:'ribera', pob:""},
+ {id:'v309', n:"Tiempo Vivo", do:'ribera', pob:""},
+ {id:'v310', n:"Bodega Tierra Aranda", do:'ribera', pob:"Aranda de Duero"},
+ {id:'v311', n:"Tierras del Guijarral", do:'ribera', pob:""},
+ {id:'v312', n:"Bodega Tinto Pesquera (Familia Fernández Rivera)", do:'ribera', pob:"Pesquera de Duero"},
+ {id:'v313', n:"Tintocarme", do:'ribera', pob:""},
+ {id:'v314', n:"Tionio", do:'ribera', pob:""},
+ {id:'v315', n:"Tomás Postigo", do:'ribera', pob:"Peñafiel"},
+ {id:'v316', n:"Bodegas Torremorón", do:'ribera', pob:"Quintanamanvirgo", premios:["Bacchus de Plata 2026 (Torremorón Crianza 2023)", "Premio Envero 2026 (Torremorón Reserva 2021)"]},
+ {id:'v317', n:"Torres de Anguix", do:'ribera', pob:"Anguix"},
+ {id:'v318', n:"Tr3smano", do:'ribera', pob:""},
+ {id:'v319', n:"Traslascuestas", do:'ribera', pob:""},
+ {id:'v320', n:"Trus - Palacios Vinos de Finca", do:'ribera', pob:""},
+ {id:'v321', n:"Uvaguilera", do:'ribera', pob:""},
+ {id:'v322', n:"Valdaya", do:'ribera', pob:""},
+ {id:'v323', n:"Bodegas y Viñedos Valdebodega", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (Montse Sola Vendimia Seleccionada 2023)"]},
+ {id:'v324', n:"Bodegas Valdecuriel", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (Valdecuriel Crianza 2022)"]},
+ {id:'v325', n:"Valdemonjas", do:'ribera', pob:""},
+ {id:'v326', n:"Bodegas y Viñedos Valderiz", do:'ribera', pob:"Roa de Duero"},
+ {id:'v327', n:"Valdeviñas", do:'ribera', pob:""},
+ {id:'v328', n:"Valdrinal", do:'ribera', pob:""},
+ {id:'v329', n:"Bodegas Valdubón", do:'ribera', pob:"Aranda de Duero", premios:["Gran Bacchus de Oro 2026 (Valdubón X 13ª Edición)", "Bacchus de Plata 2026 (Honoris de Valdubón 2021)"]},
+ {id:'v330', n:"Valduero", do:'ribera', pob:""},
+ {id:'v331', n:"Valle de Monzón", do:'ribera', pob:""},
+ {id:'v332', n:"Bodegas Valparaíso", do:'ribera', pob:"Quintanilla de Onésimo"},
+ {id:'v333', n:"Valreinas", do:'ribera', pob:""},
+ {id:'v334', n:"Valsardo de Peñafiel", do:'ribera', pob:"Peñafiel"},
+ {id:'v335', n:"Valtoñar", do:'ribera', pob:""},
+ {id:'v336', n:"Bodegas y Viñedos Valtravieso", do:'ribera', pob:"Piñel de Abajo"},
+ {id:'v337', n:"Bodegas y Viñedos Vega de Yuso", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (Vegantigua 2024)"]},
+ {id:'v338', n:"Vega Real", do:'ribera', pob:"Valbuena de Duero"},
+ {id:'v339', n:"Vega Sicilia", do:'ribera', pob:"Valbuena de Duero"},
+ {id:'v340', n:"Vegaclara", do:'ribera', pob:""},
+ {id:'v341', n:"Bodegas Veganzones", do:'ribera', pob:""},
+ {id:'v342', n:"VegaTrasal", do:'ribera', pob:""},
+ {id:'v343', n:"Velvety Wines", do:'ribera', pob:""},
+ {id:'v344', n:"Bodegas Vetusta", do:'ribera', pob:""},
+ {id:'v345', n:"Viña Aguilera", do:'ribera', pob:""},
+ {id:'v346', n:"Bodegas Viña Arnáiz", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (Viña Arnaiz Reserva 2020)"]},
+ {id:'v347', n:"Viña Buena", do:'ribera', pob:""},
+ {id:'v348', n:"Bodegas Viña Mayor", do:'ribera', pob:"Quintanilla de Onésimo", premios:["Bacchus de Oro 2026 (Viña Mayor Roble 2024)", "Bacchus de Plata 2026 (Viña Mayor Crianza 2022)"]},
+ {id:'v349', n:"Viña Sastre", do:'ribera', pob:"La Horra"},
+ {id:'v350', n:"Viña Solorca", do:'ribera', pob:"Roa de Duero"},
+ {id:'v351', n:"Viña Valdemazón", do:'ribera', pob:""},
+ {id:'v352', n:"Viña Vilano", do:'ribera', pob:"Pedrosa de Duero"},
+ {id:'v353', n:"Vince John", do:'ribera', pob:""},
+ {id:'v354', n:"Vino Taruguín", do:'ribera', pob:""},
+ {id:'v355', n:"Vinos de Fábula", do:'ribera', pob:""},
+ {id:'v356', n:"Vinos Hercal", do:'ribera', pob:"Roa de Duero"},
+ {id:'v357', n:"Vinos Santos Arranz", do:'ribera', pob:""},
+ {id:'v358', n:"Vinos Valbuena", do:'ribera', pob:""},
+ {id:'v359', n:"Vintae Vinos", do:'ribera', pob:""},
+ {id:'v360', n:"Vinum Vitae", do:'ribera', pob:""},
+ {id:'v361', n:"Bodegas Virtus", do:'ribera', pob:"Gumiel de Izán"},
+ {id:'v362', n:"Bodegas Vitulia", do:'ribera', pob:"Fuentecén"},
+ {id:'v363', n:"Bodega Viva El Vino", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (20.20 Veinteveinte Crianza 2022)"]},
+ {id:'v364', n:"Viyuela", do:'ribera', pob:""},
+ {id:'v365', n:"Bodegas Vizcarra", do:'ribera', pob:"Mambrilla de Castrejón"},
+ {id:'v366', n:"Bodega y Viñedo Martín Berdugo", do:'ribera', pob:"Aranda de Duero", premios:["Bacchus de Oro 2026 (Martín Berdugo Reserva 2019)"]},
+ {id:'v367', n:"Bodegas Zapata", do:'ribera', pob:""},
+ {id:'v368', n:"Bodegas Zifar", do:'ribera', pob:"Peñafiel"},
+ {id:'v369', n:"4 Monos Viticultores", do:'madrid', pob:"Cadalso de los Vidrios"},
+ {id:'v370', n:"Bodega Andrés Díaz", do:'madrid', pob:"Navalcarnero", premios:["Viña de Madrid Oro 2026 (Dório blanco 2025)"]},
+ {id:'v371', n:"Bodega Aumesquet Garrido", do:'madrid', pob:"Cadalso de los Vidrios"},
+ {id:'v372', n:"Bodega Bernabeleva", do:'madrid', pob:"San Martín de Valdeiglesias"},
+ {id:'v373', n:"Bodega Cenicientos (SAT San Esteban)", do:'madrid', pob:"Cenicientos"},
+ {id:'v374', n:"Bodega Cinco Leguas", do:'madrid', pob:"Chinchón"},
+ {id:'v375', n:"Comando G", do:'madrid', pob:"Cadalso de los Vidrios"},
+ {id:'v376', n:"Compañía Garip Regajal (El Regajal)", do:'madrid', pob:"Aranjuez", premios:["Bacchus de Oro 2026 (El Regajal Selección Especial 2024)"]},
+ {id:'v377', n:"Bodega Cooperativa Cristo del Humilladero", do:'madrid', pob:"Cadalso de los Vidrios"},
+ {id:'v378', n:"Cooperativa del Campo San Isidro", do:'madrid', pob:"Valdilecha"},
+ {id:'v379', n:"Bodega Cuarto Lote", do:'madrid', pob:"Nuevo Baztán"},
+ {id:'v380', n:"Bodega del Nero", do:'madrid', pob:"Chinchón"},
+ {id:'v381', n:"Bodegas Don Álvaro de Luna", do:'madrid', pob:"San Martín de Valdeiglesias"},
+ {id:'v382', n:"Bodega Ecológica Andrés Morate", do:'madrid', pob:"Belmonte de Tajo"},
+ {id:'v383', n:"Bodega Ecológica Luis Saavedra", do:'madrid', pob:"Cenicientos"},
+ {id:'v384', n:"Bodegas Familia Cardeña", do:'madrid', pob:"Navas del Rey"},
+ {id:'v385', n:"Bodegas Jesús Díaz e Hijos", do:'madrid', pob:"Colmenar de Oreja"},
+ {id:'v386', n:"Bodega Jesús Figueroa", do:'madrid', pob:"Colmenar de Oreja", premios:["Bacchus de Oro 2026 (Figueroa Uno 2022 y Señorío de Zafra 2024)", "Premiada en los Viña de Madrid 2026"]},
+ {id:'v387', n:"Bodegas Juliana de la Rosa", do:'madrid', pob:"San Martín de Valdeiglesias"},
+ {id:'v388', n:"Las Moradas de San Martín", do:'madrid', pob:"San Martín de Valdeiglesias", premios:["Gran Viña de Madrid 2026 al mejor blanco (Ensayo Eco 2021)", "Gran Viña de Madrid 2026 al mejor tinto (Initio Eco 2020)"]},
+ {id:'v389', n:"Bodegas Licinia", do:'madrid', pob:"Morata de Tajuña"},
+ {id:'v390', n:"Bodega Marañones", do:'madrid', pob:"Pelayos de la Presa"},
+ {id:'v391', n:"Marqués de Griñón Family Estates", do:'madrid', pob:"Aldea del Fresno"},
+ {id:'v392', n:"Bodegas Muñoz Martín", do:'madrid', pob:"Navalcarnero"},
+ {id:'v393', n:"Bodega No me acuerdo", do:'madrid', pob:"Rozas de Puerto Real"},
+ {id:'v394', n:"Bodegas Pablo Morate", do:'madrid', pob:"Valdelaguna"},
+ {id:'v395', n:"Bodegas y Viñedos Pedro García", do:'madrid', pob:"Colmenar de Oreja"},
+ {id:'v396', n:"Bodegas y Viñedos Peral", do:'madrid', pob:"Colmenar de Oreja"},
+ {id:'v397', n:"Bodega Real Cortijo de Carlos III", do:'madrid', pob:"Aranjuez"},
+ {id:'v398', n:"Recespaña S. Coop.", do:'madrid', pob:"Villarejo de Salvanés"},
+ {id:'v399', n:"S.A.T. Viña Bayona", do:'madrid', pob:"Titulcia"},
+ {id:'v400', n:"Salvajes de Gredos", do:'madrid', pob:"Cadalso de los Vidrios"},
+ {id:'v401', n:"San Isidro de Belmonte Sdad. Coop.", do:'madrid', pob:"Belmonte de Tajo"},
+ {id:'v402', n:"Bodegas Señorío de Val Azul", do:'madrid', pob:"Chinchón"},
+ {id:'v403', n:"Bodegas Tagonius", do:'madrid', pob:"Tielmes"},
+ {id:'v404', n:"Bodega y Viñedos Tierra Calma", do:'madrid', pob:"San Martín de Valdeiglesias"},
+ {id:'v405', n:"Tinta Castiza", do:'madrid', pob:"El Molar"},
+ {id:'v406', n:"Uvas Felices", do:'madrid', pob:"San Martín de Valdeiglesias"},
+ {id:'v407', n:"Bodegas y Viñedos Valleyglesias", do:'madrid', pob:"San Martín de Valdeiglesias"},
+ {id:'v408', n:"Bodega VegaLuna", do:'madrid', pob:"Chinchón"},
+ {id:'v409', n:"Bodegas Viña Bardela", do:'madrid', pob:"Venturada", premios:["Premiada en los Viña de Madrid 2026"]},
+ {id:'v410', n:"Vinícola de Arganda Sdad. Coop.", do:'madrid', pob:"Arganda del Rey", premios:["Bacchus de Oro 2026 (Y Volarás 2023)"]},
+ {id:'v411', n:"Bodega Vinos de la Poveda", do:'madrid', pob:"Villa del Prado"},
+ {id:'v412', n:"Vinos Jeromín", do:'madrid', pob:"Villarejo de Salvanés", premios:["Gran Viña de Madrid 2026 (Puerta Cerrada blanco y Puerta de Alcalá rosado)", "Viña de Madrid Oro 2026 (Puerta del Sol cepas viejas, Manu blanco, 2 de Mayo crianza)"]},
+ {id:'v413', n:"Vinos y Aceites Laguna", do:'madrid', pob:"Villaconejos", premios:["Bacchus de Oro 2026 (Exun 2020 y Valdeguerra Reserva 2021)", "Premiada en los Viña de Madrid 2026"]}
+];
+
+const CLAVE_VINOS = 'recetario:vinos';
+let vinos = {probados: {}, notas: {}, propios: [], favoritos: {}};
+let doVino = 'ribera';
+let filtroVino = 'todos';
+const NOMBRE_DO = {ribera: 'Ribera del Duero', madrid: 'Vinos de Madrid'};
+const SIN_PUEBLO = 'Población por confirmar';
+
+function todosVinos(){
+  const mios = vinos.propios || [];
+  const porId = {}; mios.forEach(x => porId[x.id] = x);
+  const base = VINOS.map(v => porId[v.id] ? Object.assign({}, v, porId[v.id]) : v);
+  return base.concat(mios.filter(x => !VINOS.some(v => v.id === x.id)));
+}
+const vProbado = id => !!vinos.probados[id];
+const vFavorito = id => !!vinos.favoritos[id];
+const conPremio = v => (v.premios || []).length > 0;
+async function guardarVinos(){ return escribirClave(CLAVE_VINOS, vinos); }
+
+function filtrarVinos(){
+  const q = texto.trim().toLowerCase();
+  return todosVinos().filter(v => {
+    if(v.do !== doVino) return false;
+    if(filtroVino === 'probados'   && !vProbado(v.id)) return false;
+    if(filtroVino === 'pendientes' &&  vProbado(v.id)) return false;
+    if(filtroVino === 'favoritos'  && !vFavorito(v.id)) return false;
+    if(filtroVino === 'premios'    && !conPremio(v)) return false;
+    if(filtroVino === 'connotas'   && !(vinos.notas[v.id] || '').trim()) return false;
+    if(q){
+      const t = [v.n, v.pob || '', (v.premios || []).join(' '), vinos.notas[v.id] || ''].join(' ').toLowerCase();
+      if(!t.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function pintarVinos(){
+  const lista = filtrarVinos();
+  const rej = $('rejilla');
+  $('cuenta').textContent = lista.length + (lista.length === 1 ? ' bodega' : ' bodegas');
+  if(!lista.length){
+    rej.innerHTML = '<p class="vacio">No hay bodegas con ese filtro.</p>';
+    pintarExtras();
+    return;
+  }
+  const grupos = {};
+  lista.forEach(v => { const k = (v.pob || '').trim() || SIN_PUEBLO; (grupos[k] = grupos[k] || []).push(v); });
+  const pueblos = Object.keys(grupos).sort((a, b) => {
+    if(a === SIN_PUEBLO) return 1;
+    if(b === SIN_PUEBLO) return -1;
+    return a.localeCompare(b, 'es');
+  });
+  rej.innerHTML = pueblos.map(pu => {
+    const fichas = grupos[pu].slice().sort((a, b) => a.n.localeCompare(b.n, 'es')).map(v => {
+      const notas = (vinos.notas[v.id] || '').trim();
+      const web = v.web || ('https://www.google.com/search?q=' + encodeURIComponent(v.n + ' bodega ' + NOMBRE_DO[v.do]));
+      return '<div class="botella' + (vProbado(v.id) ? ' probado' : '') + (vFavorito(v.id) ? ' favorito' : '') + '">'
+        + '<button class="marcaFav" data-favvi="' + v.id + '" aria-label="' + (vFavorito(v.id) ? 'Quitar de favoritas' : 'Marcar como favorita') + '">' + (vFavorito(v.id) ? '★' : '☆') + '</button>'
+        + '<button class="marcaProbado" data-probarvi="' + v.id + '" aria-label="' + (vProbado(v.id) ? 'Quitar de probadas' : 'Marcar como probada') + '">' + (vProbado(v.id) ? '✓' : '') + '</button>'
+        + '<h3>' + (conPremio(v) ? '🏅 ' : '') + escapar(v.n) + '</h3>'
+        + (v.pob ? '<p class="zona">' + escapar(v.pob) + '</p>' : '')
+        + (conPremio(v) ? '<ul class="medallas">' + v.premios.map(x => '<li>' + escapar(x) + '</li>').join('') + '</ul>' : '')
+        + (notas ? '<p class="misnotas">' + escapar(notas) + '</p>' : '')
+        + '<div class="botonesAceite">'
+        + '<a class="btn" href="' + web + '" target="_blank" rel="noopener">Ver en internet</a>'
+        + '<button data-notavi="' + v.id + '">' + (notas ? 'Cambiar nota' : 'Poner nota') + '</button>'
+        + '<button data-editvi="' + v.id + '">Editar</button>'
+        + '</div></div>';
+    }).join('');
+    return '<h3 class="pueblo">' + escapar(pu) + '<span>' + grupos[pu].length + '</span></h3>' + fichas;
+  }).join('');
+  pintarExtras();
+}
+
+$('rejilla').addEventListener('click', async e => {
+  const fv = e.target.closest('[data-favvi]');
+  if(fv){
+    const id = fv.dataset.favvi;
+    if(vinos.favoritos[id]) delete vinos.favoritos[id]; else vinos.favoritos[id] = true;
+    await guardarVinos(); pintarVinos(); return;
+  }
+  const pv = e.target.closest('[data-probarvi]');
+  if(pv){
+    const id = pv.dataset.probarvi;
+    if(vinos.probados[id]) delete vinos.probados[id]; else vinos.probados[id] = true;
+    await guardarVinos(); pintarVinos(); return;
+  }
+  const nv = e.target.closest('[data-notavi]');
+  if(nv){ abrirNota(nv.dataset.notavi, 'vinos'); return; }
+  const ev = e.target.closest('[data-editvi]');
+  if(ev) abrirVino(ev.dataset.editvi);
+});
+
+let vinoEditando = null;
+function abrirVino(id){
+  vinoEditando = id || null;
+  const v = id ? todosVinos().find(x => x.id === id) : null;
+  const deBase = !!(v && VINOS.some(x => x.id === v.id));
+  $('tituloVino').textContent = v ? 'Editar bodega' : 'Añadir bodega';
+  $('viN').value = v ? v.n : '';
+  $('viDo').value = v ? v.do : doVino;
+  $('viPob').value = v ? (v.pob || '') : '';
+  $('viWeb').value = v ? (v.web || '') : '';
+  $('viPremios').value = v ? (v.premios || []).join(', ') : '';
+  $('viNota').value = v ? (vinos.notas[v.id] || '') : '';
+  $('viError').textContent = '';
+  $('viBorrar').hidden = !v;
+  $('viBorrar').textContent = deBase ? 'Volver a los datos originales' : 'Borrar esta bodega';
+  abrir('capaVino');
+}
+$('viGuardar').addEventListener('click', async () => {
+  const n = $('viN').value.trim();
+  if(!n){ $('viError').textContent = 'Ponle el nombre de la bodega.'; return; }
+  let web = $('viWeb').value.trim();
+  if(web && !/^https?:\/\//i.test(web)) web = 'https://' + web;
+  const id = vinoEditando || ('vp' + Date.now());
+  const nuevo = {
+    id: id, n: n, do: $('viDo').value, pob: $('viPob').value.trim(), web: web,
+    premios: $('viPremios').value.split(/[,\n]/).map(x => x.trim()).filter(Boolean)
+  };
+  const nota = $('viNota').value.trim();
+  if(nota) vinos.notas[id] = nota; else delete vinos.notas[id];
+  vinos.propios = vinos.propios || [];
+  if(vinoEditando && vinos.propios.some(x => x.id === vinoEditando))
+    vinos.propios = vinos.propios.map(x => x.id === vinoEditando ? nuevo : x);
+  else vinos.propios.push(nuevo);
+  await guardarVinos();
+  cerrar('capaVino');
+  pintarVinos();
+});
+$('viBorrar').addEventListener('click', async () => {
+  const esBase = VINOS.some(x => x.id === vinoEditando);
+  if(!vinoEditando || !confirm(esBase ? '¿Volver a los datos originales de esta bodega?' : '¿Borrar esta bodega de la lista?')) return;
+  vinos.propios = (vinos.propios || []).filter(x => x.id !== vinoEditando);
+  if(!esBase){
+    delete vinos.probados[vinoEditando];
+    delete vinos.favoritos[vinoEditando];
+    delete vinos.notas[vinoEditando];
+  }
+  await guardarVinos();
+  cerrar('capaVino');
+  pintarVinos();
 });
 
 /* ---------- plan de 21 días y lista de la compra ---------- */
@@ -2255,7 +2873,7 @@ function pintarExtras(){
     const n = todosAceites().filter(a => probado(a.id)).length;
     const nfav = todosAceites().filter(a => favorito(a.id)).length;
     e.innerHTML = '<div class="seg" style="width:100%;margin:0">'
-      + [['todos','Todos'],['favoritos','★ Favoritos'],['probados','Probados'],['pendientes','Por probar'],['connotas','Con nota']].map(([k, t]) =>
+      + [['todos','Todos'],['favoritos','★ Favoritos'],['premios','🏅 Con premios'],['probados','Probados'],['pendientes','Por probar'],['connotas','Con nota']].map(([k, t]) =>
           `<button data-fac="${k}" aria-pressed="${k === filtroAceite}">${t}</button>`).join('')
       + '</div>'
       + `<p class="pista" style="width:100%;margin:8px 0 0">Todos 100% picual y de cosecha temprana. Prensado en frío: extraídos solo por medios mecánicos y a baja temperatura, que es lo que exige un virgen extra. Llevas <b>${n}</b> probado${n === 1 ? '' : 's'} de ${todosAceites().length}${nfav ? ' y ' + nfav + ' en favoritos' : ''}. Los precios son de la botella de 500 ml y orientativos.</p>`;
@@ -2263,6 +2881,28 @@ function pintarExtras(){
       filtroAceite = b.dataset.fac;
       pintarExtras();
       pintarAceites();
+    }));
+  }else if(seccionActual === 'vinos'){
+    const dentro = todosVinos().filter(v => v.do === doVino);
+    const np = dentro.filter(v => vProbado(v.id)).length;
+    const nf = dentro.filter(v => vFavorito(v.id)).length;
+    const npr = dentro.filter(conPremio).length;
+    e.innerHTML = '<div class="seg" style="width:100%;margin:0 0 8px">'
+      + [['ribera','Ribera del Duero'],['madrid','Vinos de Madrid']].map(([k, t]) =>
+          `<button data-dovi="${k}" aria-pressed="${k === doVino}">${t}</button>`).join('')
+      + '</div>'
+      + '<div class="seg" style="width:100%;margin:0">'
+      + [['todos','Todas'],['favoritos','★ Favoritas'],['premios','🏅 Con premios'],['probados','Probadas'],['pendientes','Por probar'],['connotas','Con nota']].map(([k, t]) =>
+          `<button data-fvi="${k}" aria-pressed="${k === filtroVino}">${t}</button>`).join('')
+      + '</div>'
+      + `<p class="pista" style="width:100%;margin:8px 0 0">${dentro.length} bodegas de la D.O. ${NOMBRE_DO[doVino]}, por poblaciones y en orden alfabético. <b>${npr}</b> con premios recientes documentados. Llevas <b>${np}</b> probada${np === 1 ? '' : 's'}${nf ? ' y ' + nf + ' en favoritas' : ''}.</p>`;
+    e.querySelectorAll('[data-dovi]').forEach(b => b.addEventListener('click', () => {
+      doVino = b.dataset.dovi;
+      pintarVinos();
+    }));
+    e.querySelectorAll('[data-fvi]').forEach(b => b.addEventListener('click', () => {
+      filtroVino = b.dataset.fvi;
+      pintarVinos();
     }));
   }else if(seccionActual === 'olla-rapida'){
     e.innerHTML = '<div class="seg" style="width:100%;margin:0">'
@@ -2851,6 +3491,7 @@ function abrirFormulario(id){
 }
 $('btnAnadir').addEventListener('click', () => {
   if(seccionActual === 'aceites') abrirAceite(null);
+  else if(seccionActual === 'vinos') abrirVino(null);
   else abrirFormulario(null);
 });
 async function recibirFotoForm(e){
@@ -2965,6 +3606,7 @@ function paqueteCopia(){
     fotos: fotos,
     ajustes: ajustes,
     aceites: aceites,
+    vinos: vinos,
     secciones: secsConfig,
     compra: compraMarcas,
     ordenCompra: ordenCompra,
@@ -3055,6 +3697,19 @@ $('ficheroCopia').addEventListener('change', async ev => {
       await guardarAceites();
       extras.push('notas de aceites');
     }
+    if(d.vinos && typeof d.vinos === 'object'){
+      vinos.probados = vinos.probados || {};
+      vinos.favoritos = vinos.favoritos || {};
+      vinos.notas = vinos.notas || {};
+      vinos.propios = vinos.propios || [];
+      Object.assign(vinos.probados, d.vinos.probados || {});
+      Object.assign(vinos.favoritos, d.vinos.favoritos || {});
+      Object.keys(d.vinos.notas || {}).forEach(k => { if(!vinos.notas[k]) vinos.notas[k] = d.vinos.notas[k]; });
+      const yaVi = new Set((vinos.propios || []).map(x => x.id));
+      (d.vinos.propios || []).forEach(x => { if(x && x.id && !yaVi.has(x.id)) vinos.propios.push(x); });
+      await guardarVinos();
+      extras.push('notas de bodegas');
+    }
     if(d.secciones && typeof d.secciones === 'object'){
       const yaHay = new Set((secsConfig.propias || []).map(x => x.id));
       (d.secciones.propias || []).forEach(x => { if(x && x.id && !yaHay.has(x.id)) secsConfig.propias.push(x); });
@@ -3101,6 +3756,8 @@ function resumenCopia(){
   const trozos = [`${datos.propias.length} receta(s) tuya(s)`, `${nf} foto(s)`];
   if(nj) trozos.push(`${nj} ajuste(s) de tiempo`);
   if(na) trozos.push('tus aceites');
+  const nv = Object.keys(vinos.probados).length + Object.keys(vinos.notas).length + Object.keys(vinos.favoritos).length;
+  if(nv) trozos.push('tus bodegas');
   $('resumenCopia').textContent = trozos.join(', ') + ` · unos ${kb} KB`;
 }
 
@@ -3218,6 +3875,11 @@ $('btnActualizar').addEventListener('click', async () => {
     aceites.notas = ac.notas || {};
     aceites.propios = Array.isArray(ac.propios) ? ac.propios : [];
     aceites.favoritos = ac.favoritos || {};
+    const vi = (await leerClave(CLAVE_VINOS)) || {};
+    vinos.probados = vi.probados || {};
+    vinos.notas = vi.notas || {};
+    vinos.propios = Array.isArray(vi.propios) ? vi.propios : [];
+    vinos.favoritos = vi.favoritos || {};
   }
   const to = await leerClave(CLAVE_OLLA);
   if(to === 'rapida' || to === 'expres') tipoOlla = to;
