@@ -56,7 +56,7 @@ button{cursor:pointer}
 .botella{background:var(--papel);border:1px solid var(--linea);border-radius:16px;
   padding:14px 15px;margin-bottom:11px;position:relative}
 .botella.probado{border-color:var(--oliva);box-shadow:inset 3px 0 0 var(--oliva)}
-.botella h3{margin:0 0 2px;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.25;padding-right:46px}
+.botella h3{margin:0 0 2px;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.25;padding-right:92px}
 .botella .alm{font-size:13px;color:var(--gris);margin:0 0 9px}
 .botella .precio{font-size:17px;font-weight:800;letter-spacing:-.02em}
 .botella .precio small{font-size:11px;font-weight:500;color:var(--gris);margin-left:5px}
@@ -65,6 +65,10 @@ button{cursor:pointer}
   border-radius:0 8px 8px 0;font-size:15px;margin:10px 0 0;white-space:pre-wrap}
 .medallas{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
 .medalla{font-size:11px;font-weight:600;background:#F4E7C8;color:#6B4A12;border-radius:5px;padding:3px 8px}
+.marcaFav{position:absolute;top:12px;right:54px;width:36px;height:36px;border-radius:50%;
+  border:2px solid var(--linea);background:var(--papel);font-size:17px;line-height:1;
+  display:grid;place-items:center;color:var(--gris)}
+.botella.favorito .marcaFav{background:var(--mostaza);border-color:var(--mostaza);color:#3B2C00}
 .marcaProbado{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;
   border:2px solid var(--linea);background:var(--papel);font-size:17px;line-height:1;
   display:grid;place-items:center;color:var(--gris)}
@@ -530,7 +534,7 @@ textarea{min-height:104px;resize:vertical;line-height:1.45}
    1. Catálogo
    Formato: momento|nombre|tipos|raciones|°C|min|ingredientes|pasos|consejo
    ============================================================ */
-const VERSION = '9.1 · 11-12-2026';
+const VERSION = '9.2 · 12-12-2026';
 
 const CRUDO = `
 desayuno|Tostada de tomate y aceite|cereales,verduras|1|180|5|2 rebanadas de pan de hogaza;1 tomate maduro rallado;1 cucharada de aceite de oliva virgen extra;Sal|Tuesta el pan 5 minutos a 180°C dándole la vuelta a mitad;Escurre el tomate rallado y extiéndelo sobre el pan;Riega con el aceite y sala al gusto|Escurre bien el tomate o el pan se reblandece en dos minutos.
@@ -1212,7 +1216,11 @@ const ACEITES = [
  {id:'a30', n:'Señorío de Mesía Cosecha Temprana', alm:'Señorío de Mesía', zona:'Sierra Mágina, Jaén',
   precio:'11 €', web:'',
   premios:[],
-  nota:'El más barato de la lista. Sin premios recientes confirmados, pero cosecha temprana de Sierra Mágina.'}
+  nota:'El más barato de la lista. Sin premios recientes confirmados, pero cosecha temprana de Sierra Mágina.'},
+ {id:'a31', n:'Caña Morales', alm:'Caña Morales', zona:'',
+  precio:'Sin precio confirmado', web:'',
+  premios:[],
+  nota:'Aceite de cosecha temprana. No he encontrado su ficha en internet: completa el precio, la zona y los premios con el botón de editar cuando lo tengas.', propio:true}
 ];
 
 const SECCIONES_BASE = [
@@ -1708,7 +1716,20 @@ function listaSecciones(){
   const todas = SECCIONES_BASE.concat(secsConfig.propias || []);
   const mapa = {}; todas.forEach(x => mapa[x.id] = x);
   const orden = (secsConfig.orden || []).filter(id => mapa[id]);
-  todas.forEach(x => { if(!orden.includes(x.id)) orden.push(x.id); });
+  const base = SECCIONES_BASE.map(x => x.id);
+
+  todas.forEach(x => {
+    if(orden.includes(x.id)) return;
+    const i = base.indexOf(x.id);
+    if(i < 0){ orden.push(x.id); return; }      // apartado tuyo: al final
+    // apartado nuevo de la app: en su sitio, detrás del vecino que ya esté colocado
+    let donde = orden.length;
+    for(let j = i - 1; j >= 0; j--){
+      const pos = orden.indexOf(base[j]);
+      if(pos >= 0){ donde = pos + 1; break; }
+    }
+    orden.splice(donde, 0, x.id);
+  });
   return orden.map(id => mapa[id]);
 }
 const nombreSeccion = id => (listaSecciones().find(x => x.id === id) || {nombre: id}).nombre;
@@ -2040,11 +2061,12 @@ $('fotoCamara').addEventListener('change', recibirFotoRapida);
 
 /* ---------- aceites ---------- */
 const CLAVE_ACEITES = 'recetario:aceites';
-let aceites = {probados: {}, notas: {}, propios: []};
+let aceites = {probados: {}, notas: {}, propios: [], favoritos: {}};
 let filtroAceite = 'todos';
 
 const todosAceites = () => ACEITES.concat(aceites.propios || []);
 const probado = id => !!aceites.probados[id];
+const favorito = id => !!aceites.favoritos[id];
 async function guardarAceites(){ return escribirClave(CLAVE_ACEITES, aceites); }
 
 function filtrarAceites(){
@@ -2053,6 +2075,7 @@ function filtrarAceites(){
     if(filtroAceite === 'probados' && !probado(a.id)) return false;
     if(filtroAceite === 'pendientes' && probado(a.id)) return false;
     if(filtroAceite === 'connotas' && !(aceites.notas[a.id] || '').trim()) return false;
+    if(filtroAceite === 'favoritos' && !favorito(a.id)) return false;
     if(q){
       const heno = [a.n, a.alm, a.zona, a.nota, (a.premios || []).join(' '), aceites.notas[a.id] || '']
         .join(' ').toLowerCase();
@@ -2075,7 +2098,8 @@ function pintarAceites(){
   $('rejilla').innerHTML = lista.map(a => {
     const mia = (aceites.notas[a.id] || '').trim();
     const web = a.web || ('https://www.google.com/search?q=' + encodeURIComponent(a.n + ' aceite picual comprar'));
-    return `<div class="botella${probado(a.id) ? ' probado' : ''}">
+    return `<div class="botella${probado(a.id) ? ' probado' : ''}${favorito(a.id) ? ' favorito' : ''}">
+      <button class="marcaFav" data-favac="${a.id}" aria-label="${favorito(a.id) ? 'Quitar de favoritos' : 'Marcar como favorito'}">${favorito(a.id) ? '★' : '☆'}</button>
       <button class="marcaProbado" data-probar="${a.id}" aria-label="${probado(a.id) ? 'Quitar de probados' : 'Marcar como probado'}">${probado(a.id) ? '✓' : ''}</button>
       <h3>${escapar(a.n)}</h3>
       <p class="alm">${escapar(a.alm)}${a.zona ? ' · ' + escapar(a.zona) : ''}</p>
@@ -2093,6 +2117,14 @@ function pintarAceites(){
 }
 
 $('rejilla').addEventListener('click', async e => {
+  const fa = e.target.closest('[data-favac]');
+  if(fa){
+    const id = fa.dataset.favac;
+    if(aceites.favoritos[id]) delete aceites.favoritos[id]; else aceites.favoritos[id] = true;
+    await guardarAceites();
+    pintarAceites();
+    return;
+  }
   const pr = e.target.closest('[data-probar]');
   const nt = e.target.closest('[data-nota]');
   const ed = e.target.closest('[data-editac]');
@@ -2171,6 +2203,7 @@ $('acBorrar').addEventListener('click', async () => {
   if(!aceiteEditando || !confirm('¿Borrar este aceite de la lista?')) return;
   aceites.propios = (aceites.propios || []).filter(x => x.id !== aceiteEditando);
   delete aceites.probados[aceiteEditando];
+  delete aceites.favoritos[aceiteEditando];
   delete aceites.notas[aceiteEditando];
   await guardarAceites();
   cerrar('capaAceite');
@@ -2220,11 +2253,12 @@ function pintarExtras(){
     $('verCompra').addEventListener('click', abrirCompra);
   }else if(seccionActual === 'aceites'){
     const n = todosAceites().filter(a => probado(a.id)).length;
+    const nfav = todosAceites().filter(a => favorito(a.id)).length;
     e.innerHTML = '<div class="seg" style="width:100%;margin:0">'
-      + [['todos','Todos'],['probados','Probados'],['pendientes','Por probar'],['connotas','Con nota']].map(([k, t]) =>
+      + [['todos','Todos'],['favoritos','★ Favoritos'],['probados','Probados'],['pendientes','Por probar'],['connotas','Con nota']].map(([k, t]) =>
           `<button data-fac="${k}" aria-pressed="${k === filtroAceite}">${t}</button>`).join('')
       + '</div>'
-      + `<p class="pista" style="width:100%;margin:8px 0 0">Todos 100% picual y de cosecha temprana. Prensado en frío: extraídos solo por medios mecánicos y a baja temperatura, que es lo que exige un virgen extra. Llevas <b>${n}</b> probado${n === 1 ? '' : 's'} de ${todosAceites().length}. Los precios son de la botella de 500 ml y orientativos.</p>`;
+      + `<p class="pista" style="width:100%;margin:8px 0 0">Todos 100% picual y de cosecha temprana. Prensado en frío: extraídos solo por medios mecánicos y a baja temperatura, que es lo que exige un virgen extra. Llevas <b>${n}</b> probado${n === 1 ? '' : 's'} de ${todosAceites().length}${nfav ? ' y ' + nfav + ' en favoritos' : ''}. Los precios son de la botella de 500 ml y orientativos.</p>`;
     e.querySelectorAll('[data-fac]').forEach(b => b.addEventListener('click', () => {
       filtroAceite = b.dataset.fac;
       pintarExtras();
@@ -3009,7 +3043,12 @@ $('ficheroCopia').addEventListener('change', async ev => {
       extras.push('ajustes de tiempos');
     }
     if(d.aceites && typeof d.aceites === 'object'){
+      aceites.probados = aceites.probados || {};
+      aceites.favoritos = aceites.favoritos || {};
+      aceites.notas = aceites.notas || {};
+      aceites.propios = aceites.propios || [];
       Object.assign(aceites.probados, d.aceites.probados || {});
+      Object.assign(aceites.favoritos, d.aceites.favoritos || {});
       Object.keys(d.aceites.notas || {}).forEach(k => { if(!aceites.notas[k]) aceites.notas[k] = d.aceites.notas[k]; });
       const yaHay = new Set((aceites.propios || []).map(x => x.id));
       (d.aceites.propios || []).forEach(x => { if(x && x.id && !yaHay.has(x.id)) aceites.propios.push(x); });
@@ -3178,6 +3217,7 @@ $('btnActualizar').addEventListener('click', async () => {
     aceites.probados = ac.probados || {};
     aceites.notas = ac.notas || {};
     aceites.propios = Array.isArray(ac.propios) ? ac.propios : [];
+    aceites.favoritos = ac.favoritos || {};
   }
   const to = await leerClave(CLAVE_OLLA);
   if(to === 'rapida' || to === 'expres') tipoOlla = to;
