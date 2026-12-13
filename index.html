@@ -569,7 +569,7 @@ textarea{min-height:104px;resize:vertical;line-height:1.45}
    1. Catálogo
    Formato: momento|nombre|tipos|raciones|°C|min|ingredientes|pasos|consejo
    ============================================================ */
-const VERSION = '9.3 · 12-12-2026';
+const VERSION = '9.4 · 13-12-2026';
 
 const CRUDO = `
 desayuno|Tostada de tomate y aceite|cereales,verduras|1|180|5|2 rebanadas de pan de hogaza;1 tomate maduro rallado;1 cucharada de aceite de oliva virgen extra;Sal|Tuesta el pan 5 minutos a 180°C dándole la vuelta a mitad;Escurre el tomate rallado y extiéndelo sobre el pan;Riega con el aceite y sala al gusto|Escurre bien el tomate o el pan se reblandece en dos minutos.
@@ -2137,6 +2137,7 @@ function filtrarAceites(){
 }
 
 function pintarAceites(){
+  $('verMas').hidden = true;
   const lista = filtrarAceites();
   $('cuenta').textContent = lista.length === 1 ? '1 aceite' : lista.length + ' aceites';
   $('verMas').hidden = true;
@@ -2736,6 +2737,7 @@ const RUTAS_MADRID = {
 
 let vistaRuta = 'cyl';
 function pintarRutas(){
+  $('verMas').hidden = true;
   const rej = $('rejilla');
   $('cuenta').textContent = vistaRuta === 'cyl' ? '9 rutas' : '4 subzonas';
   if(vistaRuta === 'cyl'){
@@ -2790,6 +2792,7 @@ function filtrarVinos(){
 }
 
 function pintarVinos(){
+  $('verMas').hidden = true;
   if(doVino === 'rutas'){ pintarRutas(); return; }
   const lista = filtrarVinos();
   const rej = $('rejilla');
