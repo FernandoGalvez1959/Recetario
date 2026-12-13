@@ -65,6 +65,7 @@ button{cursor:pointer}
   border-radius:0 8px 8px 0;font-size:15px;margin:10px 0 0;white-space:pre-wrap}
 .medallas{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
 .medalla{font-size:11px;font-weight:600;background:#F4E7C8;color:#6B4A12;border-radius:5px;padding:3px 8px}
+.pista a{color:var(--tinta);text-decoration:underline}
 .pueblo{grid-column:1/-1;margin:16px 2px 2px;padding-bottom:6px;border-bottom:2px solid var(--linea);
   font-size:14px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--tinta)}
 .pueblo span{float:right;font-weight:600;text-transform:none;letter-spacing:0;color:var(--gris)}
@@ -568,7 +569,7 @@ textarea{min-height:104px;resize:vertical;line-height:1.45}
    1. Catálogo
    Formato: momento|nombre|tipos|raciones|°C|min|ingredientes|pasos|consejo
    ============================================================ */
-const VERSION = '9.2 · 12-12-2026';
+const VERSION = '9.3 · 12-12-2026';
 
 const CRUDO = `
 desayuno|Tostada de tomate y aceite|cereales,verduras|1|180|5|2 rebanadas de pan de hogaza;1 tomate maduro rallado;1 cucharada de aceite de oliva virgen extra;Sal|Tuesta el pan 5 minutos a 180°C dándole la vuelta a mitad;Escurre el tomate rallado y extiéndelo sobre el pan;Riega con el aceite y sala al gusto|Escurre bien el tomate o el pan se reblandece en dos minutos.
@@ -1822,13 +1823,14 @@ function abrirSeccion(id){
     filtroAceite = 'todos';
     $('filtroMomento').innerHTML = '';
     $('filtroTipo').innerHTML = '';
-    $('btnAnadir').textContent = '+ Añadir aceite';
+    $('btnAnadir').hidden = true;
   }else if(id === 'vinos'){
     filtroVino = 'todos';
     $('filtroMomento').innerHTML = '';
     $('filtroTipo').innerHTML = '';
-    $('btnAnadir').textContent = '+ Añadir bodega';
+    $('btnAnadir').hidden = true;
   }else{
+    $('btnAnadir').hidden = false;
     $('btnAnadir').textContent = '+ Añadir receta';
     pintarFiltros();
   }
@@ -2279,7 +2281,7 @@ const VINOS = [
  {id:'v007', n:"Adrada Ecológica", do:'ribera', pob:""},
  {id:'v008', n:"Alberto y Benito", do:'ribera', pob:""},
  {id:'v009', n:"Aliceres Wine", do:'ribera', pob:""},
- {id:'v010', n:"Alidis - Viña Mambrilla", do:'ribera', pob:""},
+ {id:'v010', n:"Alidis - Viña Mambrilla", do:'ribera', pob:"Mambrilla de Castrejón"},
  {id:'v011', n:"Alilian", do:'ribera', pob:""},
  {id:'v012', n:"Bodegas y Viñedos Alión", do:'ribera', pob:"Padilla de Duero"},
  {id:'v013', n:"Alizán", do:'ribera', pob:""},
@@ -2298,30 +2300,30 @@ const VINOS = [
  {id:'v026', n:"Bodegas Arrocal", do:'ribera', pob:"Gumiel de Mercado"},
  {id:'v027', n:"Bodega y Viñedos Artio", do:'ribera', pob:""},
  {id:'v028', n:"Bodegas Arzuaga", do:'ribera', pob:"Quintanilla de Onésimo"},
- {id:'v029', n:"Bodega Ascensión Repiso Bocos", do:'ribera', pob:""},
- {id:'v030', n:"Bodegas Asenjo & Manso", do:'ribera', pob:""},
+ {id:'v029', n:"Bodega Ascensión Repiso Bocos", do:'ribera', pob:"Pesquera de Duero"},
+ {id:'v030', n:"Bodegas Asenjo & Manso", do:'ribera', pob:"La Horra"},
  {id:'v031', n:"Áster", do:'ribera', pob:""},
  {id:'v032', n:"Ausás Bodegas y Viñedos", do:'ribera', pob:""},
  {id:'v033', n:"Bodegas Avelino Vegas", do:'ribera', pob:"Fuentesoto"},
- {id:'v034', n:"Bodegas Baden Numen", do:'ribera', pob:""},
+ {id:'v034', n:"Bodegas Baden Numen", do:'ribera', pob:"Valbuena de Duero"},
  {id:'v035', n:"Bodegas Balbás", do:'ribera', pob:"La Horra"},
  {id:'v036', n:"Bodegas Bardos", do:'ribera', pob:""},
  {id:'v037', n:"Benito Olmos", do:'ribera', pob:""},
  {id:'v038', n:"Benito Rodrigo", do:'ribera', pob:""},
- {id:'v039', n:"Bohórquez", do:'ribera', pob:"Peñafiel"},
+ {id:'v039', n:"Bohórquez", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v040', n:"Bosque de Matasnos", do:'ribera', pob:"Quintanilla de Onésimo"},
  {id:'v041', n:"Bodegas Briego", do:'ribera', pob:"Fompedraza"},
  {id:'v042', n:"Bodegas Briones Baniandrés - Apricus", do:'ribera', pob:""},
  {id:'v043', n:"Buen Camino", do:'ribera', pob:""},
- {id:'v044', n:"Bodegas y Viñedos C. Acebes", do:'ribera', pob:""},
+ {id:'v044', n:"Bodegas y Viñedos C. Acebes", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v045', n:"Bodegas Cachopa", do:'ribera', pob:""},
  {id:'v046', n:"Campos Góticos", do:'ribera', pob:""},
- {id:'v047', n:"Cantaburros", do:'ribera', pob:""},
- {id:'v048', n:"Bodegas Cantamora", do:'ribera', pob:""},
+ {id:'v047', n:"Cantaburros", do:'ribera', pob:"Aranda de Duero"},
+ {id:'v048', n:"Bodegas Cantamora", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v049', n:"Bodegas Carralba", do:'ribera', pob:""},
- {id:'v050', n:"Bodegas Carramimbre", do:'ribera', pob:"Pesquera de Duero"},
+ {id:'v050', n:"Bodegas Carramimbre", do:'ribera', pob:"Peñafiel"},
  {id:'v051', n:"Carrasvilla", do:'ribera', pob:""},
- {id:'v052', n:"Casa Rojo Enología Creativa", do:'ribera', pob:""},
+ {id:'v052', n:"Casa Rojo Enología Creativa", do:'ribera', pob:"Curiel de Duero"},
  {id:'v053', n:"Bodegas Casajús", do:'ribera', pob:"Quintana del Pidio"},
  {id:'v054', n:"Castellana de Vinos de Crianza", do:'ribera', pob:""},
  {id:'v055', n:"Bodegas Castillejo de Robledo", do:'ribera', pob:"Castillejo de Robledo"},
@@ -2342,12 +2344,12 @@ const VINOS = [
  {id:'v070', n:"Compañía Vinícola Solterra", do:'ribera', pob:"Roa de Duero"},
  {id:'v071', n:"Bodega Condado de Haza", do:'ribera', pob:"Roa de Duero"},
  {id:'v072', n:"Bodegas Conde", do:'ribera', pob:""},
- {id:'v073', n:"Bodegas y Viñedos Conde de San Cristóbal", do:'ribera', pob:""},
+ {id:'v073', n:"Bodegas y Viñedos Conde de San Cristóbal", do:'ribera', pob:"Peñafiel"},
  {id:'v074', n:"Convento Las Claras", do:'ribera', pob:"Peñafiel"},
  {id:'v075', n:"Convento Oreja", do:'ribera', pob:""},
  {id:'v076', n:"Convento San Francisco", do:'ribera', pob:"Peñafiel"},
  {id:'v077', n:"Bodega Coop. Nuestra Señora de Nava", do:'ribera', pob:""},
- {id:'v078', n:"Bodega Coop. Virgen de la Asunción", do:'ribera', pob:""},
+ {id:'v078', n:"Bodega Coop. Virgen de la Asunción", do:'ribera', pob:"La Horra"},
  {id:'v079', n:"Bodega Cooperativa de Santa Ana", do:'ribera', pob:""},
  {id:'v080', n:"Bodega Cooperativa San Pedro Regalado", do:'ribera', pob:""},
  {id:'v081', n:"Cooperativa Vinícola San Andrés", do:'ribera', pob:""},
@@ -2360,30 +2362,30 @@ const VINOS = [
  {id:'v088', n:"De Blas Serrano", do:'ribera', pob:""},
  {id:'v089', n:"Bodegas de Crianza de Castilla la Vieja", do:'ribera', pob:""},
  {id:'v090', n:"Bodegas y Viñedos de Hoz Sualdea", do:'ribera', pob:""},
- {id:'v091', n:"De los Ríos Prieto", do:'ribera', pob:""},
+ {id:'v091', n:"De los Ríos Prieto", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v092', n:"Bodegas de Occidente", do:'ribera', pob:""},
  {id:'v093', n:"Bodegas de Postín", do:'ribera', pob:""},
  {id:'v094', n:"Bodega Dehesa de los Canónigos", do:'ribera', pob:"Pesquera de Duero"},
- {id:'v095', n:"Dehesa Valdelaguna - Montelaguna", do:'ribera', pob:""},
+ {id:'v095', n:"Dehesa Valdelaguna - Montelaguna", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v096', n:"Bodegas Del Campo", do:'ribera', pob:""},
- {id:'v097', n:"Bodegas y Viñedos del Jaro", do:'ribera', pob:""},
+ {id:'v097', n:"Bodegas y Viñedos del Jaro", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v098', n:"Bodegas y Viñedos del Marqués de Vargas", do:'ribera', pob:""},
  {id:'v099', n:"Díaz Bayo", do:'ribera', pob:""},
  {id:'v100', n:"Bodegas Díez Llorente", do:'ribera', pob:"Roa de Duero"},
  {id:'v101', n:"Distribuciones y Exclusivas David Sebastián", do:'ribera', pob:""},
  {id:'v102', n:"Dominio Basconcillos", do:'ribera', pob:"Gumiel de Mercado"},
  {id:'v103', n:"Bodegas Dominio de Atauta", do:'ribera', pob:"Atauta"},
- {id:'v104', n:"Dominio de Cair", do:'ribera', pob:""},
+ {id:'v104', n:"Dominio de Cair", do:'ribera', pob:"La Aguilera"},
  {id:'v105', n:"Dominio de Calogía", do:'ribera', pob:"Roa de Duero"},
  {id:'v106', n:"Dominio de Montelahorra", do:'ribera', pob:""},
  {id:'v107', n:"Dominio de Pingus", do:'ribera', pob:"Quintanilla de Onésimo"},
  {id:'v108', n:"Dominio de Salvatierra", do:'ribera', pob:""},
  {id:'v109', n:"Dominio del Águila", do:'ribera', pob:"La Aguilera"},
  {id:'v110', n:"Dominio del Pidio", do:'ribera', pob:""},
- {id:'v111', n:"Dominio del Soto", do:'ribera', pob:""},
+ {id:'v111', n:"Dominio del Soto", do:'ribera', pob:"Sotillo de la Ribera"},
  {id:'v112', n:"Dominio Fournier", do:'ribera', pob:""},
  {id:'v113', n:"Dominio Romano", do:'ribera', pob:""},
- {id:'v114', n:"Bodega Durón", do:'ribera', pob:""},
+ {id:'v114', n:"Bodega Durón", do:'ribera', pob:"Roa de Duero"},
  {id:'v115', n:"Bodegas y Viñedos Ébano", do:'ribera', pob:""},
  {id:'v116', n:"Edelmira Romero", do:'ribera', pob:""},
  {id:'v117', n:"El Canto de la Alondra", do:'ribera', pob:""},
@@ -2391,31 +2393,31 @@ const VINOS = [
  {id:'v119', n:"Bodegas El Inicio", do:'ribera', pob:""},
  {id:'v120', n:"El Lagar de Isilla", do:'ribera', pob:"La Vid"},
  {id:'v121', n:"Bodegas El Molar", do:'ribera', pob:""},
- {id:'v122', n:"El Mosaico de Baco", do:'ribera', pob:""},
+ {id:'v122', n:"El Mosaico de Baco", do:'ribera', pob:"Aranda de Duero"},
  {id:'v123', n:"Bodegas Emilio Moro", do:'ribera', pob:"Pesquera de Duero", premios:["Bacchus de Oro 2026 (La Felisa 2023 y Malleolus de Valderramiro 2022)"]},
- {id:'v124', n:"Epifanio Rivera", do:'ribera', pob:""},
+ {id:'v124', n:"Epifanio Rivera", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v125', n:"Bodegas Escudero", do:'ribera', pob:""},
  {id:'v126', n:"Familia Martínez Zabala", do:'ribera', pob:""},
- {id:'v127', n:"Bodegas Federico", do:'ribera', pob:""},
+ {id:'v127', n:"Bodegas Federico", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v128', n:"Bodegas Federico Paternina", do:'ribera', pob:""},
  {id:'v129', n:"Bodegas Félix Callejo", do:'ribera', pob:"Sotillo de la Ribera"},
  {id:'v130', n:"Félix Sanz", do:'ribera', pob:""},
  {id:'v131', n:"Feliz", do:'ribera', pob:""},
  {id:'v132', n:"Fercyser", do:'ribera', pob:""},
  {id:'v133', n:"Ferratus", do:'ribera', pob:"Gumiel de Izán"},
- {id:'v134', n:"Bodegas Finca La Capilla", do:'ribera', pob:""},
+ {id:'v134', n:"Bodegas Finca La Capilla", do:'ribera', pob:"Roa de Duero"},
  {id:'v135', n:"Finca Torremilanos", do:'ribera', pob:"Aranda de Duero"},
  {id:'v136', n:"Finca Villacreces", do:'ribera', pob:"Quintanilla de Onésimo"},
  {id:'v137', n:"Formaciones Tripartitas", do:'ribera', pob:""},
  {id:'v138', n:"Bodegas Francisco Barona", do:'ribera', pob:""},
  {id:'v139', n:"Fresvino", do:'ribera', pob:""},
  {id:'v140', n:"Bodegas y Viñedos Frutos Aragón", do:'ribera', pob:"Roa de Duero"},
- {id:'v141', n:"Viñedo Fuentecén", do:'ribera', pob:""},
+ {id:'v141', n:"Viñedo Fuentecén", do:'ribera', pob:"Fuentecén"},
  {id:'v142', n:"Bodegas Fuentenarro", do:'ribera', pob:"La Horra"},
  {id:'v143', n:"Bodegas Fuentespina", do:'ribera', pob:"Fuentespina"},
  {id:'v144', n:"Gallego Zapatero Bodegas y Viñedos", do:'ribera', pob:""},
  {id:'v145', n:"Bodegas García de Aranda", do:'ribera', pob:"Aranda de Duero"},
- {id:'v146', n:"Bodegas García Figuero", do:'ribera', pob:""},
+ {id:'v146', n:"Bodegas García Figuero", do:'ribera', pob:"La Horra"},
  {id:'v147', n:"Bodegas Garmón Continental", do:'ribera', pob:""},
  {id:'v148', n:"Bodegas Gormaz", do:'ribera', pob:"San Esteban de Gormaz"},
  {id:'v149', n:"Grandes Bodegas", do:'ribera', pob:""},
@@ -2431,11 +2433,11 @@ const VINOS = [
  {id:'v159', n:"Bodegas Hermanos Casado Altable", do:'ribera', pob:""},
  {id:'v160', n:"Bodegas Hermanos Pérez Pascuas - Viña Pedrosa", do:'ribera', pob:"Pedrosa de Duero"},
  {id:'v161', n:"Bodegas Hermanos Sastre", do:'ribera', pob:"La Horra"},
- {id:'v162', n:"Hesvera", do:'ribera', pob:""},
- {id:'v163', n:"Hijos de Antonio Polo", do:'ribera', pob:""},
+ {id:'v162', n:"Hesvera", do:'ribera', pob:"Pesquera de Duero"},
+ {id:'v163', n:"Hijos de Antonio Polo", do:'ribera', pob:"Peñafiel"},
  {id:'v164', n:"Hispanobodegas", do:'ribera', pob:""},
- {id:'v165', n:"Bodegas Hnos. Páramo Arroyo", do:'ribera', pob:""},
- {id:'v166', n:"Hnos. Peñalba López", do:'ribera', pob:""},
+ {id:'v165', n:"Bodegas Hnos. Páramo Arroyo", do:'ribera', pob:"Pedrosa de Duero"},
+ {id:'v166', n:"Hnos. Peñalba López", do:'ribera', pob:"Aranda de Duero"},
  {id:'v167', n:"Hnos. San Juan López", do:'ribera', pob:""},
  {id:'v168', n:"Bodega Hornillos Ballesteros", do:'ribera', pob:"Roa de Duero"},
  {id:'v169', n:"Hoyada de los Lobos", do:'ribera', pob:""},
@@ -2458,7 +2460,7 @@ const VINOS = [
  {id:'v186', n:"La Manca de Salamanca", do:'ribera', pob:""},
  {id:'v187', n:"La Noguera Viticultura", do:'ribera', pob:""},
  {id:'v188', n:"La Quinta Vendimia", do:'ribera', pob:""},
- {id:'v189', n:"Laderas de Valverde", do:'ribera', pob:"", premios:["Bacchus de Plata 2026 (A la Sombra del Castaño 2020)"]},
+ {id:'v189', n:"Laderas de Valverde", do:'ribera', pob:"Pesquera de Duero", premios:["Bacchus de Plata 2026 (A la Sombra del Castaño 2020)"]},
  {id:'v190', n:"Bodegas Lambuena", do:'ribera', pob:"Roa de Duero"},
  {id:'v191', n:"Bodegas Las Nietas de Bernabé", do:'ribera', pob:""},
  {id:'v192', n:"Legaris", do:'ribera', pob:"Curiel de Duero"},
@@ -2470,11 +2472,11 @@ const VINOS = [
  {id:'v198', n:"Los Matucos", do:'ribera', pob:""},
  {id:'v199', n:"Bodega Los Olmos", do:'ribera', pob:""},
  {id:'v200', n:"Lunas de Castromoro", do:'ribera', pob:""},
- {id:'v201', n:"Lynus", do:'ribera', pob:""},
+ {id:'v201', n:"Lynus", do:'ribera', pob:"Quintanilla de Onésimo"},
  {id:'v202', n:"Malacuera", do:'ribera', pob:""},
  {id:'v203', n:"Bodega Manchón & Mieres", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v204', n:"María Jesús Casado Esteban", do:'ribera', pob:""},
- {id:'v205', n:"Marqués de Velilla", do:'ribera', pob:""},
+ {id:'v205', n:"Marqués de Velilla", do:'ribera', pob:"La Horra"},
  {id:'v206', n:"Marta Maté", do:'ribera', pob:""},
  {id:'v207', n:"Martín Medina", do:'ribera', pob:""},
  {id:'v208', n:"Matalba, Mujica & Díaz - Gambito de Dama", do:'ribera', pob:""},
@@ -2484,12 +2486,12 @@ const VINOS = [
  {id:'v212', n:"Milsetentayseis", do:'ribera', pob:"Fuentenebro"},
  {id:'v213', n:"Bodegas Milvus", do:'ribera', pob:""},
  {id:'v214', n:"Miravinos", do:'ribera', pob:""},
- {id:'v215', n:"Monte Aixa", do:'ribera', pob:""},
+ {id:'v215', n:"Monte Aixa", do:'ribera', pob:"La Horra"},
  {id:'v216', n:"Bodegas y Viñedos Monteabellón", do:'ribera', pob:"Olmedillo de Roa"},
  {id:'v217', n:"Montebaco", do:'ribera', pob:"Valbuena de Duero"},
  {id:'v218', n:"Montecastro Bodegas y Viñedos", do:'ribera', pob:""},
  {id:'v219', n:"Montegaredo", do:'ribera', pob:""},
- {id:'v220', n:"Moral Díez Vinos y Viñas", do:'ribera', pob:""},
+ {id:'v220', n:"Moral Díez Vinos y Viñas", do:'ribera', pob:"Quintanilla de Onésimo"},
  {id:'v221', n:"Muñoz y Mazón", do:'ribera', pob:""},
  {id:'v222', n:"Bodegas Muntra", do:'ribera', pob:""},
  {id:'v223', n:"Bodegas Muriel", do:'ribera', pob:""},
@@ -2497,7 +2499,7 @@ const VINOS = [
  {id:'v225', n:"Bodegas Navarro Balbás", do:'ribera', pob:""},
  {id:'v226', n:"Bodega Negón", do:'ribera', pob:""},
  {id:'v227', n:"Bodegas y Viñedos Neo", do:'ribera', pob:"Roa de Duero"},
- {id:'v228', n:"Nexus Bodegas", do:'ribera', pob:""},
+ {id:'v228', n:"Nexus Bodegas", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v229', n:"Bodegas NOC", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (NOC Ribera 2023)"]},
  {id:'v230', n:"Nos Riqueza", do:'ribera', pob:""},
  {id:'v231', n:"Bodega Nuestra Señora del Río", do:'ribera', pob:""},
@@ -2518,39 +2520,39 @@ const VINOS = [
  {id:'v246', n:"Páramo de Corcos", do:'ribera', pob:""},
  {id:'v247', n:"París Trimiño Moreno", do:'ribera', pob:"Roa de Duero"},
  {id:'v248', n:"Bodegas Pascual", do:'ribera', pob:"Aranda de Duero"},
- {id:'v249', n:"Peñafalcón", do:'ribera', pob:""},
+ {id:'v249', n:"Peñafalcón", do:'ribera', pob:"Peñafiel"},
  {id:'v250', n:"Bodegas Peñafiel", do:'ribera', pob:"Peñafiel", premios:["Gran Bacchus de Oro 2026 (La Milla de Miros 2019)", "Bacchus de Oro 2026 (Territorio Cepa La Milla de Oro 2019)"]},
- {id:'v251', n:"Bodegas Pesquera", do:'ribera', pob:""},
- {id:'v252', n:"Pico Cuadro", do:'ribera', pob:""},
- {id:'v253', n:"Piedras de San Pedro", do:'ribera', pob:""},
+ {id:'v251', n:"Bodegas Pesquera", do:'ribera', pob:"Pesquera de Duero"},
+ {id:'v252', n:"Pico Cuadro", do:'ribera', pob:"Quintanilla de Onésimo"},
+ {id:'v253', n:"Piedras de San Pedro", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v254', n:"Bodegas Pigón", do:'ribera', pob:""},
  {id:'v255', n:"Bodegas Pinea del Duero", do:'ribera', pob:""},
  {id:'v256', n:"Pinna Fidelis", do:'ribera', pob:"Peñafiel"},
  {id:'v257', n:"Bodegas Pinord", do:'ribera', pob:""},
  {id:'v258', n:"Bodegas Portia", do:'ribera', pob:"Gumiel de Izán", premios:["Bacchus de Plata 2026 (Portia 24 Meses 2023)"]},
  {id:'v259', n:"Prado de Olmedo", do:'ribera', pob:""},
- {id:'v260', n:"PradoRey", do:'ribera', pob:"Gumiel del Mercado"},
+ {id:'v260', n:"PradoRey", do:'ribera', pob:"Gumiel de Mercado"},
  {id:'v261', n:"Bodegas Protos", do:'ribera', pob:"Peñafiel"},
  {id:'v262', n:"Bodega Quintafiel", do:'ribera', pob:""},
  {id:'v263', n:"Rafael Asenjo", do:'ribera', pob:""},
  {id:'v264', n:"Bodegas Raíz y Quesos Páramo de Guzmán", do:'ribera', pob:"Roa de Duero"},
- {id:'v265', n:"Ramos Ducher", do:'ribera', pob:""},
+ {id:'v265', n:"Ramos Ducher", do:'ribera', pob:"Peñafiel"},
  {id:'v266', n:"Bodegas y Viñedos Rauda", do:'ribera', pob:"Roa de Duero"},
  {id:'v267', n:"Raúl Calvo", do:'ribera', pob:""},
- {id:'v268', n:"Real Sitio de Ventosilla", do:'ribera', pob:"Gumiel del Mercado"},
+ {id:'v268', n:"Real Sitio de Ventosilla", do:'ribera', pob:"Gumiel de Mercado"},
  {id:'v269', n:"Bodegas Recoletas", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (Vendimia Seleccionada Amaró de Recoletas 2022)"]},
  {id:'v270', n:"Renacimiento", do:'ribera', pob:""},
  {id:'v271', n:"Renalterra", do:'ribera', pob:""},
- {id:'v272', n:"Requiem", do:'ribera', pob:""},
+ {id:'v272', n:"Requiem", do:'ribera', pob:"Peñafiel"},
  {id:'v273', n:"Bodegas Resalte", do:'ribera', pob:"Peñafiel"},
- {id:'v274', n:"Reyes", do:'ribera', pob:""},
+ {id:'v274', n:"Reyes", do:'ribera', pob:"Peñafiel"},
  {id:'v275', n:"Bodegas y Viñedos Ribera del Duratón", do:'ribera', pob:""},
  {id:'v276', n:"Riberalta", do:'ribera', pob:""},
- {id:'v277', n:"Viñedos y Bodegas Ribón", do:'ribera', pob:"", premios:["Vino institucional de la D.O. Ribera del Duero 2026 (rosado)"]},
+ {id:'v277', n:"Viñedos y Bodegas Ribón", do:'ribera', pob:"Quintanilla de Onésimo", premios:["Vino institucional de la D.O. Ribera del Duero 2026 (rosado)"]},
  {id:'v278', n:"Bodegas Robeal", do:'ribera', pob:""},
  {id:'v279', n:"Bodegas y Viñedos Roberík", do:'ribera', pob:""},
  {id:'v280', n:"Bodegas Rodero", do:'ribera', pob:"Pedrosa de Duero"},
- {id:'v281', n:"Rodero Calderari", do:'ribera', pob:""},
+ {id:'v281', n:"Rodero Calderari", do:'ribera', pob:"Pedrosa de Duero"},
  {id:'v282', n:"Bodegas Rodríguez y Sanzo", do:'ribera', pob:""},
  {id:'v283', n:"Bodega Roquesán", do:'ribera', pob:""},
  {id:'v284', n:"Rubiejo", do:'ribera', pob:""},
@@ -2559,7 +2561,7 @@ const VINOS = [
  {id:'v287', n:"San Gabriel", do:'ribera', pob:""},
  {id:'v288', n:"Bodega San Mamés", do:'ribera', pob:""},
  {id:'v289', n:"Bodega San Roque de la Encina", do:'ribera', pob:""},
- {id:'v290', n:"Bodega Santa Eulalia", do:'ribera', pob:""},
+ {id:'v290', n:"Bodega Santa Eulalia", do:'ribera', pob:"La Horra"},
  {id:'v291', n:"Bodegas y Viñedos Santo Domingo", do:'ribera', pob:""},
  {id:'v292', n:"Sanz Moneo", do:'ribera', pob:""},
  {id:'v293', n:"Sarmentero", do:'ribera', pob:""},
@@ -2569,69 +2571,69 @@ const VINOS = [
  {id:'v297', n:"Señorío de Bocos", do:'ribera', pob:""},
  {id:'v298', n:"Señorío de Nava", do:'ribera', pob:""},
  {id:'v299', n:"Señorío de Villálvaro", do:'ribera', pob:""},
- {id:'v300', n:"Bodegas Servilio", do:'ribera', pob:""},
+ {id:'v300', n:"Bodegas Servilio", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v301', n:"Severino Sanz", do:'ribera', pob:""},
  {id:'v302', n:"Viñedos Singulares", do:'ribera', pob:""},
  {id:'v303', n:"Surco", do:'ribera', pob:""},
  {id:'v304', n:"Bodegas y Viñedos Tábula", do:'ribera', pob:"Olivares de Duero"},
  {id:'v305', n:"Bodegas y Viñedos Tamaral", do:'ribera', pob:"Peñafiel"},
  {id:'v306', n:"Tarsus", do:'ribera', pob:"Anguix"},
- {id:'v307', n:"Territorio Luthier", do:'ribera', pob:""},
+ {id:'v307', n:"Territorio Luthier", do:'ribera', pob:"Aranda de Duero"},
  {id:'v308', n:"Bodega Thesaurus", do:'ribera', pob:""},
  {id:'v309', n:"Tiempo Vivo", do:'ribera', pob:""},
  {id:'v310', n:"Bodega Tierra Aranda", do:'ribera', pob:"Aranda de Duero"},
  {id:'v311', n:"Tierras del Guijarral", do:'ribera', pob:""},
  {id:'v312', n:"Bodega Tinto Pesquera (Familia Fernández Rivera)", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v313', n:"Tintocarme", do:'ribera', pob:""},
- {id:'v314', n:"Tionio", do:'ribera', pob:""},
+ {id:'v314', n:"Tionio", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v315', n:"Tomás Postigo", do:'ribera', pob:"Peñafiel"},
  {id:'v316', n:"Bodegas Torremorón", do:'ribera', pob:"Quintanamanvirgo", premios:["Bacchus de Plata 2026 (Torremorón Crianza 2023)", "Premio Envero 2026 (Torremorón Reserva 2021)"]},
  {id:'v317', n:"Torres de Anguix", do:'ribera', pob:"Anguix"},
  {id:'v318', n:"Tr3smano", do:'ribera', pob:""},
- {id:'v319', n:"Traslascuestas", do:'ribera', pob:""},
+ {id:'v319', n:"Traslascuestas", do:'ribera', pob:"Valcavado de Roa"},
  {id:'v320', n:"Trus - Palacios Vinos de Finca", do:'ribera', pob:""},
  {id:'v321', n:"Uvaguilera", do:'ribera', pob:""},
- {id:'v322', n:"Valdaya", do:'ribera', pob:""},
- {id:'v323', n:"Bodegas y Viñedos Valdebodega", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (Montse Sola Vendimia Seleccionada 2023)"]},
+ {id:'v322', n:"Valdaya", do:'ribera', pob:"Sotillo de la Ribera"},
+ {id:'v323', n:"Bodegas y Viñedos Valdebodega", do:'ribera', pob:"Valbuena de Duero", premios:["Bacchus de Oro 2026 (Montse Sola Vendimia Seleccionada 2023)"]},
  {id:'v324', n:"Bodegas Valdecuriel", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (Valdecuriel Crianza 2022)"]},
  {id:'v325', n:"Valdemonjas", do:'ribera', pob:""},
  {id:'v326', n:"Bodegas y Viñedos Valderiz", do:'ribera', pob:"Roa de Duero"},
  {id:'v327', n:"Valdeviñas", do:'ribera', pob:""},
  {id:'v328', n:"Valdrinal", do:'ribera', pob:""},
  {id:'v329', n:"Bodegas Valdubón", do:'ribera', pob:"Aranda de Duero", premios:["Gran Bacchus de Oro 2026 (Valdubón X 13ª Edición)", "Bacchus de Plata 2026 (Honoris de Valdubón 2021)"]},
- {id:'v330', n:"Valduero", do:'ribera', pob:""},
+ {id:'v330', n:"Valduero", do:'ribera', pob:"Gumiel de Mercado"},
  {id:'v331', n:"Valle de Monzón", do:'ribera', pob:""},
  {id:'v332', n:"Bodegas Valparaíso", do:'ribera', pob:"Quintanilla de Onésimo"},
  {id:'v333', n:"Valreinas", do:'ribera', pob:""},
  {id:'v334', n:"Valsardo de Peñafiel", do:'ribera', pob:"Peñafiel"},
  {id:'v335', n:"Valtoñar", do:'ribera', pob:""},
  {id:'v336', n:"Bodegas y Viñedos Valtravieso", do:'ribera', pob:"Piñel de Abajo"},
- {id:'v337', n:"Bodegas y Viñedos Vega de Yuso", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (Vegantigua 2024)"]},
+ {id:'v337', n:"Bodegas y Viñedos Vega de Yuso", do:'ribera', pob:"Quintanilla de Onésimo", premios:["Bacchus de Oro 2026 (Vegantigua 2024)"]},
  {id:'v338', n:"Vega Real", do:'ribera', pob:"Valbuena de Duero"},
  {id:'v339', n:"Vega Sicilia", do:'ribera', pob:"Valbuena de Duero"},
- {id:'v340', n:"Vegaclara", do:'ribera', pob:""},
+ {id:'v340', n:"Vegaclara", do:'ribera', pob:"Quintanilla de Onésimo"},
  {id:'v341', n:"Bodegas Veganzones", do:'ribera', pob:""},
  {id:'v342', n:"VegaTrasal", do:'ribera', pob:""},
- {id:'v343', n:"Velvety Wines", do:'ribera', pob:""},
+ {id:'v343', n:"Velvety Wines", do:'ribera', pob:"Pesquera de Duero"},
  {id:'v344', n:"Bodegas Vetusta", do:'ribera', pob:""},
  {id:'v345', n:"Viña Aguilera", do:'ribera', pob:""},
  {id:'v346', n:"Bodegas Viña Arnáiz", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (Viña Arnaiz Reserva 2020)"]},
- {id:'v347', n:"Viña Buena", do:'ribera', pob:""},
+ {id:'v347', n:"Viña Buena", do:'ribera', pob:"Aranda de Duero"},
  {id:'v348', n:"Bodegas Viña Mayor", do:'ribera', pob:"Quintanilla de Onésimo", premios:["Bacchus de Oro 2026 (Viña Mayor Roble 2024)", "Bacchus de Plata 2026 (Viña Mayor Crianza 2022)"]},
  {id:'v349', n:"Viña Sastre", do:'ribera', pob:"La Horra"},
  {id:'v350', n:"Viña Solorca", do:'ribera', pob:"Roa de Duero"},
- {id:'v351', n:"Viña Valdemazón", do:'ribera', pob:""},
+ {id:'v351', n:"Viña Valdemazón", do:'ribera', pob:"Olivares de Duero"},
  {id:'v352', n:"Viña Vilano", do:'ribera', pob:"Pedrosa de Duero"},
  {id:'v353', n:"Vince John", do:'ribera', pob:""},
  {id:'v354', n:"Vino Taruguín", do:'ribera', pob:""},
  {id:'v355', n:"Vinos de Fábula", do:'ribera', pob:""},
  {id:'v356', n:"Vinos Hercal", do:'ribera', pob:"Roa de Duero"},
- {id:'v357', n:"Vinos Santos Arranz", do:'ribera', pob:""},
- {id:'v358', n:"Vinos Valbuena", do:'ribera', pob:""},
+ {id:'v357', n:"Vinos Santos Arranz", do:'ribera', pob:"Pesquera de Duero"},
+ {id:'v358', n:"Vinos Valbuena", do:'ribera', pob:"Valbuena de Duero"},
  {id:'v359', n:"Vintae Vinos", do:'ribera', pob:""},
  {id:'v360', n:"Vinum Vitae", do:'ribera', pob:""},
  {id:'v361', n:"Bodegas Virtus", do:'ribera', pob:"Gumiel de Izán"},
- {id:'v362', n:"Bodegas Vitulia", do:'ribera', pob:"Fuentecén"},
+ {id:'v362', n:"Bodegas Vitulia", do:'ribera', pob:"Aranda de Duero"},
  {id:'v363', n:"Bodega Viva El Vino", do:'ribera', pob:"", premios:["Bacchus de Oro 2026 (20.20 Veinteveinte Crianza 2022)"]},
  {id:'v364', n:"Viyuela", do:'ribera', pob:""},
  {id:'v365', n:"Bodegas Vizcarra", do:'ribera', pob:"Mambrilla de Castrejón"},
@@ -2682,8 +2684,75 @@ const VINOS = [
  {id:'v410', n:"Vinícola de Arganda Sdad. Coop.", do:'madrid', pob:"Arganda del Rey", premios:["Bacchus de Oro 2026 (Y Volarás 2023)"]},
  {id:'v411', n:"Bodega Vinos de la Poveda", do:'madrid', pob:"Villa del Prado"},
  {id:'v412', n:"Vinos Jeromín", do:'madrid', pob:"Villarejo de Salvanés", premios:["Gran Viña de Madrid 2026 (Puerta Cerrada blanco y Puerta de Alcalá rosado)", "Viña de Madrid Oro 2026 (Puerta del Sol cepas viejas, Manu blanco, 2 de Mayo crianza)"]},
- {id:'v413', n:"Vinos y Aceites Laguna", do:'madrid', pob:"Villaconejos", premios:["Bacchus de Oro 2026 (Exun 2020 y Valdeguerra Reserva 2021)", "Premiada en los Viña de Madrid 2026"]}
+ {id:'v413', n:"Vinos y Aceites Laguna", do:'madrid', pob:"Villaconejos", premios:["Bacchus de Oro 2026 (Exun 2020 y Valdeguerra Reserva 2021)", "Premiada en los Viña de Madrid 2026"]},
+ {id:'v414', n:"Bodega Barco Las Culebras", do:'ribera', pob:"Pesquera de Duero"},
+ {id:'v415', n:"Jesús Leandro Rivera Fernández", do:'ribera', pob:"Pesquera de Duero"},
+ {id:'v416', n:"Dominio Lubiano", do:'ribera', pob:"Pesquera de Duero"},
+ {id:'v417', n:"Bodegas Copaboca Sotillo", do:'ribera', pob:"Sotillo de la Ribera"},
+ {id:'v418', n:"3 Elementos Viñedos y Bodegas", do:'ribera', pob:"Quintanilla de Onésimo"},
+ {id:'v419', n:"Bodegas Pingón", do:'ribera', pob:"Gumiel de Izán"},
+ {id:'v420', n:"Pago de los Estares", do:'ribera', pob:"Fompedraza"},
+ {id:'v421', n:"Bodega Mambrilla", do:'ribera', pob:"Mambrilla de Castrejón"},
+ {id:'v422', n:"Bodegas Pago de Peñafiel", do:'ribera', pob:"Peñafiel"},
+ {id:'v423', n:"Bodega La Olmilla", do:'ribera', pob:""},
+ {id:'v424', n:"Bodega Histórica Don Carlos", do:'ribera', pob:""},
+ {id:'v425', n:"Bodegas Buenpaso", do:'madrid', pob:""}
 ];
+
+
+const RUTAS_CYL = [
+ {n:'Ribera del Duero', pr:'Burgos, Soria, Segovia y Valladolid',
+  d:'La más extensa, a lo largo del Duero, entre viñedos y campos de cereal. El Museo Provincial del Vino en el castillo de Peñafiel, el monasterio de Valbuena, el castillo de Peñaranda y el Parque Natural Hoces del Riaza. De comer: lechazo asado, morcilla, setas y yemas.'},
+ {n:'Arlanza', pr:'Burgos y Palencia',
+  d:'Entre los valles del Arlanza, la sierra de Covarrubias y los páramos del Cerrato. Barrios de bodegas subterráneas en Baltanás y Torquemada, los monasterios de Santo Domingo de Silos y San Pedro de Arlanza, y el Museo Bustos. Matanza del cerdo, guisos de caza y lechazo asado.'},
+ {n:'Cigales', pr:'Valladolid',
+  d:'Junto al Canal de Castilla y las riberas del Pisuerga, con bodegas subterráneas y la ruta ciclista EuroVelo 1. Castillos de Fuensaldaña y Trigueros del Valle, monasterios de Palazuelos y Dueñas. Sendero GR-296, lechazo, morcilla y sus famosos rosados.'},
+ {n:'Rueda', pr:'Valladolid, Segovia y Ávila',
+  d:'La tierra del verdejo, al sur de Valladolid. El castillo de La Mota en Medina del Campo, bodegas subterráneas medievales y villas como Madrigal de las Altas Torres y Tordesillas. Rutas a caballo, lechazo, quesos y repostería artesana.'},
+ {n:'Toro', pr:'Zamora y Valladolid',
+  d:'La Tinta de Toro en 17 municipios. La Colegiata de Santa María la Mayor con su Pórtico de la Majestad y el Museo del Vino Pagos del Rey en Morales de Toro. Rabo de toro, arroz a la zamorana, garbanzos y quesos de oveja.'},
+ {n:'Arribes', pr:'Salamanca y Zamora',
+  d:'En el Parque Natural Arribes del Duero: cañones y desfiladeros de hasta 400 metros, cascadas y cruceros por el río. Bodegas excavadas en la roca, uvas autóctonas y miradores. Fermoselle y San Felices de los Gallegos. Hornazo, embutidos, ternera sayaguesa y quesos.'},
+ {n:'Bierzo', pr:'León',
+  d:'Sigue el Camino de Santiago por el Bierzo, con valles que miran a Galicia y Asturias. Patrimonio de la Humanidad en Las Médulas y el Camino, la Reserva de la Biosfera de Los Ancares y el castillo templario de Ponferrada. Mencía y godello, botillo, castañas y manzana reineta.'},
+ {n:'Sierra de Francia', pr:'Salamanca',
+  d:'Al sur de Salamanca, con uva rufete en bancales de montaña. El Parque Natural de Las Batuecas, el meandro del Melero y pueblos de conjunto histórico como Mogarraz y Miranda del Castañar. Patatas meneadas, cabrito al vino y embutidos de bellota.'},
+ {n:'Zamora', pr:'Zamora y Salamanca',
+  d:'La comarca Tierra del Vino, con viñedos centenarios y el paso de la Vía de la Plata. En la capital, del románico al modernismo; en los pueblos, bodegas tradicionales como las de Villanueva de Campeán. Garbanzo de Fuentesaúco, lechazo asado y Ternera de Aliste.'}
+];
+
+const RUTAS_MADRID = {
+  zonas: [
+   {n:'Arganda', d:'Al sureste, la subzona más grande. Arganda del Rey, Chinchón, Colmenar de Oreja, Villarejo de Salvanés, Valdilecha, Belmonte de Tajo, Morata de Tajuña, Villaconejos. Tempranillo y malvar.'},
+   {n:'Navalcarnero', d:'Al suroeste, en la vega del Guadarrama. Navalcarnero, Villa del Prado, Aldea del Fresno. Garnacha y albillo.'},
+   {n:'San Martín de Valdeiglesias', d:'Al oeste, en la falda de Gredos: viñedo viejo de garnacha y albillo real en pizarra y granito. San Martín, Cadalso de los Vidrios, Cenicientos, Pelayos de la Presa, Navas del Rey.'},
+   {n:'El Molar', d:'La más joven, al norte de la región, en la sierra. El Molar, Venturada y los pueblos de alrededor.'}
+  ],
+  rutas: [
+   {n:'El valle de las Iglesias y el legado del Císter',
+    d:'Recorre la subzona de San Martín de Valdeiglesias, donde el Císter plantó la viña. Pasa por Pelayos de la Presa, San Martín de Valdeiglesias, Cadalso de los Vidrios, Cenicientos y Villa del Prado: piedra, viñedo y silencio.'}
+  ]
+};
+
+let vistaRuta = 'cyl';
+function pintarRutas(){
+  const rej = $('rejilla');
+  $('cuenta').textContent = vistaRuta === 'cyl' ? '9 rutas' : '4 subzonas';
+  if(vistaRuta === 'cyl'){
+    rej.innerHTML = RUTAS_CYL.map(r =>
+      '<div class="botella"><h3>' + escapar(r.n) + '</h3>'
+      + '<p class="zona">' + escapar(r.pr) + '</p>'
+      + '<p class="misnotas">' + escapar(r.d) + '</p></div>').join('');
+  }else{
+    rej.innerHTML = RUTAS_MADRID.zonas.map(z =>
+      '<div class="botella"><h3>' + escapar(z.n) + '</h3>'
+      + '<p class="misnotas">' + escapar(z.d) + '</p></div>').join('')
+      + RUTAS_MADRID.rutas.map(r =>
+      '<div class="botella"><h3>🍇 ' + escapar(r.n) + '</h3>'
+      + '<p class="misnotas">' + escapar(r.d) + '</p></div>').join('');
+  }
+  pintarExtras();
+}
 
 const CLAVE_VINOS = 'recetario:vinos';
 let vinos = {probados: {}, notas: {}, propios: [], favoritos: {}};
@@ -2721,6 +2790,7 @@ function filtrarVinos(){
 }
 
 function pintarVinos(){
+  if(doVino === 'rutas'){ pintarRutas(); return; }
   const lista = filtrarVinos();
   const rej = $('rejilla');
   $('cuenta').textContent = lista.length + (lista.length === 1 ? ' bodega' : ' bodegas');
@@ -2882,13 +2952,37 @@ function pintarExtras(){
       pintarExtras();
       pintarAceites();
     }));
+  }else if(seccionActual === 'vinos' && doVino === 'rutas'){
+    e.innerHTML = '<div class="seg" style="width:100%;margin:0 0 8px">'
+      + [['ribera','Ribera del Duero'],['madrid','Vinos de Madrid'],['rutas','Rutas del vino']].map(([k, t]) =>
+          `<button data-dovi="${k}" aria-pressed="${k === doVino}">${t}</button>`).join('')
+      + '</div>'
+      + '<div class="seg" style="width:100%;margin:0">'
+      + [['cyl','Castilla y León'],['madrid','Comunidad de Madrid']].map(([k, t]) =>
+          `<button data-vruta="${k}" aria-pressed="${k === vistaRuta}">${t}</button>`).join('')
+      + '</div>'
+      + (vistaRuta === 'cyl'
+         ? '<p class="pista" style="width:100%;margin:8px 0 0">Las nueve rutas certificadas de Castilla y León, del folleto de la Junta. '
+           + '<a href="https://www.turismocastillayleon.com/cm/facm/251053/260658-Folleto_RutasVino_JCYL_enero24_ES-PT-AAFF_compressed.pdf" target="_blank" rel="noopener">Abrir el folleto en PDF</a> · '
+           + '<a href="https://www.turismocastillayleon.com/es/rutasdelvino" target="_blank" rel="noopener">Web de la Junta</a></p>'
+         : '<p class="pista" style="width:100%;margin:8px 0 0">La D.O. Vinos de Madrid y sus cuatro subzonas. La Comunidad propone seis itinerarios; aquí está el que tengo documentado. '
+           + '<a href="https://enoturismo.comunidad.madrid/rutas" target="_blank" rel="noopener">Rutas oficiales de Madrid</a> · '
+           + '<a href="https://enoturismo.comunidad.madrid/bodegas" target="_blank" rel="noopener">Bodegas con visita</a></p>');
+    e.querySelectorAll('[data-dovi]').forEach(b => b.addEventListener('click', () => {
+      doVino = b.dataset.dovi;
+      pintarVinos();
+    }));
+    e.querySelectorAll('[data-vruta]').forEach(b => b.addEventListener('click', () => {
+      vistaRuta = b.dataset.vruta;
+      pintarRutas();
+    }));
   }else if(seccionActual === 'vinos'){
     const dentro = todosVinos().filter(v => v.do === doVino);
     const np = dentro.filter(v => vProbado(v.id)).length;
     const nf = dentro.filter(v => vFavorito(v.id)).length;
     const npr = dentro.filter(conPremio).length;
     e.innerHTML = '<div class="seg" style="width:100%;margin:0 0 8px">'
-      + [['ribera','Ribera del Duero'],['madrid','Vinos de Madrid']].map(([k, t]) =>
+      + [['ribera','Ribera del Duero'],['madrid','Vinos de Madrid'],['rutas','Rutas del vino']].map(([k, t]) =>
           `<button data-dovi="${k}" aria-pressed="${k === doVino}">${t}</button>`).join('')
       + '</div>'
       + '<div class="seg" style="width:100%;margin:0">'
