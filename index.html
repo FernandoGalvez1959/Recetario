@@ -96,6 +96,7 @@ button{cursor:pointer}
 .barraOrden button[aria-pressed="true"]{background:var(--mostaza);border-color:var(--mostaza);color:#3B2C00}
 .volver{background:none;border:0;color:var(--hueso);font-size:34px;line-height:1;
   padding:0 8px 4px 0;margin-left:-6px}
+.mas[hidden], .anadir[hidden]{display:none !important}
 .volver[hidden]{display:none}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 16px 0;max-width:900px;margin:0 auto}
 @media(min-width:620px){.tiles{grid-template-columns:repeat(3,1fr)}}
@@ -569,7 +570,7 @@ textarea{min-height:104px;resize:vertical;line-height:1.45}
    1. Catálogo
    Formato: momento|nombre|tipos|raciones|°C|min|ingredientes|pasos|consejo
    ============================================================ */
-const VERSION = '9.4 · 13-12-2026';
+const VERSION = '9.5 · 13-12-2026';
 
 const CRUDO = `
 desayuno|Tostada de tomate y aceite|cereales,verduras|1|180|5|2 rebanadas de pan de hogaza;1 tomate maduro rallado;1 cucharada de aceite de oliva virgen extra;Sal|Tuesta el pan 5 minutos a 180°C dándole la vuelta a mitad;Escurre el tomate rallado y extiéndelo sobre el pan;Riega con el aceite y sala al gusto|Escurre bien el tomate o el pan se reblandece en dos minutos.
