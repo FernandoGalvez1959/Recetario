@@ -386,10 +386,13 @@ textarea{min-height:104px;resize:vertical;line-height:1.45}
       <label for="viDo">Apartado</label>
       <select id="viDo">
         <option value="ribera">Ribera del Duero</option>
+        <option value="segovia">Segovia</option>
         <option value="madrid">Vinos de Madrid</option>
       </select>
       <label for="viPob">Población</label>
       <input id="viPob" type="text" placeholder="Peñafiel">
+      <label for="viDop">Denominación de origen</label>
+      <input id="viDop" type="text" placeholder="D.O.P. Valtiendas">
       <label for="viWeb">Página web</label>
       <input id="viWeb" type="text" inputmode="url" placeholder="https://...">
       <label for="viPremios">Premios</label>
@@ -570,7 +573,7 @@ textarea{min-height:104px;resize:vertical;line-height:1.45}
    1. Catálogo
    Formato: momento|nombre|tipos|raciones|°C|min|ingredientes|pasos|consejo
    ============================================================ */
-const VERSION = '9.5 · 13-12-2026';
+const VERSION = '9.6 · 13-12-2026';
 
 const CRUDO = `
 desayuno|Tostada de tomate y aceite|cereales,verduras|1|180|5|2 rebanadas de pan de hogaza;1 tomate maduro rallado;1 cucharada de aceite de oliva virgen extra;Sal|Tuesta el pan 5 minutos a 180°C dándole la vuelta a mitad;Escurre el tomate rallado y extiéndelo sobre el pan;Riega con el aceite y sala al gusto|Escurre bien el tomate o el pan se reblandece en dos minutos.
@@ -2574,7 +2577,7 @@ const VINOS = [
  {id:'v298', n:"Señorío de Nava", do:'ribera', pob:""},
  {id:'v299', n:"Señorío de Villálvaro", do:'ribera', pob:""},
  {id:'v300', n:"Bodegas Servilio", do:'ribera', pob:"Pesquera de Duero"},
- {id:'v301', n:"Severino Sanz", do:'ribera', pob:""},
+ {id:'v301', n:"Severino Sanz", do:'ribera', pob:"Montejo de la Vega de la Serrezuela"},
  {id:'v302', n:"Viñedos Singulares", do:'ribera', pob:""},
  {id:'v303', n:"Surco", do:'ribera', pob:""},
  {id:'v304', n:"Bodegas y Viñedos Tábula", do:'ribera', pob:"Olivares de Duero"},
@@ -2601,7 +2604,7 @@ const VINOS = [
  {id:'v325', n:"Valdemonjas", do:'ribera', pob:""},
  {id:'v326', n:"Bodegas y Viñedos Valderiz", do:'ribera', pob:"Roa de Duero"},
  {id:'v327', n:"Valdeviñas", do:'ribera', pob:""},
- {id:'v328', n:"Valdrinal", do:'ribera', pob:""},
+ {id:'v328', n:"Valdrinal", do:'ribera', pob:"Aldehorno"},
  {id:'v329', n:"Bodegas Valdubón", do:'ribera', pob:"Aranda de Duero", premios:["Gran Bacchus de Oro 2026 (Valdubón X 13ª Edición)", "Bacchus de Plata 2026 (Honoris de Valdubón 2021)"]},
  {id:'v330', n:"Valduero", do:'ribera', pob:"Gumiel de Mercado"},
  {id:'v331', n:"Valle de Monzón", do:'ribera', pob:""},
@@ -2698,7 +2701,37 @@ const VINOS = [
  {id:'v422', n:"Bodegas Pago de Peñafiel", do:'ribera', pob:"Peñafiel"},
  {id:'v423', n:"Bodega La Olmilla", do:'ribera', pob:""},
  {id:'v424', n:"Bodega Histórica Don Carlos", do:'ribera', pob:""},
- {id:'v425', n:"Bodegas Buenpaso", do:'madrid', pob:""}
+ {id:'v425', n:"Bodegas Buenpaso", do:'madrid', pob:""},
+ {id:'v426', n:"Bergesio Collezione", do:'segovia', pob:"", dop:"D.O.P. Valtiendas"},
+ {id:'v427', n:"Bodega Aldeasoña", do:'segovia', pob:"Aldeasoña", dop:"D.O.P. Valtiendas"},
+ {id:'v428', n:"Bodega Aldekoa (Pérez Veros)", do:'segovia', pob:"Aldehorno", dop:"D.O. Ribera del Duero"},
+ {id:'v429', n:"Bodega Castillo de Fuentidueña", do:'segovia', pob:"Fuentidueña", dop:"Vinos de la Tierra de Castilla y León"},
+ {id:'v430', n:"Bodega Evolet", do:'segovia', pob:"", dop:"D.O.P. Valtiendas"},
+ {id:'v431', n:"Bodega Finca Cárdaba", do:'segovia', pob:"Sacramenia", dop:"D.O.P. Valtiendas"},
+ {id:'v432', n:"Bodega Francisco Javier Fernández", do:'segovia', pob:"Valtiendas", dop:"D.O.P. Valtiendas"},
+ {id:'v433', n:"Bodega García Serrano", do:'segovia', pob:"Nava de la Asunción", dop:"Vinos de la Tierra de Castilla y León"},
+ {id:'v434', n:"Bodega Hermanos Blanco", do:'segovia', pob:"Valtiendas", dop:"D.O.P. Valtiendas"},
+ {id:'v435', n:"Bodega Las dos Antiguas", do:'segovia', pob:"Navas de Oro", dop:"Vinos de la Tierra de Castilla y León"},
+ {id:'v436', n:"Bodega Microbio Wines", do:'segovia', pob:"Nieva", dop:"D.O. Rueda"},
+ {id:'v437', n:"Bodega Severino Sanz", do:'segovia', pob:"Montejo de la Vega de la Serrezuela", dop:"D.O. Ribera del Duero"},
+ {id:'v438', n:"Bodega Tinto Redreja", do:'segovia', pob:"Valtiendas", dop:"D.O.P. Valtiendas"},
+ {id:'v439', n:"Bodega Valdrinal", do:'segovia', pob:"Aldehorno", dop:"D.O. Ribera del Duero"},
+ {id:'v440', n:"Bodega Valmenia", do:'segovia', pob:"", dop:"D.O.P. Valtiendas"},
+ {id:'v441', n:"Bodega Valviña", do:'segovia', pob:"Valtiendas", dop:"D.O.P. Valtiendas"},
+ {id:'v442', n:"Bodega Viñas del Duratón", do:'segovia', pob:"", dop:"D.O.P. Valtiendas"},
+ {id:'v443', n:"Bodegas Avelino Vegas", do:'segovia', pob:"Santiuste de San Juan Bautista", dop:"D.O. Rueda"},
+ {id:'v444', n:"Bodegas Blanco Nieva - Viñedos de Nieva", do:'segovia', pob:"Nieva", dop:"D.O. Rueda"},
+ {id:'v445', n:"Bodegas Centaura", do:'segovia', pob:"Fuentidueña", dop:"D.O.P. Valtiendas"},
+ {id:'v446', n:"Bodegas Cerrosol", do:'segovia', pob:"Santiuste de San Juan Bautista", dop:"D.O. Rueda"},
+ {id:'v447', n:"Bodegas Navaltallar", do:'segovia', pob:"Navalilla", dop:"D.O.P. Valtiendas"},
+ {id:'v448', n:"Bodegas Vagal", do:'segovia', pob:"Valtiendas", dop:"D.O.P. Valtiendas"},
+ {id:'v449', n:"Bodegas Zarraguilla", do:'segovia', pob:"Sacramenia", dop:"D.O.P. Valtiendas"},
+ {id:'v450', n:"Bodegas y Viñedos Agejas", do:'segovia', pob:"Cabañas de Polendos", dop:"Vinos de la Tierra de Castilla y León"},
+ {id:'v451', n:"Bodegas y Viñedos Hermanos Sancha (Viña Sancha)", do:'segovia', pob:"Sacramenia", dop:"D.O.P. Valtiendas"},
+ {id:'v452', n:"Bodegas y Viñedos Shaya", do:'segovia', pob:"Aldeanueva del Codonal", dop:"D.O. Rueda"},
+ {id:'v453', n:"Herrero Bodega (Herrero Vedel)", do:'segovia', pob:"Nieva", dop:"D.O. Rueda"},
+ {id:'v454', n:"Ossian Vides y Vinos", do:'segovia', pob:"Nieva", dop:"D.O. Rueda"},
+ {id:'v455', n:"Vinos Malaparte", do:'segovia', pob:"Cuéllar", dop:"Vinos de la Tierra de Castilla y León"}
 ];
 
 
@@ -2736,12 +2769,32 @@ const RUTAS_MADRID = {
   ]
 };
 
+const RUTAS_SEGOVIA = {
+  aviso: 'Segovia no tiene ruta del vino certificada propia: sus pueblos entran en las rutas de Ribera del Duero y de Rueda, que recorren varias provincias. Lo que sí hay son estos recorridos.',
+  rutas: [
+   {n:'Tierra de Bodegas (en bicicleta)', pr:'De Cuéllar a Fuentidueña',
+    d:'Cuéllar · Fuentes de Cuéllar · Moraleja de Cuéllar · Olombrada · Vegafría · Membibre de la Hoz · Aldeasoña · Laguna de Contreras · Sacramenia · Pecharromán · Valtiendas · Fuentesoto · Fuentidueña. Va enlazando los barrios de bodegas excavadas en el terreno, que hoy son sitio de reunión y merienda. En Moraleja, la iglesia de Santa María Magdalena con restos románicos; en Valtiendas, la iglesia renacentista de la Asunción.'},
+   {n:'Los pueblos del vino segoviano', pr:'Por libre, en coche',
+    d:'Valtiendas, Nieva, Montejo de la Vega y Aldehorno: una parada por cada denominación de la provincia. Buen plan de otoño.'},
+   {n:'La Ribera del Duero segoviana', pr:'Nordeste de la provincia',
+    d:'Solo cuatro municipios segovianos entran en la D.O. Ribera del Duero: Aldehorno, Honrubia de la Cuesta, Montejo de la Vega de la Serrezuela y Villaverde de Montejo. Viñedos entre 910 y 1.050 metros, de los más altos de la denominación, al lado del Parque Natural Hoces del Riaza.'},
+   {n:'El Rueda segoviano', pr:'Campiña segoviana',
+    d:'Diecisiete municipios del norte de la provincia están en la D.O. Rueda. Nieva es buen punto de partida, con cuatro bodegas; de ahí a Santiuste de San Juan Bautista y Aldeanueva del Codonal. Verdejo en suelos de cantos rodados.'}
+  ]
+};
+
 let vistaRuta = 'cyl';
 function pintarRutas(){
   $('verMas').hidden = true;
   const rej = $('rejilla');
-  $('cuenta').textContent = vistaRuta === 'cyl' ? '9 rutas' : '4 subzonas';
-  if(vistaRuta === 'cyl'){
+  $('cuenta').textContent = vistaRuta === 'cyl' ? '9 rutas' : vistaRuta === 'segovia' ? '4 recorridos' : '4 subzonas';
+  if(vistaRuta === 'segovia'){
+    rej.innerHTML = '<p class="vacio" style="grid-column:1/-1;margin:0 0 6px">' + escapar(RUTAS_SEGOVIA.aviso) + '</p>'
+      + RUTAS_SEGOVIA.rutas.map(r =>
+      '<div class="botella"><h3>' + escapar(r.n) + '</h3>'
+      + '<p class="zona">' + escapar(r.pr) + '</p>'
+      + '<p class="misnotas">' + escapar(r.d) + '</p></div>').join('');
+  }else if(vistaRuta === 'cyl'){
     rej.innerHTML = RUTAS_CYL.map(r =>
       '<div class="botella"><h3>' + escapar(r.n) + '</h3>'
       + '<p class="zona">' + escapar(r.pr) + '</p>'
@@ -2761,7 +2814,7 @@ const CLAVE_VINOS = 'recetario:vinos';
 let vinos = {probados: {}, notas: {}, propios: [], favoritos: {}};
 let doVino = 'ribera';
 let filtroVino = 'todos';
-const NOMBRE_DO = {ribera: 'Ribera del Duero', madrid: 'Vinos de Madrid'};
+const NOMBRE_DO = {ribera: 'Ribera del Duero', segovia: 'Segovia', madrid: 'Vinos de Madrid'};
 const SIN_PUEBLO = 'Población por confirmar';
 
 function todosVinos(){
@@ -2785,7 +2838,7 @@ function filtrarVinos(){
     if(filtroVino === 'premios'    && !conPremio(v)) return false;
     if(filtroVino === 'connotas'   && !(vinos.notas[v.id] || '').trim()) return false;
     if(q){
-      const t = [v.n, v.pob || '', (v.premios || []).join(' '), vinos.notas[v.id] || ''].join(' ').toLowerCase();
+      const t = [v.n, v.pob || '', v.dop || '', (v.premios || []).join(' '), vinos.notas[v.id] || ''].join(' ').toLowerCase();
       if(!t.includes(q)) return false;
     }
     return true;
@@ -2813,12 +2866,12 @@ function pintarVinos(){
   rej.innerHTML = pueblos.map(pu => {
     const fichas = grupos[pu].slice().sort((a, b) => a.n.localeCompare(b.n, 'es')).map(v => {
       const notas = (vinos.notas[v.id] || '').trim();
-      const web = v.web || ('https://www.google.com/search?q=' + encodeURIComponent(v.n + ' bodega ' + NOMBRE_DO[v.do]));
+      const web = v.web || ('https://www.google.com/search?q=' + encodeURIComponent(v.n + ' bodega ' + (v.dop || NOMBRE_DO[v.do] || '')));
       return '<div class="botella' + (vProbado(v.id) ? ' probado' : '') + (vFavorito(v.id) ? ' favorito' : '') + '">'
         + '<button class="marcaFav" data-favvi="' + v.id + '" aria-label="' + (vFavorito(v.id) ? 'Quitar de favoritas' : 'Marcar como favorita') + '">' + (vFavorito(v.id) ? '★' : '☆') + '</button>'
         + '<button class="marcaProbado" data-probarvi="' + v.id + '" aria-label="' + (vProbado(v.id) ? 'Quitar de probadas' : 'Marcar como probada') + '">' + (vProbado(v.id) ? '✓' : '') + '</button>'
         + '<h3>' + (conPremio(v) ? '🏅 ' : '') + escapar(v.n) + '</h3>'
-        + (v.pob ? '<p class="zona">' + escapar(v.pob) + '</p>' : '')
+        + (v.dop ? '<p class="zona"><b>' + escapar(v.dop) + '</b></p>' : '')
         + (conPremio(v) ? '<ul class="medallas">' + v.premios.map(x => '<li>' + escapar(x) + '</li>').join('') + '</ul>' : '')
         + (notas ? '<p class="misnotas">' + escapar(notas) + '</p>' : '')
         + '<div class="botonesAceite">'
@@ -2860,6 +2913,7 @@ function abrirVino(id){
   $('viN').value = v ? v.n : '';
   $('viDo').value = v ? v.do : doVino;
   $('viPob').value = v ? (v.pob || '') : '';
+  $('viDop').value = v ? (v.dop || '') : '';
   $('viWeb').value = v ? (v.web || '') : '';
   $('viPremios').value = v ? (v.premios || []).join(', ') : '';
   $('viNota').value = v ? (vinos.notas[v.id] || '') : '';
@@ -2875,7 +2929,7 @@ $('viGuardar').addEventListener('click', async () => {
   if(web && !/^https?:\/\//i.test(web)) web = 'https://' + web;
   const id = vinoEditando || ('vp' + Date.now());
   const nuevo = {
-    id: id, n: n, do: $('viDo').value, pob: $('viPob').value.trim(), web: web,
+    id: id, n: n, do: $('viDo').value, pob: $('viPob').value.trim(), dop: $('viDop').value.trim(), web: web,
     premios: $('viPremios').value.split(/[,\n]/).map(x => x.trim()).filter(Boolean)
   };
   const nota = $('viNota').value.trim();
@@ -2958,14 +3012,19 @@ function pintarExtras(){
     }));
   }else if(seccionActual === 'vinos' && doVino === 'rutas'){
     e.innerHTML = '<div class="seg" style="width:100%;margin:0 0 8px">'
-      + [['ribera','Ribera del Duero'],['madrid','Vinos de Madrid'],['rutas','Rutas del vino']].map(([k, t]) =>
+      + [['ribera','Ribera del Duero'],['segovia','Segovia'],['madrid','Vinos de Madrid'],['rutas','Rutas del vino']].map(([k, t]) =>
           `<button data-dovi="${k}" aria-pressed="${k === doVino}">${t}</button>`).join('')
       + '</div>'
       + '<div class="seg" style="width:100%;margin:0">'
-      + [['cyl','Castilla y León'],['madrid','Comunidad de Madrid']].map(([k, t]) =>
+      + [['cyl','Castilla y León'],['segovia','Segovia'],['madrid','Comunidad de Madrid']].map(([k, t]) =>
           `<button data-vruta="${k}" aria-pressed="${k === vistaRuta}">${t}</button>`).join('')
       + '</div>'
-      + (vistaRuta === 'cyl'
+      + (vistaRuta === 'segovia'
+         ? '<p class="pista" style="width:100%;margin:8px 0 0">Recorridos por las bodegas de Segovia. '
+           + '<a href="https://www.vinodecalidaddevaltiendas.com/" target="_blank" rel="noopener">Vinos de Valtiendas</a> · '
+           + '<a href="https://www.dipsegovia.es/d-o-ribera-del-duero" target="_blank" rel="noopener">Diputación de Segovia</a> · '
+           + '<a href="https://www.alimentosdesegovia.es/enoturismo-visitas-a-bodegas-de-alimentos-de-segovia/" target="_blank" rel="noopener">Bodegas con visita</a></p>'
+         : vistaRuta === 'cyl'
          ? '<p class="pista" style="width:100%;margin:8px 0 0">Las nueve rutas certificadas de Castilla y León, del folleto de la Junta. '
            + '<a href="https://www.turismocastillayleon.com/cm/facm/251053/260658-Folleto_RutasVino_JCYL_enero24_ES-PT-AAFF_compressed.pdf" target="_blank" rel="noopener">Abrir el folleto en PDF</a> · '
            + '<a href="https://www.turismocastillayleon.com/es/rutasdelvino" target="_blank" rel="noopener">Web de la Junta</a></p>'
@@ -2986,14 +3045,14 @@ function pintarExtras(){
     const nf = dentro.filter(v => vFavorito(v.id)).length;
     const npr = dentro.filter(conPremio).length;
     e.innerHTML = '<div class="seg" style="width:100%;margin:0 0 8px">'
-      + [['ribera','Ribera del Duero'],['madrid','Vinos de Madrid'],['rutas','Rutas del vino']].map(([k, t]) =>
+      + [['ribera','Ribera del Duero'],['segovia','Segovia'],['madrid','Vinos de Madrid'],['rutas','Rutas del vino']].map(([k, t]) =>
           `<button data-dovi="${k}" aria-pressed="${k === doVino}">${t}</button>`).join('')
       + '</div>'
       + '<div class="seg" style="width:100%;margin:0">'
       + [['todos','Todas'],['favoritos','★ Favoritas'],['premios','🏅 Con premios'],['probados','Probadas'],['pendientes','Por probar'],['connotas','Con nota']].map(([k, t]) =>
           `<button data-fvi="${k}" aria-pressed="${k === filtroVino}">${t}</button>`).join('')
       + '</div>'
-      + `<p class="pista" style="width:100%;margin:8px 0 0">${dentro.length} bodegas de la D.O. ${NOMBRE_DO[doVino]}, por poblaciones y en orden alfabético. <b>${npr}</b> con premios recientes documentados. Llevas <b>${np}</b> probada${np === 1 ? '' : 's'}${nf ? ' y ' + nf + ' en favoritas' : ''}.</p>`;
+      + `<p class="pista" style="width:100%;margin:8px 0 0">${dentro.length} bodegas ${doVino === 'segovia' ? 'de la provincia de Segovia' : 'de la D.O. ' + NOMBRE_DO[doVino]}, por poblaciones y en orden alfabético. <b>${npr}</b> con premios recientes documentados. Llevas <b>${np}</b> probada${np === 1 ? '' : 's'}${nf ? ' y ' + nf + ' en favoritas' : ''}.</p>`;
     e.querySelectorAll('[data-dovi]').forEach(b => b.addEventListener('click', () => {
       doVino = b.dataset.dovi;
       pintarVinos();
